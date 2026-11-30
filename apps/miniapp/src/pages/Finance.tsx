@@ -240,7 +240,7 @@ function PaymentsTab() {
   const scoped = useMemo(() => {
     return all.filter((p) => {
       if (!financeInPeriod(p.date, period, dateRange)) return false;
-      if (!showCarSales && p.type === PaymentType.SALE) return false;
+      if (!showCarSales && (p.type === PaymentType.SALE || p.type === PaymentType.OTHER)) return false;
       if (receiverFilters.length > 0) {
         const matchPartner = receiverFilters.includes("PARTNER") && p.receivedByPartner;
         const matchMine = receiverFilters.includes("MINE") && !p.receivedByPartner;
@@ -269,7 +269,7 @@ function PaymentsTab() {
   const monthItems = useMemo(() => {
     return all.filter((p) => {
       if (!financeInPeriod(p.date, "month")) return false;
-      if (!showCarSales && p.type === PaymentType.SALE) return false;
+      if (!showCarSales && (p.type === PaymentType.SALE || p.type === PaymentType.OTHER)) return false;
       if (receiverFilters.length > 0) {
         const matchPartner = receiverFilters.includes("PARTNER") && p.receivedByPartner;
         const matchMine = receiverFilters.includes("MINE") && !p.receivedByPartner;
