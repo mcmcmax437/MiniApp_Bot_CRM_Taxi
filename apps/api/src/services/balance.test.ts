@@ -124,8 +124,9 @@ describe("buildAgreementAccrual", () => {
     const cap = agreementAccrualCap(agreement, d(2026, 7, 13));
     const row = buildAgreementAccrual(agreement, cap);
     expect(row.carPlate).toBe("PY5135F");
-    expect(row.daysElapsed).toBe(68);
-    expect(row.accrued).toBeCloseTo(6800, 5);
+    // Returned on a Saturday, so the return day is billed.
+    expect(row.daysElapsed).toBe(69);
+    expect(row.accrued).toBeCloseTo(6900, 5);
   });
 });
 
@@ -154,5 +155,31 @@ describe("agreementBillableDays", () => {
       rentAmount: 100,
     };
     expect(agreementBillableDays(agreement, agreement.endDate!)).toBe(0);
+  });
+
+  it("bills the return day when it is not a Monday (Mon→Sun = 7 days)", () => {
+    const agreement: AgreementWithCar = {
+      id: "ag-mon-sun",
+      startDate: d(2026, 11, 23),
+      endDate: d(2026, 11, 29),
+      updatedAt: d(2026, 11, 29),
+      status: "ENDED",
+      period: "WEEKLY",
+      rentAmount: 700,
+    };
+    expect(agreementBillableDays(agreement, agreement.endDate!)).toBe(7);
+  });
+
+  it("does not bill a Monday return day (Mon→Mon = 7 days)", () => {
+    const agreement: AgreementWithCar = {
+      id: "ag-mon-mon",
+      startDate: d(2026, 11, 23),
+      endDate: d(2026, 11, 30),
+      updatedAt: d(2026, 11, 30),
+      status: "ENDED",
+      period: "WEEKLY",
+      rentAmount: 700,
+    };
+    expect(agreementBillableDays(agreement, agreement.endDate!)).toBe(7);
   });
 });

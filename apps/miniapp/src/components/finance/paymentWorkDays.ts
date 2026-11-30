@@ -40,8 +40,18 @@ type AgreementSpan = {
 };
 
 /**
+ * Last billed day of a rental that ends on `endYmd`. The return day counts,
+ * except a Monday return — Monday is the weekly handover day and belongs to
+ * the next rental week (Mon→Sun = 7 days, Mon→Mon = 7 days).
+ */
+export function lastBilledDayYmd(endYmd: string): string {
+  const end = endYmd.slice(0, 10);
+  return parseLocalYmd(end).getDay() === 1 ? addDaysYmd(end, -1) : end;
+}
+
+/**
  * Count unique calendar days in [from, to] when any of the agreements
- * was active. Rental spans are [start, end), so a return date is not counted;
+ * was active. The return day is counted unless it is a Monday;
  * open-ended ACTIVE rentals run through `to`.
  */
 export function countActiveDaysInRange(
@@ -56,7 +66,7 @@ export function countActiveDaysInRange(
   const days = new Set<string>();
   for (const a of agreements) {
     const start = a.startDate.slice(0, 10);
-    const end = a.endDate ? addDaysYmd(a.endDate.slice(0, 10), -1) : rangeTo;
+    const end = a.endDate ? lastBilledDayYmd(a.endDate) : rangeTo;
     const overlapStart = start > rangeFrom ? start : rangeFrom;
     const overlapEnd = end < rangeTo ? end : rangeTo;
     if (overlapStart > overlapEnd) continue;

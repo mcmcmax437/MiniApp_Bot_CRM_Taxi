@@ -1,3 +1,4 @@
+import { lastBilledDayYmd } from "../finance/paymentWorkDays";
 import { RentPeriod, RentalCompany, agreementDriverDisplayName } from "@taxi/shared";
 import type { Agreement } from "../../types";
 
@@ -173,9 +174,9 @@ export function clipAgreementToRange(
   range: TimelineRange,
 ): { from: string; to: string; days: number } | null {
   const start = startDate.slice(0, 10);
-  // Rental spans are [start, end): the end date is when the car is returned,
-  // so the preceding date is the last day shown and charged.
-  const end = endDate ? addDaysYmd(endDate.slice(0, 10), -1) : range.to;
+  // The return day is shown and charged, except a Monday return: Monday is
+  // the weekly handover day and belongs to the next rental week.
+  const end = endDate ? lastBilledDayYmd(endDate) : range.to;
   const from = start > range.from ? start : range.from;
   const to = end < range.to ? end : range.to;
   if (from > to) return null;

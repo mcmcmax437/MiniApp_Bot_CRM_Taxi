@@ -51,7 +51,16 @@ describe("countActiveDaysInRange", () => {
         "2026-08-10",
         "2026-08-16",
       ),
-    ).toBe(2); // 10,11; 12 is the return date
+    ).toBe(3); // 10, 11, 12 — a Wednesday return day is counted
+  });
+
+  it("counts Mon→Sun as 7 days and does not count a Monday return", () => {
+    expect(
+      countActiveDaysInRange([{ startDate: "2026-11-23", endDate: "2026-11-29" }], "2026-11-23", "2026-11-29"),
+    ).toBe(7);
+    expect(
+      countActiveDaysInRange([{ startDate: "2026-11-23", endDate: "2026-11-30" }], "2026-11-23", "2026-12-06"),
+    ).toBe(7);
   });
 
   it("counts a 30 Aug to 31 Aug rental as one 24-hour day", () => {

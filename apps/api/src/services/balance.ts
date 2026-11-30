@@ -92,9 +92,10 @@ export function agreementAccrualCap(a: AgreementWithCar, asOf: Date): Date {
 }
 
 /**
- * Rental spans are half-open: [startDate, endDate). The end date is the
- * return/handover date and is not another billable day. Open active rentals
- * still include the current calendar day.
+ * Rental days are counted inclusively (Mon→Sun = 7 days). The only exception
+ * is a return on Monday — the weekly handover day: that Monday belongs to the
+ * next rental week, so it is not billed (Mon→Mon = 7 days). Open active
+ * rentals still include the current calendar day.
  */
 export function agreementBillableDays(a: AgreementWithCar, cap: Date): number {
   const inclusiveDays = calendarDaysInclusive(a.startDate, cap);
@@ -103,7 +104,8 @@ export function agreementBillableDays(a: AgreementWithCar, cap: Date): number {
   const capDay = calendarDayUtc(cap);
   const reachedExplicitEnd =
     a.endDate != null && capDay >= calendarDayUtc(a.endDate);
-  const capIsReturnBoundary = a.status === "ENDED" || reachedExplicitEnd;
+  const returnedOnMonday = cap.getDay() === 1;
+  const capIsReturnBoundary = (a.status === "ENDED" || reachedExplicitEnd) && returnedOnMonday;
   return Math.max(0, inclusiveDays - (capIsReturnBoundary ? 1 : 0));
 }
 
