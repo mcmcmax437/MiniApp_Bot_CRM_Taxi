@@ -234,10 +234,13 @@ function PaymentsTab() {
     setSearchParams,
   ]);
 
+  const [showCarSales, setShowCarSales] = useState(true);
+
   // List + income cards share period + method/bank/car filters (search is list-only).
   const scoped = useMemo(() => {
     return all.filter((p) => {
       if (!financeInPeriod(p.date, period, dateRange)) return false;
+      if (!showCarSales && p.type === PaymentType.SALE) return false;
       if (receiverFilters.length > 0) {
         const matchPartner = receiverFilters.includes("PARTNER") && p.receivedByPartner;
         const matchMine = receiverFilters.includes("MINE") && !p.receivedByPartner;
@@ -254,7 +257,7 @@ function PaymentsTab() {
       }
       return true;
     });
-  }, [all, period, dateRange, receiverFilters, methodFilters, bankFilters, carFilters]);
+  }, [all, period, dateRange, receiverFilters, methodFilters, bankFilters, carFilters, showCarSales]);
 
   const incomeItems = scoped.filter((p) => isIncomePayment(p.type));
   const totalIncome = incomeItems.reduce((s, p) => s + p.amount, 0);
@@ -266,6 +269,7 @@ function PaymentsTab() {
   const monthItems = useMemo(() => {
     return all.filter((p) => {
       if (!financeInPeriod(p.date, "month")) return false;
+      if (!showCarSales && p.type === PaymentType.SALE) return false;
       if (receiverFilters.length > 0) {
         const matchPartner = receiverFilters.includes("PARTNER") && p.receivedByPartner;
         const matchMine = receiverFilters.includes("MINE") && !p.receivedByPartner;
@@ -282,7 +286,7 @@ function PaymentsTab() {
       }
       return true;
     });
-  }, [all, receiverFilters, methodFilters, bankFilters, carFilters]);
+  }, [all, receiverFilters, methodFilters, bankFilters, carFilters, showCarSales]);
   const monthIncomeItems = monthItems.filter((p) => isIncomePayment(p.type));
   const monthIncomeSum = monthIncomeItems.reduce((s, p) => s + p.amount, 0);
   const monthDepositItems = monthItems.filter((p) => p.type === PaymentType.DEPOSIT);
@@ -394,7 +398,10 @@ function PaymentsTab() {
     // SALE stays SALE: it is the income for an archived car, and rewriting
     // it as rent hides those payments on the car while the sale price drifts.
     const editableType =
-      p.type === PaymentType.RENT || p.type === PaymentType.DEPOSIT || p.type === PaymentType.SALE
+      p.type === PaymentType.RENT ||
+      p.type === PaymentType.DEPOSIT ||
+      p.type === PaymentType.SALE ||
+      p.type === PaymentType.OTHER
         ? p.type
         : PaymentType.RENT;
     setForm({
@@ -553,6 +560,12 @@ function PaymentsTab() {
           setMethodFilters([]);
           setBankFilters([]);
           setCarFilters([]);
+        }}
+        switchToggle={{
+          label: t("finance.showCarSales"),
+          icon: "car-01",
+          checked: showCarSales,
+          onChange: setShowCarSales,
         }}
       />
 
@@ -1585,6 +1598,7 @@ function PaymentModal(props: {
               : [
                   { value: PaymentType.RENT, label: t(`finance.${PaymentType.RENT}`) },
                   { value: PaymentType.DEPOSIT, label: t(`finance.${PaymentType.DEPOSIT}`) },
+                  { value: PaymentType.OTHER, label: t(`finance.${PaymentType.OTHER}`) },
                 ]
           }
         />

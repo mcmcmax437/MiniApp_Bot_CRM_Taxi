@@ -68,6 +68,7 @@ enum PaymentType {
   FINE
   DISCOUNT
   SALE
+  OTHER
 }
 
 enum ExpenseCategory {

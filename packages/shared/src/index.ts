@@ -78,11 +78,18 @@ export const PaymentType = {
   DISCOUNT: "DISCOUNT",
   /** Money received when a car is sold. Counts as fleet income. */
   SALE: "SALE",
+  /** Other income not tied to rent (insurance payout, damage compensation, …). */
+  OTHER: "OTHER",
 } as const;
 export type PaymentType = (typeof PaymentType)[keyof typeof PaymentType];
 
 /** Payment types that count as money the fleet received (not deposits or refunds). */
-export const INCOME_PAYMENT_TYPES = [PaymentType.RENT, PaymentType.FINE, PaymentType.SALE] as const;
+export const INCOME_PAYMENT_TYPES = [
+  PaymentType.RENT,
+  PaymentType.FINE,
+  PaymentType.SALE,
+  PaymentType.OTHER,
+] as const;
 
 export function isFleetIncomePayment(type: string): boolean {
   return (INCOME_PAYMENT_TYPES as readonly string[]).includes(type);

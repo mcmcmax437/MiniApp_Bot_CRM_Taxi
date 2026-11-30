@@ -21,6 +21,7 @@ describe("isDashboardIncomePayment", () => {
     expect(isDashboardIncomePayment(PaymentType.RENT)).toBe(true);
     expect(isDashboardIncomePayment(PaymentType.FINE)).toBe(true);
     expect(isDashboardIncomePayment(PaymentType.SALE)).toBe(true);
+    expect(isDashboardIncomePayment(PaymentType.OTHER)).toBe(true);
     expect(isDashboardIncomePayment(PaymentType.DEPOSIT)).toBe(false);
   });
 });
