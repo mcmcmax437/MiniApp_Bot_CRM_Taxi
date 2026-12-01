@@ -695,6 +695,9 @@ function ExpensesTab() {
     paidByPartner: boolean;
     partnerSettled: boolean;
     paidByFather: boolean;
+    /** "" = not specified (older expenses recorded before the field existed). */
+    method: PaymentMethod | "";
+    bank: PaymentBank;
   }>({
     carIds: [],
     category: ExpenseCategory.FUEL,
@@ -705,6 +708,8 @@ function ExpensesTab() {
     paidByPartner: false,
     partnerSettled: false,
     paidByFather: false,
+    method: PaymentMethod.BANK,
+    bank: PaymentBank.PKO,
   });
 
   const all = (expenses.data ?? []).filter((e) => e.category !== ExpenseCategory.TAX);
@@ -821,6 +826,9 @@ function ExpensesTab() {
       paidByPartner: false,
       partnerSettled: false,
       paidByFather: false,
+      // Most expenses leave the PKO account.
+      method: PaymentMethod.BANK,
+      bank: PaymentBank.PKO,
     });
     setOpen(true);
   }
@@ -846,6 +854,8 @@ function ExpensesTab() {
           paidByPartner: form.paidByPartner,
           partnerSettled: form.paidByPartner ? form.partnerSettled : false,
           paidByFather: form.paidByFather,
+          method: form.method || null,
+          bank: form.method === PaymentMethod.BANK ? form.bank : PaymentBank.NONE,
         },
       },
       {
@@ -991,6 +1001,8 @@ function ExpensesTab() {
                             paidByPartner: e.paidByPartner,
                             partnerSettled: e.partnerSettled,
                             paidByFather: e.paidByFather,
+                            method: e.method ?? "",
+                            bank: e.bank ?? PaymentBank.NONE,
                           });
                           setOpen(true);
                         }
@@ -1068,6 +1080,36 @@ function ExpensesTab() {
             }}
           />
         </Field>
+        <Field label={t("finance.method")}>
+          <SelectInput
+            value={form.method}
+            onChange={(v) => {
+              const method = v as PaymentMethod | "";
+              setForm({
+                ...form,
+                method,
+                bank: method === PaymentMethod.BANK ? form.bank : PaymentBank.NONE,
+              });
+            }}
+            options={[
+              // "Not specified" only appears on older expenses that never had it.
+              ...(form.method === "" ? [{ value: "", label: t("finance.methodUnknown") }] : []),
+              ...PAYMENT_METHODS.map((x) => ({ value: x, label: t(`finance.${x}`) })),
+            ]}
+          />
+        </Field>
+        {form.method === PaymentMethod.BANK ? (
+          <Field label={t("finance.bank")}>
+            <SelectInput
+              value={form.bank}
+              onChange={(v) => setForm({ ...form, bank: v as PaymentBank })}
+              options={PAYMENT_BANKS.map((x) => ({
+                value: x,
+                label: x === PaymentBank.NONE ? t("common.none") : t(`finance.bank_${x}`),
+              }))}
+            />
+          </Field>
+        ) : null}
         <Field label={t("finance.expenseTag")}>
           <ExpenseTagInput
             value={form.tag}

@@ -12,6 +12,7 @@ import { DriverIncomeReportCard } from "../components/reports/DriverIncomeReport
 import { PartnerSettlementCard } from "../components/reports/PartnerSettlementCard";
 import { FatherReportCard } from "../components/reports/FatherReportCard";
 import { MonthSheetCard } from "../components/reports/MonthSheetCard";
+import { PkoStatementCard } from "../components/reports/PkoStatementCard";
 
 function firstOfMonthsAgo(months: number): string {
   const d = new Date();
@@ -82,6 +83,8 @@ export function ReportsPage() {
       <PartnerSettlementCard />
 
       <FatherReportCard />
+
+      <PkoStatementCard />
     </div>
   );
 }

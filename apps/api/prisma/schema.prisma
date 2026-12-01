@@ -459,6 +459,12 @@ model Expense {
   paidByPartner   Boolean         @default(false)
   partnerSettled  Boolean         @default(false)
   paidByFather    Boolean         @default(false)
+  /// How the expense was paid. Null on older expenses recorded before the
+  /// field existed ("unknown"), which the PKO statement check still tries
+  /// to match.
+  method          PaymentMethod?
+  /// Bank the money left from when method = BANK.
+  bank            PaymentBank     @default(NONE)
   createdAt       DateTime        @default(now())
   carLinks        ExpenseCar[]
 

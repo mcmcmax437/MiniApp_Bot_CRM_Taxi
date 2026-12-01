@@ -1,0 +1,18 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "api",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "-w", "@taxi/api"],
+      "env": { "DEV_BYPASS_AUTH": "true" },
+      "port": 3000
+    },
+    {
+      "name": "miniapp",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "-w", "@taxi/miniapp"],
+      "port": 5173
+    }
+  ]
+}

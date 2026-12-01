@@ -104,6 +104,8 @@ async function saveIntent(args: {
         date: noon,
         note: args.intent.note,
         tag: "telegram",
+        method: args.intent.method,
+        bank: args.intent.method === "CASH" ? "NONE" : args.intent.bank,
       },
     });
     await replaceExpenseCarLinks(prisma, created.id, [args.car.id]);

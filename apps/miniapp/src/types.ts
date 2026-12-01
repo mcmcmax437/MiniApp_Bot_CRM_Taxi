@@ -250,6 +250,9 @@ export interface Expense {
   paidByPartner: boolean;
   partnerSettled: boolean;
   paidByFather: boolean;
+  /** How the expense was paid. Null on older expenses (unknown). */
+  method?: PaymentMethod | null;
+  bank?: PaymentBank;
   createdAt?: string;
   car?: { id: string; plate: string } | null;
   /** Every car this expense belongs to. Empty means it is not tied to a car. */

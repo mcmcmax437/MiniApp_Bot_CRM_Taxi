@@ -554,6 +554,9 @@ export const expenseCreateSchema = z.object({
   paidByPartner: z.boolean().default(false),
   partnerSettled: z.boolean().default(false),
   paidByFather: z.boolean().default(false),
+  /** How the expense was paid. Null = not specified (older expenses). */
+  method: z.nativeEnum(PaymentMethod).optional().nullable(),
+  bank: z.nativeEnum(PaymentBank).default(PaymentBank.NONE),
 });
 export const expenseUpdateSchema = expenseCreateSchema.partial();
 export type ExpenseCreateInput = z.infer<typeof expenseCreateSchema>;

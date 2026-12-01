@@ -24,6 +24,8 @@ export type LedgerIntent =
       carQuery: string;
       note: string | null;
       category: (typeof expenseCategories)[number];
+      method: (typeof methods)[number];
+      bank: (typeof banks)[number];
     }
   | {
       kind: "income";
@@ -78,6 +80,9 @@ export function interpretLedgerJson(raw: unknown): LedgerIntent {
   if (!carQuery) return { kind: "unknown" };
   const note = cleanNote(parsed.data.note, rounded);
 
+  const method = pick(parsed.data.paymentMethod, methods, "CASH");
+  const bank = method === "CASH" ? "NONE" : pick(parsed.data.bank, banks, "NONE");
+
   if (parsed.data.kind === "expense") {
     return {
       kind: "expense",
@@ -85,10 +90,11 @@ export function interpretLedgerJson(raw: unknown): LedgerIntent {
       carQuery,
       note,
       category: pick(parsed.data.expenseCategory, expenseCategories, "OTHER"),
+      method,
+      bank,
     };
   }
 
-  const method = pick(parsed.data.paymentMethod, methods, "CASH");
   return {
     kind: "income",
     amount: rounded,
@@ -96,7 +102,7 @@ export function interpretLedgerJson(raw: unknown): LedgerIntent {
     note,
     paymentType: pick(parsed.data.paymentType, paymentTypes, "RENT"),
     method,
-    bank: method === "CASH" ? "NONE" : pick(parsed.data.bank, banks, "NONE"),
+    bank,
   };
 }
 

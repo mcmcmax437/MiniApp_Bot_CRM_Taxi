@@ -43,7 +43,23 @@ describe("interpretLedgerJson", () => {
       carQuery: "Сузукі",
       note: "Прошивка",
       category: "REPAIR",
+      method: "CASH",
+      bank: "NONE",
     });
+  });
+
+  it("keeps the bank on an expense paid from PKO", () => {
+    expect(
+      interpretLedgerJson({
+        kind: "expense",
+        amount: 200,
+        carQuery: "корола",
+        note: "Пальне",
+        expenseCategory: "FUEL",
+        paymentMethod: "BANK",
+        bank: "PKO",
+      }),
+    ).toMatchObject({ kind: "expense", method: "BANK", bank: "PKO" });
   });
 
   it("defaults income to cash rent", () => {
