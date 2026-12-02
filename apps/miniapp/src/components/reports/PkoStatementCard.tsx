@@ -319,13 +319,39 @@ export function PkoStatementCard() {
             </Group>
 
             <Group
-              title={t("reports.pkoMatchedTitle")}
+              title={t("reports.pkoAmountTitle")}
+              hint={t("reports.pkoAmountHint")}
               status="ok"
-              count={check.matches.filter((m) => m.kind !== "partial").length}
-              sum={total(check.matches.filter((m) => m.kind !== "partial").flatMap((m) => m.lines.map((l) => l.amount)))}
+              count={check.matches.filter((m) => m.kind === "amount").length}
+              sum={total(check.matches.filter((m) => m.kind === "amount").map((m) => m.lines[0]!.amount))}
+              defaultOpen
             >
               {check.matches
-                .filter((m) => m.kind !== "partial")
+                .filter((m) => m.kind === "amount")
+                .map((m) => (
+                  <BankRow
+                    key={m.lines[0]!.id}
+                    line={m.lines[0]!}
+                    extra={t("reports.pkoMatchAmount", {
+                      date: formatDate(m.records[0]!.date),
+                      label: m.records[0]!.label || t("reports.pkoRecordExpense"),
+                    })}
+                  />
+                ))}
+            </Group>
+
+            <Group
+              title={t("reports.pkoMatchedTitle")}
+              status="ok"
+              count={check.matches.filter((m) => m.kind === "exact" || m.kind === "combined").length}
+              sum={total(
+                check.matches
+                  .filter((m) => m.kind === "exact" || m.kind === "combined")
+                  .flatMap((m) => m.lines.map((l) => l.amount)),
+              )}
+            >
+              {check.matches
+                .filter((m) => m.kind === "exact" || m.kind === "combined")
                 .flatMap((m) =>
                   m.lines.map((l, i) => (
                     <BankRow

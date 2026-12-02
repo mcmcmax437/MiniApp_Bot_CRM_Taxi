@@ -158,4 +158,20 @@ describe("checkStatement", () => {
     expect(check.otherDebits.total).toBe(-3000);
     expect(check.flagged).toEqual([]);
   });
+
+  it("falls back to the amount alone within 10 days for unsigned bank lines", () => {
+    const unsigned = statement(10000, [
+      { date: "2026-11-02", type: "Przelew na konto", amount: 1000, details: ["Nazwa nadawcy: JAN KOWALSKI"] },
+      { date: "2026-11-25", type: "Płatność kartą", amount: -57.8, details: ["Lokalizacja: Adres: SHOP"] },
+    ]);
+    const records = trackerRecordsForPko(
+      [payment({ id: "p-sale", amount: 1000, date: "2026-11-08T12:00:00.000Z", type: PaymentType.SALE })],
+      [expense({ id: "e-far", amount: 57.8, date: "2026-11-10T12:00:00.000Z" })],
+    );
+    const check = checkStatement(parsePkoStatement(unsigned), records, cars)!;
+    expect(check.matches.map((m) => [m.kind, m.records[0]!.id])).toEqual([["amount", "p-sale"]]);
+    // 15 days apart is too far even for the same amount.
+    expect(check.missingInBank.map((r) => r.id)).toEqual(["e-far"]);
+    expect(check.flagged).toEqual([]);
+  });
 });

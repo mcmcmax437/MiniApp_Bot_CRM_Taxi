@@ -279,7 +279,8 @@ const MATCH_WINDOW_DAYS = 3;
  *  e.g. cash withdrawn a week before the car purchase was recorded. */
 const WIDE_WINDOW_DAYS = 10;
 
-export type MatchKind = "exact" | "combined" | "partial";
+/** amount: same sum and close date, but nothing in the bank text confirms it. */
+export type MatchKind = "exact" | "combined" | "partial" | "amount";
 
 export type StatementMatch = {
   kind: MatchKind;
@@ -393,7 +394,7 @@ export function checkStatement(
     daysApart(l.date, r.date) <= rule.days && rule.ok(l, r);
 
   // 1. One line ↔ one record with the same amount; closest date and best name match first.
-  const exactPass = (rule: Rule) => {
+  const exactPass = (rule: Rule, kind: MatchKind = "exact") => {
     const pairs: { l: BankLine; r: TrackerRecord; score: number }[] = [];
     for (const id of openLines) {
       const l = lineById.get(id)!;
@@ -409,7 +410,7 @@ export function checkStatement(
       if (!openLines.has(l.id) || !openRecords.has(r.id)) continue;
       openLines.delete(l.id);
       openRecords.delete(r.id);
-      matches.push({ kind: "exact", lines: [l], records: [r], remainder: 0 });
+      matches.push({ kind, lines: [l], records: [r], remainder: 0 });
     }
   };
 
@@ -480,6 +481,11 @@ export function checkStatement(
   exactPass(wide);
   combine(true, wide);
   combine(false, wide);
+
+  // 5. Last resort: the same amount within the wide window, even when the bank
+  //    line has no title or plate (e.g. an unsigned transfer). Shown separately
+  //    so the owner can confirm it.
+  exactPass({ days: WIDE_WINDOW_DAYS, ok: compatible }, "amount");
 
   // Fleet totals: matched records on booked lines plus explicit-PKO records the
   // bank never saw (they were supposed to be there).
