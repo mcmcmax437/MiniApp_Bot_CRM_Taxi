@@ -192,6 +192,53 @@ export function sumMonthSheet(
   return out;
 }
 
+/** Where a month's net ended up: on the card, in my cash, with the partner, or unknown. */
+export type NetByChannel = {
+  /** Bank income minus expenses paid from the bank. */
+  bank: number;
+  /** Cash I received minus expenses I paid in cash. */
+  cashMine: number;
+  /** Cash the partner received minus expenses the partner paid. */
+  cashPartner: number;
+  /** Expenses with no payment method recorded (older entries); always ≤ 0. */
+  unknown: number;
+};
+
+/**
+ * Splits the month's net by where the money actually is. The four parts add up
+ * to `sumMonthSheet(...).net` with the same `includeCarDeals`.
+ */
+export function monthNetByChannel(
+  payments: Payment[],
+  expenses: Expense[],
+  monthKey: string,
+  includeCarDeals = false,
+): NetByChannel {
+  const out: NetByChannel = { bank: 0, cashMine: 0, cashPartner: 0, unknown: 0 };
+  for (const p of payments) {
+    if (monthKeyFromIso(p.date) !== monthKey) continue;
+    const bucket = paymentBucket(p);
+    if (!bucket || (bucket === "sale" && !includeCarDeals)) continue;
+    if (p.method === PaymentMethod.BANK) out.bank += p.amount;
+    else if (p.receivedByPartner) out.cashPartner += p.amount;
+    else out.cashMine += p.amount;
+  }
+  for (const e of expenses) {
+    if (monthKeyFromIso(e.date) !== monthKey) continue;
+    if (expenseBucket(e) === "purchase" && !includeCarDeals) continue;
+    if (e.paidByPartner) out.cashPartner -= e.amount;
+    else if (e.method === PaymentMethod.BANK) out.bank -= e.amount;
+    else if (e.method === PaymentMethod.CASH) out.cashMine -= e.amount;
+    else out.unknown -= e.amount;
+  }
+  return {
+    bank: round2(out.bank),
+    cashMine: round2(out.cashMine),
+    cashPartner: round2(out.cashPartner),
+    unknown: round2(out.unknown),
+  };
+}
+
 export type CarDealRow = {
   carId: string | null;
   plate: string;

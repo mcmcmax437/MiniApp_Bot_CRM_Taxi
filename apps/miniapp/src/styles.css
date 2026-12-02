@@ -9551,3 +9551,45 @@ select.crm-input option {
   background: rgba(47, 125, 255, 0.18);
   color: #fff;
 }
+
+/* Month net split: card / my cash / partner cash / unknown. */
+.crm-net-split {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.crm-net-split__title {
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.crm-net-split__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.crm-net-split__item--bank {
+  border-color: rgba(47, 125, 255, 0.45);
+}
+
+.crm-net-split__item--unknown {
+  border-style: dashed;
+}
+
+.crm-net-split__label {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.crm-net-split .crm-form-hint {
+  flex-basis: 100%;
+  margin: 0;
+}

@@ -14,11 +14,13 @@ import { formatFinanceMonthLabel } from "../finance/FinanceUi";
 import { formatMoney } from "../ui";
 import {
   monthCarDeals,
+  monthNetByChannel,
   monthSheetEntries,
   monthSheetKeys,
   sumMonthSheet,
   type CarDeals,
   type MonthSheet,
+  type NetByChannel,
   type SheetBucket,
 } from "./monthSheet";
 import { ReportYearMonthPicker } from "./ReportYearMonthPicker";
@@ -225,6 +227,32 @@ function MoneyCell(props: {
   );
 }
 
+/** Where the net is: card, my cash, partner's cash, and expenses with no method. */
+function NetSplit(props: { split: NetByChannel }) {
+  const { t } = useTranslation();
+  const parts: Array<[string, number, string]> = [
+    [t("reports.netSplitBank"), props.split.bank, "bank"],
+    [t("reports.netSplitCashMine"), props.split.cashMine, "cash"],
+    [t("reports.netSplitCashPartner"), props.split.cashPartner, "partner"],
+  ];
+  if (props.split.unknown !== 0) parts.push([t("reports.netSplitUnknown"), props.split.unknown, "unknown"]);
+  return (
+    <div className="crm-net-split">
+      <span className="crm-net-split__title">{t("reports.netSplitTitle")}</span>
+      {parts.map(([label, value, kind]) => {
+        const v = signedNet(value);
+        return (
+          <span key={kind} className={`crm-net-split__item crm-net-split__item--${kind}`}>
+            <span className="crm-net-split__label">{label}</span>
+            <strong className={`crm-car-deals__${v.tone === "minus" ? "out" : "in"}`}>{v.text}</strong>
+          </span>
+        );
+      })}
+      {props.split.unknown !== 0 ? <p className="crm-form-hint">{t("reports.netSplitUnknownHint")}</p> : null}
+    </div>
+  );
+}
+
 function MonthSheetTable(props: {
   sheet: MonthSheet;
   title: string;
@@ -334,6 +362,7 @@ function MonthSheetTable(props: {
           {net.text}
         </div>
       </div>
+      <NetSplit split={monthNetByChannel(props.payments, props.expenses, s.monthKey, props.includeCarDeals)} />
       {listed && open ? (
         <div className="crm-month-entries">
           <button type="button" className="crm-car-deals__title" aria-expanded onClick={() => setOpen(null)}>

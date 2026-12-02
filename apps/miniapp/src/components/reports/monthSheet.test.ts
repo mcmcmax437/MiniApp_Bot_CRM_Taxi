@@ -1,7 +1,7 @@
 import { ExpenseCategory, PaymentMethod, PaymentType } from "@taxi/shared";
 import { describe, expect, it } from "vitest";
 import type { Car, Expense, Payment } from "../../types";
-import { monthCarDeals, monthSheetEntries, sumMonthSheet } from "./monthSheet";
+import { monthCarDeals, monthNetByChannel, monthSheetEntries, sumMonthSheet } from "./monthSheet";
 
 function payment(partial: Partial<Payment> & Pick<Payment, "amount" | "method">): Payment {
   return {
@@ -41,10 +41,7 @@ describe("sumMonthSheet", () => {
         payment({ amount: 6950, method: PaymentMethod.CASH, receivedByPartner: true }),
         payment({ amount: 13664.05, method: PaymentMethod.BANK }),
       ],
-      [
-        expense({ amount: 7478.64, paidByPartner: true }),
-        expense({ amount: 6775.16 }),
-      ],
+      [expense({ amount: 7478.64, paidByPartner: true }), expense({ amount: 6775.16 })],
       "2026-09",
     );
     expect(sheet.incomeSum).toBe(23649.05);
@@ -133,18 +130,75 @@ describe("other income", () => {
 
 describe("car sales and purchases", () => {
   const car = (id: string, plate: string, extra: Partial<Car> = {}) =>
-    ({ id, plate, make: "Toyota", model: "Prius", year: null, status: "ACTIVE", insuranceExpiry: null, inspectionExpiry: null, notes: null, ...extra }) as Car;
-  const cars = [car("sold", "PY5542H", { purchasePrice: 12000, salePrice: 15000 }), car("new", "SK234VM", { purchasePrice: 9000 })];
+    ({
+      id,
+      plate,
+      make: "Toyota",
+      model: "Prius",
+      year: null,
+      status: "ACTIVE",
+      insuranceExpiry: null,
+      inspectionExpiry: null,
+      notes: null,
+      ...extra,
+    }) as Car;
+  const cars = [
+    car("sold", "PY5542H", { purchasePrice: 12000, salePrice: 15000 }),
+    car("new", "SK234VM", { purchasePrice: 9000 }),
+  ];
   const payments = [
-    payment({ id: "s1", amount: 1000, method: PaymentMethod.BANK, type: PaymentType.SALE, carId: "sold", date: "2026-10-30" }),
-    payment({ id: "s2", amount: 6000, method: PaymentMethod.CASH, type: PaymentType.SALE, carId: "sold", date: "2026-11-05" }),
-    payment({ id: "s3", amount: 2000, method: PaymentMethod.CASH, type: PaymentType.SALE, carId: "sold", receivedByPartner: true, date: "2026-11-06" }),
+    payment({
+      id: "s1",
+      amount: 1000,
+      method: PaymentMethod.BANK,
+      type: PaymentType.SALE,
+      carId: "sold",
+      date: "2026-10-30",
+    }),
+    payment({
+      id: "s2",
+      amount: 6000,
+      method: PaymentMethod.CASH,
+      type: PaymentType.SALE,
+      carId: "sold",
+      date: "2026-11-05",
+    }),
+    payment({
+      id: "s3",
+      amount: 2000,
+      method: PaymentMethod.CASH,
+      type: PaymentType.SALE,
+      carId: "sold",
+      receivedByPartner: true,
+      date: "2026-11-06",
+    }),
     payment({ id: "r", amount: 500, method: PaymentMethod.CASH, date: "2026-11-07" }),
   ];
   const expenses = [
-    expense({ id: "b1", amount: 5000, category: ExpenseCategory.CAR_PURCHASE, carId: "new", method: PaymentMethod.BANK, date: "2026-11-28" }),
-    expense({ id: "b2", amount: 3000, category: ExpenseCategory.CAR_PURCHASE, carId: "new", method: PaymentMethod.CASH, date: "2026-11-28" }),
-    expense({ id: "b3", amount: 1000, category: ExpenseCategory.CAR_PURCHASE, carId: "new", paidByPartner: true, date: "2026-11-28" }),
+    expense({
+      id: "b1",
+      amount: 5000,
+      category: ExpenseCategory.CAR_PURCHASE,
+      carId: "new",
+      method: PaymentMethod.BANK,
+      date: "2026-11-28",
+    }),
+    expense({
+      id: "b2",
+      amount: 3000,
+      category: ExpenseCategory.CAR_PURCHASE,
+      carId: "new",
+      method: PaymentMethod.CASH,
+      date: "2026-11-28",
+    }),
+    expense({
+      id: "b3",
+      amount: 1000,
+      category: ExpenseCategory.CAR_PURCHASE,
+      carId: "new",
+      paidByPartner: true,
+      date: "2026-11-28",
+    }),
     expense({ id: "x", amount: 200, date: "2026-11-10" }),
   ];
 
@@ -193,5 +247,46 @@ describe("car sales and purchases", () => {
     const on = sumMonthSheet(payments, expenses, "2026-11", true);
     expect(on.net).toBe(-700);
     expect(on.netWithoutCars).toBe(300);
+  });
+});
+
+describe("monthNetByChannel", () => {
+  it("splits the net into card, my cash, partner cash and unknown, adding up to the net", () => {
+    const payments = [
+      payment({ amount: 1000, method: PaymentMethod.BANK }),
+      payment({ amount: 600, method: PaymentMethod.CASH }),
+      payment({ amount: 400, method: PaymentMethod.CASH, receivedByPartner: true }),
+      payment({ amount: 5000, method: PaymentMethod.CASH, type: PaymentType.SALE }),
+    ];
+    const expenses = [
+      expense({ amount: 300, method: PaymentMethod.BANK }),
+      expense({ amount: 100, method: PaymentMethod.CASH }),
+      expense({ amount: 50, paidByPartner: true }),
+      expense({ amount: 70, category: ExpenseCategory.TAX }),
+      expense({
+        amount: 2000,
+        category: ExpenseCategory.CAR_PURCHASE,
+        method: PaymentMethod.BANK,
+        note: "Purchase of X",
+      }),
+    ];
+    for (const include of [false, true]) {
+      const split = monthNetByChannel(payments, expenses, "2026-09", include);
+      const sheet = sumMonthSheet(payments, expenses, "2026-09", include);
+      expect(split.bank + split.cashMine + split.cashPartner + split.unknown).toBeCloseTo(sheet.net, 2);
+      expect(split.cashPartner).toBe(sheet.partnerNet);
+    }
+    expect(monthNetByChannel(payments, expenses, "2026-09")).toEqual({
+      bank: 700,
+      cashMine: 500,
+      cashPartner: 350,
+      unknown: -70,
+    });
+    expect(monthNetByChannel(payments, expenses, "2026-09", true)).toEqual({
+      bank: -1300,
+      cashMine: 5500,
+      cashPartner: 350,
+      unknown: -70,
+    });
   });
 });
