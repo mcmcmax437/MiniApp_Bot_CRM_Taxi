@@ -7,6 +7,8 @@ export type MonthSheet = {
   cashMine: number;
   cashPartner: number;
   bankIncome: number;
+  /** Income not from a driver's rental: OTHER payments and payments with no driver. */
+  otherIncome: number;
   incomeSum: number;
   expensePartner: number;
   expenseMine: number;
@@ -17,13 +19,16 @@ export type MonthSheet = {
   partnerNet: number;
   /** All income minus all expenses. */
   net: number;
-  /** Car sale money: its own income line, never in cash / bank above. */
+  /** Car sale money: its own income line, never in cash / bank above.
+   *  Counted in incomeSum only when car deals are included. */
   carSales: number;
   /** Car purchase money: its own expense line, never in partner / mine above.
    *  Counted in expenseSum only when purchases are included. */
   carPurchases: number;
   /** Net with car sales and purchases taken out: what the fleet itself earned. */
   netWithoutCars: number;
+  /** Net with car sales and purchases both counted. */
+  netWithCars: number;
 };
 
 function round2(n: number): number {
@@ -36,6 +41,7 @@ export function emptyMonthSheet(monthKey: string): MonthSheet {
     cashMine: 0,
     cashPartner: 0,
     bankIncome: 0,
+    otherIncome: 0,
     incomeSum: 0,
     expensePartner: 0,
     expenseMine: 0,
@@ -46,6 +52,7 @@ export function emptyMonthSheet(monthKey: string): MonthSheet {
     carSales: 0,
     carPurchases: 0,
     netWithoutCars: 0,
+    netWithCars: 0,
   };
 }
 
@@ -73,16 +80,26 @@ export function monthSheetKeys(
   return [...keys].sort();
 }
 
-/** One month: cash you received, cash the partner received, bank, and who paid expenses. */
+/** Income that did not come from a driver renting a car. */
+export function isOtherIncomePayment(p: Pick<Payment, "type" | "driverId">): boolean {
+  return p.type === PaymentType.OTHER || !p.driverId;
+}
+
+/**
+ * One month: cash you received, cash the partner received, bank, other income
+ * and who paid expenses. Car sales and purchases are their own lines and count
+ * in the sums together, only when `includeCarDeals` is on.
+ */
 export function sumMonthSheet(
   payments: Payment[],
   expenses: Expense[],
   monthKey: string,
-  includeCarPurchases = false,
+  includeCarDeals = false,
 ): MonthSheet {
   const out = emptyMonthSheet(monthKey);
   let partnerSaleCash = 0;
   let partnerPurchases = 0;
+  let partnerOtherCash = 0;
 
   for (const p of payments) {
     if (monthKeyFromIso(p.date) !== monthKey) continue;
@@ -91,6 +108,11 @@ export function sumMonthSheet(
       out.carSales += p.amount;
       // The partner still holds sale cash they took.
       if (p.method !== PaymentMethod.BANK && p.receivedByPartner) partnerSaleCash += p.amount;
+      continue;
+    }
+    if (isOtherIncomePayment(p)) {
+      out.otherIncome += p.amount;
+      if (p.method !== PaymentMethod.BANK && p.receivedByPartner) partnerOtherCash += p.amount;
       continue;
     }
     if (p.method === PaymentMethod.BANK) out.bankIncome += p.amount;
@@ -114,19 +136,27 @@ export function sumMonthSheet(
   out.cashMine = round2(out.cashMine);
   out.cashPartner = round2(out.cashPartner);
   out.bankIncome = round2(out.bankIncome);
+  out.otherIncome = round2(out.otherIncome);
   out.carSales = round2(out.carSales);
   out.carPurchases = round2(out.carPurchases);
-  out.incomeSum = round2(out.cashMine + out.cashPartner + out.bankIncome + out.carSales);
   out.expensePartner = round2(out.expensePartner);
   out.expenseMine = round2(out.expenseMine);
   out.tax = round2(out.tax);
-  const purchasesCounted = includeCarPurchases ? out.carPurchases : 0;
-  out.expenseSum = round2(out.expensePartner + out.expenseMine + out.tax + purchasesCounted);
+  const fleetIncome = out.cashMine + out.cashPartner + out.bankIncome + out.otherIncome;
+  const fleetExpense = out.expensePartner + out.expenseMine + out.tax;
+  const salesCounted = includeCarDeals ? out.carSales : 0;
+  const purchasesCounted = includeCarDeals ? out.carPurchases : 0;
+  out.incomeSum = round2(fleetIncome + salesCounted);
+  out.expenseSum = round2(fleetExpense + purchasesCounted);
   out.partnerNet = round2(
-    out.cashPartner + partnerSaleCash - out.expensePartner - (includeCarPurchases ? partnerPurchases : 0),
+    out.cashPartner +
+      partnerOtherCash -
+      out.expensePartner +
+      (includeCarDeals ? partnerSaleCash - partnerPurchases : 0),
   );
   out.net = round2(out.incomeSum - out.expenseSum);
-  out.netWithoutCars = round2(out.net - out.carSales + (includeCarPurchases ? out.carPurchases : 0));
+  out.netWithoutCars = round2(fleetIncome - fleetExpense);
+  out.netWithCars = round2(out.netWithoutCars + out.carSales - out.carPurchases);
   return out;
 }
 

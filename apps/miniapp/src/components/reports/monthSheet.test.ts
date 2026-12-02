@@ -6,7 +6,7 @@ import { monthCarDeals, sumMonthSheet } from "./monthSheet";
 function payment(partial: Partial<Payment> & Pick<Payment, "amount" | "method">): Payment {
   return {
     id: "p",
-    driverId: null,
+    driverId: "driver-1",
     carId: null,
     discountAmount: 0,
     date: "2026-09-15",
@@ -84,6 +84,28 @@ describe("sumMonthSheet", () => {
   });
 });
 
+describe("other income", () => {
+  it("puts OTHER payments and payments with no driver in their own row", () => {
+    const sheet = sumMonthSheet(
+      [
+        payment({ amount: 700, method: PaymentMethod.CASH }),
+        payment({ amount: 300, method: PaymentMethod.BANK, type: PaymentType.OTHER }),
+        payment({ amount: 150, method: PaymentMethod.CASH, driverId: null, receivedByPartner: true }),
+        payment({ amount: 50, method: PaymentMethod.BANK, type: PaymentType.FINE }),
+      ],
+      [],
+      "2026-09",
+    );
+    expect(sheet.cashMine).toBe(700);
+    expect(sheet.bankIncome).toBe(50);
+    expect(sheet.cashPartner).toBe(0);
+    expect(sheet.otherIncome).toBe(450);
+    expect(sheet.incomeSum).toBe(1200);
+    // The partner still holds the 150 in cash.
+    expect(sheet.partnerNet).toBe(150);
+  });
+});
+
 describe("car sales and purchases", () => {
   const car = (id: string, plate: string, extra: Partial<Car> = {}) =>
     ({ id, plate, make: "Toyota", model: "Prius", year: null, status: "ACTIVE", insuranceExpiry: null, inspectionExpiry: null, notes: null, ...extra }) as Car;
@@ -133,12 +155,16 @@ describe("car sales and purchases", () => {
     expect(sheet.partnerNet).toBe(1000);
   });
 
-  it("works out what the fleet earned without car deals", () => {
+  it("counts sales and purchases in the sums together, or neither", () => {
     const off = sumMonthSheet(payments, expenses, "2026-11");
     expect(off.carSales).toBe(8000);
     expect(off.carPurchases).toBe(9000);
-    expect(off.net).toBe(8300);
-    expect(off.netWithoutCars).toBe(300);
+    expect(off.incomeSum).toBe(500);
+    expect(off.expenseSum).toBe(200);
+    expect(off.net).toBe(300);
+    expect(off.netWithCars).toBe(-700);
+    // Partner sale cash and partner-paid purchase are left out too.
+    expect(off.partnerNet).toBe(0);
     const on = sumMonthSheet(payments, expenses, "2026-11", true);
     expect(on.net).toBe(-700);
     expect(on.netWithoutCars).toBe(300);
