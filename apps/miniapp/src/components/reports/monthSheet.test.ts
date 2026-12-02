@@ -262,7 +262,9 @@ describe("monthNetByChannel", () => {
       expense({ amount: 300, method: PaymentMethod.BANK }),
       expense({ amount: 100, method: PaymentMethod.CASH }),
       expense({ amount: 50, paidByPartner: true }),
+      // Taxes with no method are paid by bank transfer; other method-less expenses stay unknown.
       expense({ amount: 70, category: ExpenseCategory.TAX }),
+      expense({ amount: 30 }),
       expense({
         amount: 2000,
         category: ExpenseCategory.CAR_PURCHASE,
@@ -277,16 +279,16 @@ describe("monthNetByChannel", () => {
       expect(split.cashPartner).toBe(sheet.partnerNet);
     }
     expect(monthNetByChannel(payments, expenses, "2026-09")).toEqual({
-      bank: 700,
+      bank: 630,
       cashMine: 500,
       cashPartner: 350,
-      unknown: -70,
+      unknown: -30,
     });
     expect(monthNetByChannel(payments, expenses, "2026-09", true)).toEqual({
-      bank: -1300,
+      bank: -1370,
       cashMine: 5500,
       cashPartner: 350,
-      unknown: -70,
+      unknown: -30,
     });
   });
 });

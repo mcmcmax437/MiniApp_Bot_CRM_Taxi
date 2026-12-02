@@ -227,7 +227,8 @@ export function monthNetByChannel(
     if (monthKeyFromIso(e.date) !== monthKey) continue;
     if (expenseBucket(e) === "purchase" && !includeCarDeals) continue;
     if (e.paidByPartner) out.cashPartner -= e.amount;
-    else if (e.method === PaymentMethod.BANK) out.bank -= e.amount;
+    // Taxes are always paid by bank transfer, even when no method was recorded.
+    else if (e.method === PaymentMethod.BANK || (!e.method && e.category === ExpenseCategory.TAX)) out.bank -= e.amount;
     else if (e.method === PaymentMethod.CASH) out.cashMine -= e.amount;
     else out.unknown -= e.amount;
   }
