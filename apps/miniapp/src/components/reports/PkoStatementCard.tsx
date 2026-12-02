@@ -60,12 +60,32 @@ function RecordRow(props: { record: TrackerRecord }) {
   );
 }
 
-function Group(props: { title: string; hint?: string; tone?: "warn" | "muted"; count: number; children: ReactNode; defaultOpen?: boolean }) {
+const total = (amounts: number[]) => Math.round(amounts.reduce((s, v) => s + v, 0) * 100) / 100;
+
+function Group(props: {
+  title: string;
+  hint?: string;
+  tone?: "warn" | "muted";
+  /** ok: settled (green check); bad: needs attention (red cross). */
+  status?: "ok" | "bad";
+  count: number;
+  sum: number;
+  children: ReactNode;
+  defaultOpen?: boolean;
+}) {
   if (props.count === 0) return null;
   return (
     <details className={`crm-pko-check__group crm-pko-check__group--${props.tone ?? "muted"}`} open={props.defaultOpen}>
       <summary>
-        <span>{props.title}</span>
+        {props.status ? (
+          <span className={`crm-pko-check__status crm-pko-check__status--${props.status}`} aria-hidden>
+            {props.status === "ok" ? "✓" : "✕"}
+          </span>
+        ) : null}
+        <span className="crm-pko-check__group-title">{props.title}</span>
+        <span className={`crm-pko-check__group-sum${props.sum > 0 ? " crm-pko-check__amount--in" : ""}`}>
+          {signed(props.sum)}
+        </span>
         <span className="crm-pko-check__count">{props.count}</span>
       </summary>
       {props.hint ? <p className="crm-form-hint crm-pko-check__group-hint">{props.hint}</p> : null}
@@ -239,7 +259,9 @@ export function PkoStatementCard() {
               title={t("reports.pkoFlaggedTitle")}
               hint={t("reports.pkoFlaggedHint")}
               tone="warn"
+              status="bad"
               count={check.flagged.length}
+              sum={total(check.flagged.map((f) => f.line.amount))}
               defaultOpen
             >
               {check.flagged.map((f) => (
@@ -251,7 +273,9 @@ export function PkoStatementCard() {
               title={t("reports.pkoMissingTitle")}
               hint={t("reports.pkoMissingHint")}
               tone="warn"
+              status="bad"
               count={check.missingInBank.length}
+              sum={total(check.missingInBank.map((r) => r.amount))}
               defaultOpen
             >
               {check.missingInBank.map((r) => (
@@ -262,7 +286,9 @@ export function PkoStatementCard() {
             <Group
               title={t("reports.pkoPartialTitle")}
               hint={t("reports.pkoPartialHint")}
+              status="ok"
               count={check.matches.filter((m) => m.kind === "partial").length}
+              sum={total(check.matches.filter((m) => m.kind === "partial").map((m) => m.lines[0]!.amount))}
               defaultOpen
             >
               {check.matches
@@ -272,13 +298,21 @@ export function PkoStatementCard() {
                 ))}
             </Group>
 
-            <Group title={t("reports.pkoOtherTitle")} hint={t("reports.pkoOtherHint")} count={check.otherDebits.lines.length}>
+            <Group title={t("reports.pkoOtherTitle")} hint={t("reports.pkoOtherHint")} status="ok"
+              count={check.otherDebits.lines.length}
+              sum={check.otherDebits.total}
+            >
               {check.otherDebits.lines.map((l) => (
                 <BankRow key={l.id} line={l} />
               ))}
             </Group>
 
-            <Group title={t("reports.pkoTopUpsTitle")} count={check.topUps.lines.length}>
+            <Group
+              title={t("reports.pkoTopUpsTitle")}
+              status="ok"
+              count={check.topUps.lines.length}
+              sum={check.topUps.total}
+            >
               {check.topUps.lines.map((l) => (
                 <BankRow key={l.id} line={l} />
               ))}
@@ -286,7 +320,9 @@ export function PkoStatementCard() {
 
             <Group
               title={t("reports.pkoMatchedTitle")}
+              status="ok"
               count={check.matches.filter((m) => m.kind !== "partial").length}
+              sum={total(check.matches.filter((m) => m.kind !== "partial").flatMap((m) => m.lines.map((l) => l.amount)))}
             >
               {check.matches
                 .filter((m) => m.kind !== "partial")
@@ -307,7 +343,7 @@ export function PkoStatementCard() {
                 )}
             </Group>
 
-            <Group title={t("reports.pkoPendingTitle")} count={check.pending.lines.length}>
+            <Group title={t("reports.pkoPendingTitle")} count={check.pending.lines.length} sum={check.pending.total}>
               {check.pending.lines.map((l) => (
                 <BankRow key={l.id} line={l} />
               ))}

@@ -53,6 +53,8 @@ function purchasePartRows(parts: CarPurchasePartInput[]) {
     currency: p.currency,
     fleetAmount: p.fleetAmount,
     note: p.note ?? null,
+    method: p.method ?? null,
+    bank: p.method === "BANK" ? (p.bank ?? "NONE") : "NONE",
     sortOrder: i,
   }));
 }

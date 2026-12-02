@@ -33,18 +33,29 @@ export function expenseDisplaySubtitle(
     category: ExpenseCategory;
     car?: { plate: string } | null;
     cars?: { plate: string }[] | null;
+    /** Null for older expenses recorded before the method was tracked. */
+    method?: string | null;
+    bank?: string | null;
   },
   dateLabel: string,
   t: Translate,
   noneLabel: string,
 ): string {
   const hasCustomTitle = Boolean(expense.note?.trim() || expense.tag?.trim());
+  // Who paid matters more than how when someone else covered it.
+  const paidBySomeoneElse = expense.paidByFather || expense.paidByPartner;
+  const methodLabel = expense.method && !paidBySomeoneElse ? t(`finance.${expense.method}`) : null;
+  const bank =
+    methodLabel && expense.method === "BANK" && expense.bank && expense.bank !== "NONE"
+      ? t(`finance.bank_${expense.bank}`)
+      : null;
   return [
     dateLabel,
     expensePlateLabel(expense, noneLabel),
     expense.paidByFather ? t("finance.paidByFather") : null,
     expense.paidByPartner ? t("finance.paidByPartner") : null,
     hasCustomTitle ? t(`finance.${expense.category}`) : null,
+    bank ? `${methodLabel} · ${bank}` : methodLabel,
   ]
     .filter(Boolean)
     .join(" · ");

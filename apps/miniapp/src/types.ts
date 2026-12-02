@@ -42,6 +42,8 @@ export interface Car {
     currency: string;
     fleetAmount: number;
     note?: string | null;
+    method?: PaymentMethod | null;
+    bank?: PaymentBank;
     sortOrder?: number;
   }>;
   tireBrand?: string | null;

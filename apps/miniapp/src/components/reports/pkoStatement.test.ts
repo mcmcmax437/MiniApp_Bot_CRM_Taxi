@@ -134,4 +134,28 @@ describe("checkStatement", () => {
     // 300 top-up − 317.90 personal − 400 PIT share + 1223.85 untracked payout − 700 ghost
     expect(check.difference).toBe(105.95);
   });
+
+  it("pairs fleet lines recorded up to 10 days later, including cash withdrawn for a cash expense", () => {
+    const late = statement(10000, [
+      { date: "2026-11-22", type: "Przelew z rachunku", amount: -2500, details: ["Nazwa odbiorcy: SELLER", "Tytuł: ZADATEK ZA SAMOCHOD SK234VM"] },
+      { date: "2026-11-22", type: "Przelew z rachunku", amount: -2500, details: ["Nazwa odbiorcy: SELLER", "Tytuł: ZADATEK ZA SAMOCHOD SK234VM"] },
+      { date: "2026-11-22", type: "Wypłata z bankomatu", amount: -3000, details: ["Lokalizacja: Adres: BANKOMAT UL. DWORCOWA 2"] },
+      { date: "2026-11-23", type: "Płatność kartą", amount: -3000, details: ["Lokalizacja: Adres: SHOP"] },
+    ]);
+    const records = trackerRecordsForPko(
+      [],
+      [
+        expense({ id: "e-dep", amount: 5000, date: "2026-11-28T12:00:00.000Z", category: ExpenseCategory.CAR_PURCHASE, cars: [{ id: "c1", plate: "SK234VM" }] }),
+        expense({ id: "e-atm", amount: 3000, date: "2026-11-28T12:00:00.000Z", category: ExpenseCategory.CAR_PURCHASE, method: PaymentMethod.CASH, bank: PaymentBank.NONE }),
+      ],
+    );
+    const check = checkStatement(parsePkoStatement(late), records, cars)!;
+    expect(check.matches.map((m) => [m.kind, m.records.map((r) => r.id).join("+"), m.lines.length])).toEqual([
+      ["exact", "e-atm", 1],
+      ["combined", "e-dep", 2],
+    ]);
+    // The shop bill of the same amount stays personal.
+    expect(check.otherDebits.total).toBe(-3000);
+    expect(check.flagged).toEqual([]);
+  });
 });

@@ -195,6 +195,9 @@ export const carPurchasePartSchema = z.object({
   /** Amount counted toward purchase price / expenses in the owner's currency. */
   fleetAmount: z.number().finite().gt(0),
   note: z.string().trim().max(500).optional().nullable(),
+  /** How this part was paid; null/absent = not specified. */
+  method: z.nativeEnum(PaymentMethod).optional().nullable(),
+  bank: z.nativeEnum(PaymentBank).optional(),
 });
 export type CarPurchasePartInput = z.infer<typeof carPurchasePartSchema>;
 

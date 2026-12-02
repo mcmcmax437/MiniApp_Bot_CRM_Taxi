@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Currency } from "@taxi/shared";
+import { Currency, PaymentBank, PaymentMethod } from "@taxi/shared";
 import { purchaseExpenseNote, purchaseExpenseRows } from "./purchase-expenses.js";
 
 const eurPart = {
@@ -57,6 +57,25 @@ describe("purchaseExpenseRows", () => {
       "Purchase of OP8645U · 10000 PLN · 5",
       "Purchase of OP8645U · 10000 PLN · 6",
       "Purchase of OP8645U · 10000 PLN · 7",
+    ]);
+  });
+
+  it("carries how each part was paid onto its expense", () => {
+    const rows = purchaseExpenseRows({
+      ownerId: "own1",
+      carId: "car1",
+      plate: "SK234VM",
+      date: new Date("2026-11-28T12:00:00.000Z"),
+      parts: [
+        { amount: 5000, currency: Currency.PLN, fleetAmount: 5000, note: "deposit", method: PaymentMethod.BANK, bank: PaymentBank.PKO },
+        { amount: 3000, currency: Currency.PLN, fleetAmount: 3000, note: "ATM", method: PaymentMethod.CASH, bank: PaymentBank.PKO },
+        { amount: 1000, currency: Currency.PLN, fleetAmount: 1000, note: "old" },
+      ],
+    });
+    expect(rows.map((r) => [r.method, r.bank])).toEqual([
+      ["BANK", "PKO"],
+      ["CASH", "NONE"],
+      [null, "NONE"],
     ]);
   });
 });

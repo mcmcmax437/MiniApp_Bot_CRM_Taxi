@@ -192,6 +192,8 @@ export type TrackerRecord = {
   plates: string[];
   names: string[];
   category?: ExpenseCategory;
+  /** Expense recorded as cash: can only be paid by an ATM withdrawal from the account. */
+  cash: boolean;
 };
 
 /** Payments and expenses that could have gone through the PKO account. */
@@ -212,11 +214,11 @@ export function trackerRecordsForPko(payments: Payment[], expenses: Expense[]): 
       label: [p.driver?.fullName, plate, p.note].filter(Boolean).join(" · "),
       plates: plate ? [plate] : [],
       names: p.driver?.fullName ? [p.driver.fullName] : [],
+      cash: false,
     });
   }
   for (const e of expenses) {
     if (e.paidByPartner || e.paidByFather) continue;
-    if (e.method === PaymentMethod.CASH) continue;
     const bank = e.bank ?? PaymentBank.NONE;
     if (e.method === PaymentMethod.BANK && bank !== PaymentBank.PKO && bank !== PaymentBank.NONE) continue;
     const plates = (e.cars?.length ? e.cars : e.car ? [e.car] : []).map((c) => c.plate);
@@ -230,6 +232,7 @@ export function trackerRecordsForPko(payments: Payment[], expenses: Expense[]): 
       plates,
       names: [],
       category: e.category,
+      cash: e.method === PaymentMethod.CASH,
     });
   }
   return out;
@@ -272,6 +275,9 @@ export function isPersonalTopUp(line: BankLine): boolean {
 }
 
 const MATCH_WINDOW_DAYS = 3;
+/** Wider window for lines that clearly belong to the fleet (plate, ATM, tax…),
+ *  e.g. cash withdrawn a week before the car purchase was recorded. */
+const WIDE_WINDOW_DAYS = 10;
 
 export type MatchKind = "exact" | "combined" | "partial";
 
@@ -357,8 +363,8 @@ export function checkStatement(
   const to = dates[dates.length - 1]!;
 
   const inWindow = (r: TrackerRecord) =>
-    dayNumber(r.date) >= dayNumber(from) - MATCH_WINDOW_DAYS &&
-    dayNumber(r.date) <= dayNumber(to) + MATCH_WINDOW_DAYS;
+    dayNumber(r.date) >= dayNumber(from) - WIDE_WINDOW_DAYS &&
+    dayNumber(r.date) <= dayNumber(to) + WIDE_WINDOW_DAYS;
   const candidates = records.filter(inWindow);
 
   const topUpLines = lines.filter((l) => !l.pending && isPersonalTopUp(l));
@@ -368,29 +374,47 @@ export function checkStatement(
   const recordById = new Map(candidates.map((r) => [r.id, r]));
   const matches: StatementMatch[] = [];
 
-  const near = (l: BankLine, r: TrackerRecord) => daysApart(l.date, r.date) <= MATCH_WINDOW_DAYS;
   const sameSign = (a: number, b: number) => Math.sign(a) === Math.sign(b);
+  const isCashLine = (l: BankLine) => hintFor(l, [])?.hint === "cash";
+  /** A cash expense can only pair with an ATM withdrawal. */
+  const compatible = (l: BankLine, r: TrackerRecord) => !r.cash || isCashLine(l);
+  type Rule = { days: number; ok: (l: BankLine, r: TrackerRecord) => boolean };
+  const tight: Rule = { days: MATCH_WINDOW_DAYS, ok: compatible };
+  const wide: Rule = {
+    days: WIDE_WINDOW_DAYS,
+    ok: (l, r) => {
+      if (!compatible(l, r)) return false;
+      if (textScore(l, r) >= 2) return true;
+      const hint = hintFor(l, carPlates)?.hint;
+      return hint === "plate" || hint === "car" || hint === "cash" || hint === "tax" || hint === "insurance";
+    },
+  };
+  const fits = (rule: Rule, l: BankLine, r: TrackerRecord) =>
+    daysApart(l.date, r.date) <= rule.days && rule.ok(l, r);
 
   // 1. One line ↔ one record with the same amount; closest date and best name match first.
-  const pairs: { l: BankLine; r: TrackerRecord; score: number }[] = [];
-  for (const id of openLines) {
-    const l = lineById.get(id)!;
-    for (const r of candidates) {
-      if (cents(l.amount) !== cents(r.amount) || !near(l, r)) continue;
-      const score = textScore(l, r) * 10 - daysApart(l.date, r.date) + (r.explicitPko ? 1 : 0);
-      pairs.push({ l, r, score });
+  const exactPass = (rule: Rule) => {
+    const pairs: { l: BankLine; r: TrackerRecord; score: number }[] = [];
+    for (const id of openLines) {
+      const l = lineById.get(id)!;
+      for (const rid of openRecords) {
+        const r = recordById.get(rid)!;
+        if (cents(l.amount) !== cents(r.amount) || !fits(rule, l, r)) continue;
+        const score = textScore(l, r) * 10 - daysApart(l.date, r.date) + (r.explicitPko ? 1 : 0);
+        pairs.push({ l, r, score });
+      }
     }
-  }
-  pairs.sort((a, b) => b.score - a.score);
-  for (const { l, r } of pairs) {
-    if (!openLines.has(l.id) || !openRecords.has(r.id)) continue;
-    openLines.delete(l.id);
-    openRecords.delete(r.id);
-    matches.push({ kind: "exact", lines: [l], records: [r], remainder: 0 });
-  }
+    pairs.sort((a, b) => b.score - a.score);
+    for (const { l, r } of pairs) {
+      if (!openLines.has(l.id) || !openRecords.has(r.id)) continue;
+      openLines.delete(l.id);
+      openRecords.delete(r.id);
+      matches.push({ kind: "exact", lines: [l], records: [r], remainder: 0 });
+    }
+  };
 
   // 2. Several records paid in one transfer, or one record paid in several (2–3).
-  const combine = (manyRecords: boolean) => {
+  const combine = (manyRecords: boolean, rule: Rule) => {
     const singles = manyRecords
       ? [...openLines].map((id) => lineById.get(id)!).filter((l) => !l.pending)
       : [...openRecords].map((id) => recordById.get(id)!);
@@ -399,10 +423,12 @@ export function checkStatement(
       const pool = manyRecords
         ? [...openRecords]
             .map((id) => recordById.get(id)!)
-            .filter((r) => sameSign(r.amount, single.amount) && near(single as BankLine, r))
+            .filter((r) => sameSign(r.amount, single.amount) && fits(rule, single as BankLine, r))
         : [...openLines]
             .map((id) => lineById.get(id)!)
-            .filter((l) => !l.pending && sameSign(l.amount, single.amount) && near(l, single as TrackerRecord));
+            .filter(
+              (l) => !l.pending && sameSign(l.amount, single.amount) && fits(rule, l, single as TrackerRecord),
+            );
       if (pool.length < 2 || pool.length > 14) continue;
       const hit = subsetsUpTo<{ id: string; amount: number }>(pool, 3).find(
         (set) => cents(sum(set.map((x) => x.amount))) === cents(single.amount),
@@ -419,8 +445,9 @@ export function checkStatement(
       }
     }
   };
-  combine(true);
-  combine(false);
+  exactPass(tight);
+  combine(true, tight);
+  combine(false, tight);
 
   // 3. A bank line larger than the record it pays (e.g. PIT 1000 of which 600 is
   //    the fleet's share, the rest covered personally). Only for taxes or when
@@ -434,6 +461,7 @@ export function checkStatement(
           !l.pending &&
           sameSign(l.amount, r.amount) &&
           Math.abs(l.amount) > Math.abs(r.amount) &&
+          !r.cash &&
           daysApart(l.date, r.date) <= MATCH_WINDOW_DAYS &&
           (r.category === ExpenseCategory.TAX
             ? hintFor(l, [])?.hint === "tax"
@@ -446,6 +474,12 @@ export function checkStatement(
     openRecords.delete(r.id);
     matches.push({ kind: "partial", lines: [l], records: [r], remainder: sum([l.amount, -r.amount]) });
   }
+
+  // 4. Same as 1–2 with a wider date window, only for lines that clearly
+  //    belong to the fleet.
+  exactPass(wide);
+  combine(true, wide);
+  combine(false, wide);
 
   // Fleet totals: matched records on booked lines plus explicit-PKO records the
   // bank never saw (they were supposed to be there).

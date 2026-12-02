@@ -9175,6 +9175,40 @@ select.crm-input option {
   color: #ffb74d;
 }
 
+.crm-pko-check__group-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.crm-pko-check__group-sum {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.crm-pko-check__status {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.crm-pko-check__status--ok {
+  background: rgba(105, 240, 174, 0.18);
+  color: #69f0ae;
+}
+
+.crm-pko-check__status--bad {
+  background: rgba(255, 82, 82, 0.18);
+  color: #ff6e6e;
+}
+
 .crm-pko-check__group-hint {
   margin: -4px 14px 8px;
 }

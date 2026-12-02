@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Currency, type CarPurchasePartInput } from "@taxi/shared";
+import { Currency, PaymentBank, PaymentMethod, type CarPurchasePartInput } from "@taxi/shared";
 import {
   CURRENCY_META,
   CURRENCY_OPTIONS,
@@ -21,6 +21,9 @@ export type PurchasePartDraft = {
   rate: number | "";
   fleetAmount: number | "";
   note: string;
+  /** How this part was paid; "" = not specified. */
+  method: PaymentMethod | "";
+  bank: PaymentBank;
   /** True when rate came from the live FX feed (not a manual override). */
   rateFromMarket?: boolean;
 };
@@ -59,6 +62,8 @@ export function emptyPurchasePart(currency: Currency = getAppCurrency()): Purcha
     rate: 1,
     fleetAmount: "",
     note: "",
+    method: "",
+    bank: PaymentBank.NONE,
     rateFromMarket: currency === getAppCurrency(),
   };
 }
@@ -70,6 +75,8 @@ export function partsFromCar(
         currency: string;
         fleetAmount: number;
         note?: string | null;
+        method?: PaymentMethod | null;
+        bank?: PaymentBank | null;
       }>
     | undefined,
 ): PurchasePartDraft[] {
@@ -85,6 +92,8 @@ export function partsFromCar(
       rate: deriveRate(p.amount, p.fleetAmount),
       fleetAmount: p.fleetAmount,
       note: p.note ?? "",
+      method: p.method ?? "",
+      bank: p.bank ?? PaymentBank.NONE,
       rateFromMarket: false,
     };
   });
@@ -97,12 +106,17 @@ export function serializePurchaseParts(parts: PurchasePartDraft[]): CarPurchaseP
   const out: CarPurchasePartInput[] = [];
   for (const p of parts) {
     if (p.amount === "" || p.amount <= 0) return null;
+    const paidWith = {
+      method: p.method || null,
+      bank: p.method === PaymentMethod.BANK ? p.bank : PaymentBank.NONE,
+    };
     if (p.currency === fleet) {
       out.push({
         amount: p.amount,
         currency: p.currency,
         fleetAmount: p.amount,
         note: p.note.trim() || null,
+        ...paidWith,
       });
       continue;
     }
@@ -114,6 +128,7 @@ export function serializePurchaseParts(parts: PurchasePartDraft[]): CarPurchaseP
       currency: p.currency,
       fleetAmount,
       note: p.note.trim() || null,
+      ...paidWith,
     });
   }
   return out;
@@ -352,6 +367,43 @@ export function PurchasePartsEditor(props: {
                 ) : null}
               </>
             ) : null}
+            <div className="crm-purchase-part__row">
+              <Field label={t("finance.method")}>
+                <SelectInput
+                  value={part.method}
+                  onChange={(v) => {
+                    const method = v as PaymentMethod | "";
+                    patch(part.key, {
+                      method,
+                      // Pick PKO for a new bank part; keep an earlier choice.
+                      bank:
+                        method === PaymentMethod.BANK
+                          ? part.bank === PaymentBank.NONE
+                            ? PaymentBank.PKO
+                            : part.bank
+                          : PaymentBank.NONE,
+                    });
+                  }}
+                  options={[
+                    { value: "", label: t("finance.methodUnknown") },
+                    { value: PaymentMethod.CASH, label: t(`finance.${PaymentMethod.CASH}`) },
+                    { value: PaymentMethod.BANK, label: t(`finance.${PaymentMethod.BANK}`) },
+                  ]}
+                />
+              </Field>
+              {part.method === PaymentMethod.BANK ? (
+                <Field label={t("finance.bank")}>
+                  <SelectInput
+                    value={part.bank}
+                    onChange={(v) => patch(part.key, { bank: v as PaymentBank })}
+                    options={[PaymentBank.PKO, PaymentBank.CA, PaymentBank.NONE].map((x) => ({
+                      value: x,
+                      label: x === PaymentBank.NONE ? t("common.none") : t(`finance.bank_${x}`),
+                    }))}
+                  />
+                </Field>
+              ) : null}
+            </div>
             <Field label={t("finance.note")}>
               <TextInput
                 value={part.note}

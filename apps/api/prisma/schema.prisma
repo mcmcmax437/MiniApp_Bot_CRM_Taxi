@@ -231,6 +231,9 @@ model CarPurchasePart {
   currency    String
   fleetAmount Float
   note        String?  @db.VarChar(500)
+  /// Null: not specified (parts saved before the method was tracked).
+  method      PaymentMethod?
+  bank        PaymentBank    @default(NONE)
   sortOrder   Int      @default(0)
   createdAt   DateTime @default(now())
 

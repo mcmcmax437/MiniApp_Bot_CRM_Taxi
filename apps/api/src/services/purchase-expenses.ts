@@ -1,4 +1,4 @@
-import { Currency, ExpenseCategory, type CarPurchasePartInput } from "@taxi/shared";
+import { Currency, ExpenseCategory, PaymentBank, PaymentMethod, type CarPurchasePartInput } from "@taxi/shared";
 import { prisma } from "../prisma.js";
 import { replaceExpenseCarLinks } from "./expense-cars.js";
 
@@ -34,6 +34,8 @@ export function purchaseExpenseRows(args: {
   date: Date;
   note: string;
   tag: string;
+  method: PaymentMethod | null;
+  bank: PaymentBank;
 }> {
   const multi = args.parts.length > 1;
   return args.parts.map((part) => ({
@@ -44,6 +46,8 @@ export function purchaseExpenseRows(args: {
     date: args.date,
     note: purchaseExpenseNote(args.plate, part, multi),
     tag: "car-purchase",
+    method: part.method ?? null,
+    bank: part.method === PaymentMethod.BANK ? (part.bank ?? PaymentBank.NONE) : PaymentBank.NONE,
   }));
 }
 
@@ -54,12 +58,16 @@ const purchaseExpenseWhere = (ownerId: string, carId: string) =>
     OR: [{ category: ExpenseCategory.CAR_PURCHASE }, { tag: "car-purchase" }],
   }) as never;
 
-function toPartInput(part: {
+type StoredPart = {
   amount: number;
   currency: string;
   fleetAmount: number;
   note: string | null;
-}): CarPurchasePartInput {
+  method?: string | null;
+  bank?: string | null;
+};
+
+function toPartInput(part: StoredPart): CarPurchasePartInput {
   const currency = (Object.values(Currency) as string[]).includes(part.currency)
     ? (part.currency as CarPurchasePartInput["currency"])
     : Currency.PLN;
@@ -68,6 +76,12 @@ function toPartInput(part: {
     currency,
     fleetAmount: part.fleetAmount,
     note: part.note,
+    method: (Object.values(PaymentMethod) as string[]).includes(part.method ?? "")
+      ? (part.method as PaymentMethod)
+      : null,
+    bank: (Object.values(PaymentBank) as string[]).includes(part.bank ?? "")
+      ? (part.bank as PaymentBank)
+      : PaymentBank.NONE,
   };
 }
 
@@ -75,12 +89,7 @@ type CarWithParts = {
   id: string;
   plate: string;
   purchaseDate: Date | null;
-  purchaseParts: Array<{
-    amount: number;
-    currency: string;
-    fleetAmount: number;
-    note: string | null;
-  }>;
+  purchaseParts: StoredPart[];
 };
 
 /** Replace auto-created CAR_PURCHASE expenses so they match the current split. */
