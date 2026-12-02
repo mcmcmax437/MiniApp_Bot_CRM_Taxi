@@ -1,7 +1,7 @@
 import { ExpenseCategory, PaymentMethod, PaymentType } from "@taxi/shared";
 import { describe, expect, it } from "vitest";
-import type { Expense, Payment } from "../../types";
-import { sumMonthSheet } from "./monthSheet";
+import type { Car, Expense, Payment } from "../../types";
+import { monthCarDeals, sumMonthSheet } from "./monthSheet";
 
 function payment(partial: Partial<Payment> & Pick<Payment, "amount" | "method">): Payment {
   return {
@@ -77,5 +77,49 @@ describe("sumMonthSheet", () => {
     expect(hidden.expenseMine).toBe(0);
     expect(shown.expenseMine).toBe(20000);
     expect(shown.net).toBe(-20000);
+  });
+});
+
+describe("car sales and purchases", () => {
+  const car = (id: string, plate: string, extra: Partial<Car> = {}) =>
+    ({ id, plate, make: "Toyota", model: "Prius", year: null, status: "ACTIVE", insuranceExpiry: null, inspectionExpiry: null, notes: null, ...extra }) as Car;
+  const cars = [car("sold", "PY5542H", { purchasePrice: 12000, salePrice: 15000 }), car("new", "SK234VM", { purchasePrice: 9000 })];
+  const payments = [
+    payment({ id: "s1", amount: 1000, method: PaymentMethod.BANK, type: PaymentType.SALE, carId: "sold", date: "2026-10-30" }),
+    payment({ id: "s2", amount: 6000, method: PaymentMethod.CASH, type: PaymentType.SALE, carId: "sold", date: "2026-11-05" }),
+    payment({ id: "s3", amount: 2000, method: PaymentMethod.CASH, type: PaymentType.SALE, carId: "sold", receivedByPartner: true, date: "2026-11-06" }),
+    payment({ id: "r", amount: 500, method: PaymentMethod.CASH, date: "2026-11-07" }),
+  ];
+  const expenses = [
+    expense({ id: "b1", amount: 5000, category: ExpenseCategory.CAR_PURCHASE, carId: "new", method: PaymentMethod.BANK, date: "2026-11-28" }),
+    expense({ id: "b2", amount: 3000, category: ExpenseCategory.CAR_PURCHASE, carId: "new", method: PaymentMethod.CASH, date: "2026-11-28" }),
+    expense({ id: "b3", amount: 1000, category: ExpenseCategory.CAR_PURCHASE, carId: "new", paidByPartner: true, date: "2026-11-28" }),
+    expense({ id: "x", amount: 200, date: "2026-11-10" }),
+  ];
+
+  it("lists each car with the money that moved and what is still owed", () => {
+    const deals = monthCarDeals(payments, expenses, cars, "2026-11");
+    expect(deals.sold).toBe(8000);
+    expect(deals.bought).toBe(9000);
+    const sold = deals.rows.find((r) => r.carId === "sold")!;
+    expect(sold.sold).toEqual({ total: 8000, cashMine: 6000, cashPartner: 2000, bank: 0 });
+    // October deposit counts toward what was received for the sale.
+    expect(sold.saleReceived).toBe(9000);
+    expect(sold.saleRemaining).toBe(6000);
+    expect(sold.margin).toBe(3000);
+    const bought = deals.rows.find((r) => r.carId === "new")!;
+    expect(bought.bought).toEqual({ total: 9000, cash: 3000, bank: 5000, partner: 1000, unknown: 0 });
+    expect(bought.margin).toBeNull();
+  });
+
+  it("works out what the fleet earned without car deals", () => {
+    const off = sumMonthSheet(payments, expenses, "2026-11");
+    expect(off.carSales).toBe(8000);
+    expect(off.carPurchases).toBe(9000);
+    expect(off.net).toBe(8300);
+    expect(off.netWithoutCars).toBe(300);
+    const on = sumMonthSheet(payments, expenses, "2026-11", true);
+    expect(on.net).toBe(-700);
+    expect(on.netWithoutCars).toBe(300);
   });
 });

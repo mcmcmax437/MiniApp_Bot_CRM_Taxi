@@ -1,5 +1,5 @@
 import { ExpenseCategory, PaymentMethod, PaymentType, isCarPurchaseExpense } from "@taxi/shared";
-import type { Expense, Payment } from "../../types";
+import type { Car, Expense, Payment } from "../../types";
 import { isIncomePayment, monthKeyFromIso } from "./partnerSettlementFormat";
 
 export type MonthSheet = {
@@ -17,6 +17,12 @@ export type MonthSheet = {
   partnerNet: number;
   /** All income minus all expenses. */
   net: number;
+  /** Car sale money in this month (part of the income above). */
+  carSales: number;
+  /** Car purchase money in this month (in the expenses above only when included). */
+  carPurchases: number;
+  /** Net with car sales and purchases taken out: what the fleet itself earned. */
+  netWithoutCars: number;
 };
 
 function round2(n: number): number {
@@ -36,6 +42,9 @@ export function emptyMonthSheet(monthKey: string): MonthSheet {
     expenseSum: 0,
     partnerNet: 0,
     net: 0,
+    carSales: 0,
+    carPurchases: 0,
+    netWithoutCars: 0,
   };
 }
 
@@ -44,7 +53,6 @@ export function monthSheetKeys(
   expenses: Expense[],
   from: string,
   to: string,
-  includeCarPurchases = false,
 ): string[] {
   const keys = new Set<string>();
   const fromKey = from.slice(0, 7);
@@ -58,7 +66,7 @@ export function monthSheetKeys(
   for (const e of expenses) {
     const key = monthKeyFromIso(e.date);
     if (key < fromKey || key > toKey) continue;
-    if (!includeCarPurchases && isCarPurchaseExpense(e)) continue;
+    // Purchase months always show: the car deals block lists them.
     keys.add(key);
   }
   return [...keys].sort();
@@ -76,6 +84,7 @@ export function sumMonthSheet(
   for (const p of payments) {
     if (monthKeyFromIso(p.date) !== monthKey) continue;
     if (!isIncomePayment(p.type as PaymentType)) continue;
+    if (p.type === PaymentType.SALE) out.carSales += p.amount;
     if (p.method === PaymentMethod.BANK) out.bankIncome += p.amount;
     else if (p.receivedByPartner) out.cashPartner += p.amount;
     else out.cashMine += p.amount;
@@ -83,7 +92,9 @@ export function sumMonthSheet(
 
   for (const e of expenses) {
     if (monthKeyFromIso(e.date) !== monthKey) continue;
-    if (!includeCarPurchases && isCarPurchaseExpense(e)) continue;
+    const purchase = isCarPurchaseExpense(e);
+    if (purchase) out.carPurchases += e.amount;
+    if (!includeCarPurchases && purchase) continue;
     if (e.category === ExpenseCategory.TAX) out.tax += e.amount;
     else if (e.paidByPartner) out.expensePartner += e.amount;
     else out.expenseMine += e.amount;
@@ -99,5 +110,100 @@ export function sumMonthSheet(
   out.expenseSum = round2(out.expensePartner + out.expenseMine + out.tax);
   out.partnerNet = round2(out.cashPartner - out.expensePartner);
   out.net = round2(out.incomeSum - out.expenseSum);
+  out.carSales = round2(out.carSales);
+  out.carPurchases = round2(out.carPurchases);
+  out.netWithoutCars = round2(out.net - out.carSales + (includeCarPurchases ? out.carPurchases : 0));
   return out;
+}
+
+export type CarDealRow = {
+  carId: string | null;
+  plate: string;
+  title: string;
+  /** Purchase money paid this month, and how. */
+  bought: { total: number; cash: number; bank: number; partner: number; unknown: number };
+  /** Sale money received this month, and by whom. */
+  sold: { total: number; cashMine: number; cashPartner: number; bank: number };
+  purchasePrice: number | null;
+  salePrice: number | null;
+  /** Sale money received for this car up to the end of this month. */
+  saleReceived: number;
+  /** salePrice − saleReceived when the car is sold and not fully paid. */
+  saleRemaining: number;
+  /** salePrice − purchasePrice when both are known. */
+  margin: number | null;
+};
+
+export type CarDeals = { rows: CarDealRow[]; bought: number; sold: number };
+
+function expenseCarId(e: Expense): string | null {
+  return e.carId ?? e.cars?.[0]?.id ?? e.car?.id ?? null;
+}
+
+/** Cars bought or sold in a month, with the money that moved and what is still owed. */
+export function monthCarDeals(payments: Payment[], expenses: Expense[], cars: Car[], monthKey: string): CarDeals {
+  const carById = new Map(cars.map((c) => [c.id, c]));
+  const rows = new Map<string, CarDealRow>();
+  const row = (carId: string | null, plateHint?: string): CarDealRow => {
+    const key = carId ?? "none";
+    let r = rows.get(key);
+    if (!r) {
+      const car = carId ? carById.get(carId) : undefined;
+      r = {
+        carId,
+        plate: car?.plate ?? plateHint ?? "",
+        title: [car?.make, car?.model].filter(Boolean).join(" "),
+        bought: { total: 0, cash: 0, bank: 0, partner: 0, unknown: 0 },
+        sold: { total: 0, cashMine: 0, cashPartner: 0, bank: 0 },
+        purchasePrice: car?.purchasePrice ?? null,
+        salePrice: car?.salePrice ?? null,
+        saleReceived: 0,
+        saleRemaining: 0,
+        margin: null,
+      };
+      rows.set(key, r);
+    }
+    return r;
+  };
+
+  for (const e of expenses) {
+    if (monthKeyFromIso(e.date) !== monthKey || !isCarPurchaseExpense(e)) continue;
+    const r = row(expenseCarId(e), e.car?.plate ?? e.cars?.[0]?.plate);
+    r.bought.total += e.amount;
+    if (e.paidByPartner) r.bought.partner += e.amount;
+    else if (e.method === PaymentMethod.CASH) r.bought.cash += e.amount;
+    else if (e.method === PaymentMethod.BANK) r.bought.bank += e.amount;
+    else r.bought.unknown += e.amount;
+  }
+  for (const p of payments) {
+    if (p.type !== PaymentType.SALE || monthKeyFromIso(p.date) !== monthKey) continue;
+    const r = row(p.carId ?? p.car?.id ?? null, p.car?.plate);
+    r.sold.total += p.amount;
+    if (p.method === PaymentMethod.BANK) r.sold.bank += p.amount;
+    else if (p.receivedByPartner) r.sold.cashPartner += p.amount;
+    else r.sold.cashMine += p.amount;
+  }
+
+  const list = [...rows.values()];
+  for (const r of list) {
+    if (r.carId) {
+      r.saleReceived = round2(
+        payments
+          .filter((p) => p.type === PaymentType.SALE && (p.carId ?? p.car?.id) === r.carId && monthKeyFromIso(p.date) <= monthKey)
+          .reduce((s, p) => s + p.amount, 0),
+      );
+    } else {
+      r.saleReceived = round2(r.sold.total);
+    }
+    r.saleRemaining = r.salePrice != null ? Math.max(0, round2(r.salePrice - r.saleReceived)) : 0;
+    r.margin = r.salePrice != null && r.purchasePrice != null ? round2(r.salePrice - r.purchasePrice) : null;
+    for (const k of Object.keys(r.bought) as (keyof CarDealRow["bought"])[]) r.bought[k] = round2(r.bought[k]);
+    for (const k of Object.keys(r.sold) as (keyof CarDealRow["sold"])[]) r.sold[k] = round2(r.sold[k]);
+  }
+  list.sort((a, b) => b.sold.total + b.bought.total - (a.sold.total + a.bought.total));
+  return {
+    rows: list,
+    bought: round2(list.reduce((s, r) => s + r.bought.total, 0)),
+    sold: round2(list.reduce((s, r) => s + r.sold.total, 0)),
+  };
 }

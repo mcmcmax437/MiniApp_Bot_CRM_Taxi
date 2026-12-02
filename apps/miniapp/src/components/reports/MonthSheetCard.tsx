@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useExpenses, usePayments } from "../../hooks";
+import { useCars, useExpenses, usePayments } from "../../hooks";
 import { Icon } from "../crm";
 import { formatFinanceMonthLabel } from "../finance/FinanceUi";
 import { formatMoney } from "../ui";
-import { monthSheetKeys, sumMonthSheet, type MonthSheet } from "./monthSheet";
+import { monthCarDeals, monthSheetKeys, sumMonthSheet, type CarDeals, type MonthSheet } from "./monthSheet";
 import { ReportYearMonthPicker } from "./ReportYearMonthPicker";
 import { CollapsibleReportBlock, ReportBlockHead } from "./ReportSections";
 import { useReportYearMonths } from "./useReportYearMonths";
@@ -16,7 +16,116 @@ function signedNet(amount: number): { text: string; tone: "plus" | "minus" | "ze
   return { text: abs, tone: "zero" };
 }
 
-function MonthSheetTable(props: { sheet: MonthSheet; title: string }) {
+function joinParts(parts: Array<[string, number]>): string {
+  return parts
+    .filter(([, amount]) => amount > 0.005)
+    .map(([label, amount]) => `${label} ${formatMoney(amount)}`)
+    .join(" · ");
+}
+
+function CarDealsBlock(props: { deals: CarDeals; sheet: MonthSheet; includeCarPurchases: boolean }) {
+  const { t } = useTranslation();
+  const { deals, sheet } = props;
+  if (deals.rows.length === 0) return null;
+  const balance = signedNet(deals.sold - deals.bought);
+  const withoutCars = signedNet(sheet.netWithoutCars);
+  return (
+    <div className="crm-car-deals">
+      <div className="crm-car-deals__title">
+        <Icon name="car-01" size={16} color="currentColor" />
+        <span>{t("reports.carDealsTitle")}</span>
+      </div>
+      <ul className="crm-car-deals__list">
+        {deals.rows.map((r) => (
+          <li key={r.carId ?? "none"} className="crm-car-deals__row">
+            <div className="crm-car-deals__head">
+              <span className="crm-car-deals__plate">
+                {r.plate || t("reports.carDealsNoCar")}
+                {r.title ? <span className="crm-car-deals__model"> · {r.title}</span> : null}
+              </span>
+              <span className="crm-car-deals__amounts">
+                {r.sold.total > 0 ? <span className="crm-car-deals__in">+{formatMoney(r.sold.total)}</span> : null}
+                {r.bought.total > 0 ? <span className="crm-car-deals__out">−{formatMoney(r.bought.total)}</span> : null}
+              </span>
+            </div>
+            {r.bought.total > 0 ? (
+              <div className="crm-car-deals__line">
+                <strong>{t("reports.carDealsBought")}:</strong>{" "}
+                {joinParts([
+                  [t("reports.carDealsCash"), r.bought.cash],
+                  [t("reports.carDealsBank"), r.bought.bank],
+                  [t("reports.carDealsByPartner"), r.bought.partner],
+                  [t("reports.carDealsUnknown"), r.bought.unknown],
+                ])}
+              </div>
+            ) : null}
+            {r.sold.total > 0 ? (
+              <div className="crm-car-deals__line">
+                <strong>{t("reports.carDealsSold")}:</strong>{" "}
+                {joinParts([
+                  [t("reports.carDealsCashMine"), r.sold.cashMine],
+                  [t("reports.carDealsCashPartner"), r.sold.cashPartner],
+                  [t("reports.carDealsBank"), r.sold.bank],
+                ])}
+              </div>
+            ) : null}
+            {r.purchasePrice != null || r.salePrice != null ? (
+              <div className="crm-car-deals__line crm-car-deals__line--muted">
+                {[
+                  r.purchasePrice != null ? `${t("reports.carDealsPurchasePrice")} ${formatMoney(r.purchasePrice)}` : null,
+                  r.salePrice != null ? `${t("reports.carDealsSalePrice")} ${formatMoney(r.salePrice)}` : null,
+                  r.margin != null ? `${t("reports.carDealsMargin")} ${signedNet(r.margin).text}` : null,
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </div>
+            ) : null}
+            {r.salePrice != null && r.sold.total > 0 ? (
+              <div className={`crm-car-deals__line${r.saleRemaining > 0 ? " crm-car-deals__line--owed" : ""}`}>
+                {r.saleRemaining > 0
+                  ? t("reports.carDealsOwed", {
+                      received: formatMoney(r.saleReceived),
+                      price: formatMoney(r.salePrice),
+                      left: formatMoney(r.saleRemaining),
+                    })
+                  : t("reports.carDealsPaidInFull", { price: formatMoney(r.salePrice) })}
+              </div>
+            ) : null}
+          </li>
+        ))}
+      </ul>
+      <dl className="crm-car-deals__sum">
+        {deals.sold > 0 ? (
+          <div>
+            <dt>{t("reports.carDealsSoldTotal")}</dt>
+            <dd className="crm-car-deals__in">+{formatMoney(deals.sold)}</dd>
+          </div>
+        ) : null}
+        {deals.bought > 0 ? (
+          <div>
+            <dt>{t("reports.carDealsBoughtTotal")}</dt>
+            <dd className="crm-car-deals__out">−{formatMoney(deals.bought)}</dd>
+          </div>
+        ) : null}
+        {deals.sold > 0 && deals.bought > 0 ? (
+          <div>
+            <dt>{t("reports.carDealsBalance")}</dt>
+            <dd className={`crm-car-deals__${balance.tone === "minus" ? "out" : "in"}`}>{balance.text}</dd>
+          </div>
+        ) : null}
+        <div className="crm-car-deals__sum-total">
+          <dt>{t("reports.carDealsNetWithout")}</dt>
+          <dd className={`crm-car-deals__${withoutCars.tone === "minus" ? "out" : "in"}`}>{withoutCars.text}</dd>
+        </div>
+      </dl>
+      <p className="crm-form-hint">
+        {props.includeCarPurchases ? t("reports.carDealsHintIncluded") : t("reports.carDealsHintExcluded")}
+      </p>
+    </div>
+  );
+}
+
+function MonthSheetTable(props: { sheet: MonthSheet; title: string; deals: CarDeals; includeCarPurchases: boolean }) {
   const { t } = useTranslation();
   const s = props.sheet;
   const net = signedNet(s.net);
@@ -79,6 +188,7 @@ function MonthSheetTable(props: { sheet: MonthSheet; title: string }) {
         </div>
         <div className="crm-month-sheet__cell crm-month-sheet__sum">{formatMoney(s.expenseSum)}</div>
       </div>
+      <CarDealsBlock deals={props.deals} sheet={s} includeCarPurchases={props.includeCarPurchases} />
     </div>
   );
 }
@@ -88,6 +198,7 @@ export function MonthSheetCard() {
   const { t, i18n } = useTranslation();
   const payments = usePayments();
   const expenses = useExpenses();
+  const cars = useCars();
   const [includeCarPurchases, setIncludeCarPurchases] = useState(false);
   const {
     year,
@@ -104,8 +215,8 @@ export function MonthSheetCard() {
   const loading = payments.isLoading || expenses.isLoading;
 
   const monthKeys = useMemo(
-    () => monthSheetKeys(paymentList, expenseList, applied.from, applied.to, includeCarPurchases),
-    [paymentList, expenseList, applied.from, applied.to, includeCarPurchases],
+    () => monthSheetKeys(paymentList, expenseList, applied.from, applied.to),
+    [paymentList, expenseList, applied.from, applied.to],
   );
 
   useEffect(() => {
@@ -117,8 +228,11 @@ export function MonthSheetCard() {
       .filter((key) => monthKeys.includes(key))
       .sort()
       .reverse()
-      .map((key) => sumMonthSheet(paymentList, expenseList, key, includeCarPurchases));
-  }, [paymentList, expenseList, selectedMonths, monthKeys, includeCarPurchases]);
+      .map((key) => ({
+        sheet: sumMonthSheet(paymentList, expenseList, key, includeCarPurchases),
+        deals: monthCarDeals(paymentList, expenseList, cars.data ?? [], key),
+      }));
+  }, [paymentList, expenseList, cars.data, selectedMonths, monthKeys, includeCarPurchases]);
 
   const monthLabel = (monthKey: string) => formatFinanceMonthLabel(monthKey, i18n.language);
 
@@ -175,8 +289,14 @@ export function MonthSheetCard() {
             <p className="crm-form-hint">{t("reports.accountantNoMonthsSelected")}</p>
           </div>
         ) : (
-          sheets.map((sheet) => (
-            <MonthSheetTable key={sheet.monthKey} sheet={sheet} title={monthLabel(sheet.monthKey)} />
+          sheets.map(({ sheet, deals }) => (
+            <MonthSheetTable
+              key={sheet.monthKey}
+              sheet={sheet}
+              deals={deals}
+              includeCarPurchases={includeCarPurchases}
+              title={monthLabel(sheet.monthKey)}
+            />
           ))
         )}
       </div>
