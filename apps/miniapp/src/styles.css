@@ -9326,9 +9326,52 @@ select.crm-input option {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 8px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
   font-size: 13px;
   font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.crm-car-deals--open .crm-car-deals__title {
+  margin-bottom: 8px;
+}
+
+.crm-car-deals__title-text {
+  flex: 1;
+}
+
+.crm-car-deals__chevron {
+  transition: transform 0.2s ease;
+}
+
+.crm-car-deals__chevron--open {
+  transform: rotate(180deg);
+}
+
+.crm-month-sheet__cars {
+  gap: 6px;
+  border-top: 0;
+  border-left: 0;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+}
+
+.crm-month-sheet__cars--plus {
+  color: #69f0ae;
+}
+
+.crm-month-sheet__cars--minus {
+  color: #ff8a80;
 }
 
 .crm-car-deals__list {

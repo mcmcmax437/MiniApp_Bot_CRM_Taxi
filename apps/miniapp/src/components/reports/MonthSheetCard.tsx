@@ -23,104 +23,127 @@ function joinParts(parts: Array<[string, number]>): string {
     .join(" · ");
 }
 
-function CarDealsBlock(props: { deals: CarDeals; sheet: MonthSheet; includeCarPurchases: boolean }) {
+function CarDealsBlock(props: {
+  deals: CarDeals;
+  sheet: MonthSheet;
+  includeCarPurchases: boolean;
+  open: boolean;
+  onToggle: () => void;
+}) {
   const { t } = useTranslation();
   const { deals, sheet } = props;
   if (deals.rows.length === 0) return null;
   const balance = signedNet(deals.sold - deals.bought);
   const withoutCars = signedNet(sheet.netWithoutCars);
   return (
-    <div className="crm-car-deals">
-      <div className="crm-car-deals__title">
+    <div className={`crm-car-deals${props.open ? " crm-car-deals--open" : ""}`}>
+      <button type="button" className="crm-car-deals__title" aria-expanded={props.open} onClick={props.onToggle}>
         <Icon name="car-01" size={16} color="currentColor" />
-        <span>{t("reports.carDealsTitle")}</span>
-      </div>
-      <ul className="crm-car-deals__list">
-        {deals.rows.map((r) => (
-          <li key={r.carId ?? "none"} className="crm-car-deals__row">
-            <div className="crm-car-deals__head">
-              <span className="crm-car-deals__plate">
-                {r.plate || t("reports.carDealsNoCar")}
-                {r.title ? <span className="crm-car-deals__model"> · {r.title}</span> : null}
-              </span>
-              <span className="crm-car-deals__amounts">
-                {r.sold.total > 0 ? <span className="crm-car-deals__in">+{formatMoney(r.sold.total)}</span> : null}
-                {r.bought.total > 0 ? <span className="crm-car-deals__out">−{formatMoney(r.bought.total)}</span> : null}
-              </span>
+        <span className="crm-car-deals__title-text">{t("reports.carDealsTitle")}</span>
+        <span className={`crm-car-deals__${balance.tone === "minus" ? "out" : "in"}`}>{balance.text}</span>
+        <Icon
+          name="arrow-down-01"
+          size={18}
+          color="currentColor"
+          className={`crm-car-deals__chevron${props.open ? " crm-car-deals__chevron--open" : ""}`}
+        />
+      </button>
+      {props.open ? (
+        <>
+          <ul className="crm-car-deals__list">
+            {deals.rows.map((r) => (
+              <li key={r.carId ?? "none"} className="crm-car-deals__row">
+                <div className="crm-car-deals__head">
+                  <span className="crm-car-deals__plate">
+                    {r.plate || t("reports.carDealsNoCar")}
+                    {r.title ? <span className="crm-car-deals__model"> · {r.title}</span> : null}
+                  </span>
+                  <span className="crm-car-deals__amounts">
+                    {r.sold.total > 0 ? <span className="crm-car-deals__in">+{formatMoney(r.sold.total)}</span> : null}
+                    {r.bought.total > 0 ? (
+                      <span className="crm-car-deals__out">−{formatMoney(r.bought.total)}</span>
+                    ) : null}
+                  </span>
+                </div>
+                {r.bought.total > 0 ? (
+                  <div className="crm-car-deals__line">
+                    <strong>{t("reports.carDealsBought")}:</strong>{" "}
+                    {joinParts([
+                      [t("reports.carDealsCash"), r.bought.cash],
+                      [t("reports.carDealsBank"), r.bought.bank],
+                      [t("reports.carDealsByPartner"), r.bought.partner],
+                      [t("reports.carDealsUnknown"), r.bought.unknown],
+                    ])}
+                  </div>
+                ) : null}
+                {r.sold.total > 0 ? (
+                  <div className="crm-car-deals__line">
+                    <strong>{t("reports.carDealsSold")}:</strong>{" "}
+                    {joinParts([
+                      [t("reports.carDealsCashMine"), r.sold.cashMine],
+                      [t("reports.carDealsCashPartner"), r.sold.cashPartner],
+                      [t("reports.carDealsBank"), r.sold.bank],
+                    ])}
+                  </div>
+                ) : null}
+                {r.purchasePrice != null || r.salePrice != null ? (
+                  <div className="crm-car-deals__line crm-car-deals__line--muted">
+                    {[
+                      r.purchasePrice != null
+                        ? `${t("reports.carDealsPurchasePrice")} ${formatMoney(r.purchasePrice)}`
+                        : null,
+                      r.salePrice != null ? `${t("reports.carDealsSalePrice")} ${formatMoney(r.salePrice)}` : null,
+                      r.margin != null ? `${t("reports.carDealsMargin")} ${signedNet(r.margin).text}` : null,
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </div>
+                ) : null}
+                {r.salePrice != null && r.sold.total > 0 ? (
+                  <div className={`crm-car-deals__line${r.saleRemaining > 0 ? " crm-car-deals__line--owed" : ""}`}>
+                    {r.saleRemaining > 0
+                      ? t("reports.carDealsOwed", {
+                          received: formatMoney(r.saleReceived),
+                          price: formatMoney(r.salePrice),
+                          left: formatMoney(r.saleRemaining),
+                        })
+                      : t("reports.carDealsPaidInFull", {
+                          price: formatMoney(r.salePrice),
+                        })}
+                  </div>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+          <dl className="crm-car-deals__sum">
+            {deals.sold > 0 ? (
+              <div>
+                <dt>{t("reports.carDealsSoldTotal")}</dt>
+                <dd className="crm-car-deals__in">+{formatMoney(deals.sold)}</dd>
+              </div>
+            ) : null}
+            {deals.bought > 0 ? (
+              <div>
+                <dt>{t("reports.carDealsBoughtTotal")}</dt>
+                <dd className="crm-car-deals__out">−{formatMoney(deals.bought)}</dd>
+              </div>
+            ) : null}
+            {deals.sold > 0 && deals.bought > 0 ? (
+              <div>
+                <dt>{t("reports.carDealsBalance")}</dt>
+                <dd className={`crm-car-deals__${balance.tone === "minus" ? "out" : "in"}`}>{balance.text}</dd>
+              </div>
+            ) : null}
+            <div className="crm-car-deals__sum-total">
+              <dt>{t("reports.carDealsNetWithout")}</dt>
+              <dd className={`crm-car-deals__${withoutCars.tone === "minus" ? "out" : "in"}`}>{withoutCars.text}</dd>
             </div>
-            {r.bought.total > 0 ? (
-              <div className="crm-car-deals__line">
-                <strong>{t("reports.carDealsBought")}:</strong>{" "}
-                {joinParts([
-                  [t("reports.carDealsCash"), r.bought.cash],
-                  [t("reports.carDealsBank"), r.bought.bank],
-                  [t("reports.carDealsByPartner"), r.bought.partner],
-                  [t("reports.carDealsUnknown"), r.bought.unknown],
-                ])}
-              </div>
-            ) : null}
-            {r.sold.total > 0 ? (
-              <div className="crm-car-deals__line">
-                <strong>{t("reports.carDealsSold")}:</strong>{" "}
-                {joinParts([
-                  [t("reports.carDealsCashMine"), r.sold.cashMine],
-                  [t("reports.carDealsCashPartner"), r.sold.cashPartner],
-                  [t("reports.carDealsBank"), r.sold.bank],
-                ])}
-              </div>
-            ) : null}
-            {r.purchasePrice != null || r.salePrice != null ? (
-              <div className="crm-car-deals__line crm-car-deals__line--muted">
-                {[
-                  r.purchasePrice != null ? `${t("reports.carDealsPurchasePrice")} ${formatMoney(r.purchasePrice)}` : null,
-                  r.salePrice != null ? `${t("reports.carDealsSalePrice")} ${formatMoney(r.salePrice)}` : null,
-                  r.margin != null ? `${t("reports.carDealsMargin")} ${signedNet(r.margin).text}` : null,
-                ]
-                  .filter(Boolean)
-                  .join(" · ")}
-              </div>
-            ) : null}
-            {r.salePrice != null && r.sold.total > 0 ? (
-              <div className={`crm-car-deals__line${r.saleRemaining > 0 ? " crm-car-deals__line--owed" : ""}`}>
-                {r.saleRemaining > 0
-                  ? t("reports.carDealsOwed", {
-                      received: formatMoney(r.saleReceived),
-                      price: formatMoney(r.salePrice),
-                      left: formatMoney(r.saleRemaining),
-                    })
-                  : t("reports.carDealsPaidInFull", { price: formatMoney(r.salePrice) })}
-              </div>
-            ) : null}
-          </li>
-        ))}
-      </ul>
-      <dl className="crm-car-deals__sum">
-        {deals.sold > 0 ? (
-          <div>
-            <dt>{t("reports.carDealsSoldTotal")}</dt>
-            <dd className="crm-car-deals__in">+{formatMoney(deals.sold)}</dd>
-          </div>
-        ) : null}
-        {deals.bought > 0 ? (
-          <div>
-            <dt>{t("reports.carDealsBoughtTotal")}</dt>
-            <dd className="crm-car-deals__out">−{formatMoney(deals.bought)}</dd>
-          </div>
-        ) : null}
-        {deals.sold > 0 && deals.bought > 0 ? (
-          <div>
-            <dt>{t("reports.carDealsBalance")}</dt>
-            <dd className={`crm-car-deals__${balance.tone === "minus" ? "out" : "in"}`}>{balance.text}</dd>
-          </div>
-        ) : null}
-        <div className="crm-car-deals__sum-total">
-          <dt>{t("reports.carDealsNetWithout")}</dt>
-          <dd className={`crm-car-deals__${withoutCars.tone === "minus" ? "out" : "in"}`}>{withoutCars.text}</dd>
-        </div>
-      </dl>
-      <p className="crm-form-hint">
-        {props.includeCarPurchases ? t("reports.carDealsHintIncluded") : t("reports.carDealsHintExcluded")}
-      </p>
+          </dl>
+          <p className="crm-form-hint">
+            {props.includeCarPurchases ? t("reports.carDealsHintIncluded") : t("reports.carDealsHintExcluded")}
+          </p>
+        </>
+      ) : null}
     </div>
   );
 }
@@ -129,6 +152,9 @@ function MonthSheetTable(props: { sheet: MonthSheet; title: string; deals: CarDe
   const { t } = useTranslation();
   const s = props.sheet;
   const net = signedNet(s.net);
+  const [dealsOpen, setDealsOpen] = useState(false);
+  const hasDeals = props.deals.rows.length > 0;
+  const carsNet = signedNet(props.deals.sold - props.deals.bought);
   return (
     <div className="crm-month-sheet">
       <div className="crm-month-sheet__title">{props.title}</div>
@@ -169,8 +195,28 @@ function MonthSheetTable(props: { sheet: MonthSheet; title: string; deals: CarDe
         <div className="crm-month-sheet__cell crm-month-sheet__money--in">{formatMoney(s.bankIncome)}</div>
         <div className="crm-month-sheet__cell crm-month-sheet__who">{t("reports.monthSheetWhoMine")}</div>
         <div className="crm-month-sheet__cell crm-month-sheet__money--out">{formatMoney(s.expenseMine)}</div>
-        <div className="crm-month-sheet__cell" />
-        <div className="crm-month-sheet__cell" />
+        <div className="crm-month-sheet__cell crm-month-sheet__cell--label">
+          {hasDeals ? t("reports.monthSheetCars") : null}
+        </div>
+        {hasDeals ? (
+          <button
+            type="button"
+            className={`crm-month-sheet__cell crm-month-sheet__cars crm-month-sheet__cars--${carsNet.tone}`}
+            aria-expanded={dealsOpen}
+            title={t("reports.monthSheetCarsHint")}
+            onClick={() => setDealsOpen((v) => !v)}
+          >
+            <span>{carsNet.text}</span>
+            <Icon
+              name="arrow-down-01"
+              size={14}
+              color="currentColor"
+              className={`crm-car-deals__chevron${dealsOpen ? " crm-car-deals__chevron--open" : ""}`}
+            />
+          </button>
+        ) : (
+          <div className="crm-month-sheet__cell" />
+        )}
         <div className="crm-month-sheet__cell crm-month-sheet__who crm-month-sheet__who--tax">
           {t("reports.monthSheetTaxes")}
         </div>
@@ -188,7 +234,13 @@ function MonthSheetTable(props: { sheet: MonthSheet; title: string; deals: CarDe
         </div>
         <div className="crm-month-sheet__cell crm-month-sheet__sum">{formatMoney(s.expenseSum)}</div>
       </div>
-      <CarDealsBlock deals={props.deals} sheet={s} includeCarPurchases={props.includeCarPurchases} />
+      <CarDealsBlock
+        deals={props.deals}
+        sheet={s}
+        includeCarPurchases={props.includeCarPurchases}
+        open={dealsOpen}
+        onToggle={() => setDealsOpen((v) => !v)}
+      />
     </div>
   );
 }
@@ -200,15 +252,8 @@ export function MonthSheetCard() {
   const expenses = useExpenses();
   const cars = useCars();
   const [includeCarPurchases, setIncludeCarPurchases] = useState(false);
-  const {
-    year,
-    changeYear,
-    applied,
-    selectedMonths,
-    syncAvailableMonths,
-    toggleMonth,
-    selectAllMonths,
-  } = useReportYearMonths();
+  const { year, changeYear, applied, selectedMonths, syncAvailableMonths, toggleMonth, selectAllMonths } =
+    useReportYearMonths();
 
   const paymentList = payments.data ?? [];
   const expenseList = expenses.data ?? [];
@@ -269,9 +314,7 @@ export function MonthSheetCard() {
         >
           <Icon name="car-01" size={18} color="currentColor" />
           <span>
-            {includeCarPurchases
-              ? t("reports.monthSheetExcludePurchase")
-              : t("reports.monthSheetIncludePurchase")}
+            {includeCarPurchases ? t("reports.monthSheetExcludePurchase") : t("reports.monthSheetIncludePurchase")}
           </span>
         </button>
 
