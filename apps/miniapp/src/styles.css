@@ -9250,3 +9250,67 @@ select.crm-input option {
   font-size: 12px;
   color: #ffb74d;
 }
+
+.crm-report-section__avatar--chat {
+  background: rgba(79, 195, 247, 0.14);
+  border-color: rgba(79, 195, 247, 0.4);
+}
+
+.crm-chat-check__text {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: rgba(255, 255, 255, 0.85);
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.crm-chat-check__record {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 8px;
+  align-items: baseline;
+  margin-top: 6px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(105, 240, 174, 0.08);
+  font-size: 12px;
+}
+
+.crm-chat-check__record-kind {
+  color: #69f0ae;
+  font-weight: 700;
+}
+
+.crm-chat-check__record-label {
+  color: rgba(255, 255, 255, 0.7);
+  overflow-wrap: anywhere;
+}
+
+.crm-chat-check__record-amount {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.crm-chat-check__hide {
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.crm-chat-check__emojis {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+

@@ -16,7 +16,7 @@ import {
 } from "./pkoStatement";
 import { CollapsibleReportBlock, ReportBlockHead } from "./ReportSections";
 
-function signed(amount: number): string {
+export function signed(amount: number): string {
   return `${amount > 0 ? "+" : amount < 0 ? "−" : ""}${formatMoney(Math.abs(amount))}`;
 }
 
@@ -60,16 +60,19 @@ function RecordRow(props: { record: TrackerRecord }) {
   );
 }
 
-const total = (amounts: number[]) => Math.round(amounts.reduce((s, v) => s + v, 0) * 100) / 100;
+export const total = (amounts: number[]) => Math.round(amounts.reduce((s, v) => s + v, 0) * 100) / 100;
 
-function Group(props: {
+export function Group(props: {
   title: string;
   hint?: string;
   tone?: "warn" | "muted";
   /** ok: settled (green check); bad: needs attention (red cross). */
   status?: "ok" | "bad";
   count: number;
-  sum: number;
+  /** Signed total; omit to hide. */
+  sum?: number;
+  /** Shown instead of the signed total (e.g. a mix of income and expenses). */
+  sumText?: string;
   children: ReactNode;
   defaultOpen?: boolean;
 }) {
@@ -83,9 +86,13 @@ function Group(props: {
           </span>
         ) : null}
         <span className="crm-pko-check__group-title">{props.title}</span>
-        <span className={`crm-pko-check__group-sum${props.sum > 0 ? " crm-pko-check__amount--in" : ""}`}>
-          {signed(props.sum)}
-        </span>
+        {props.sumText != null ? (
+          <span className="crm-pko-check__group-sum">{props.sumText}</span>
+        ) : props.sum != null ? (
+          <span className={`crm-pko-check__group-sum${props.sum > 0 ? " crm-pko-check__amount--in" : ""}`}>
+            {signed(props.sum)}
+          </span>
+        ) : null}
         <span className="crm-pko-check__count">{props.count}</span>
       </summary>
       {props.hint ? <p className="crm-form-hint crm-pko-check__group-hint">{props.hint}</p> : null}
