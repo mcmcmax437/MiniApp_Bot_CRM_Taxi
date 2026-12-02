@@ -9528,3 +9528,26 @@ select.crm-input option {
 .crm-month-sheet__cars--open {
   box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35);
 }
+
+/* Archive toggle under the fleet chart: sold cars are hidden by default. */
+.crm-stats-chart__archive {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.75);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.crm-stats-chart__archive--on {
+  border-color: rgba(47, 125, 255, 0.55);
+  background: rgba(47, 125, 255, 0.18);
+  color: #fff;
+}

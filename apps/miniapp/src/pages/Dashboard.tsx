@@ -14,7 +14,7 @@ import {
   useSetLocale,
 } from "../hooks";
 import { CURRENCY_OPTIONS } from "../currency";
-import type { Currency } from "@taxi/shared";
+import { CarStatus, type Currency } from "@taxi/shared";
 import { formatMoney } from "../components/ui";
 import { ReminderSettingsCard } from "../components/ReminderSettingsCard";
 import { useReadOnly } from "../readOnly";
@@ -119,6 +119,16 @@ function carLabel(plate: string, make?: string | null, model?: string | null): s
   return [plate, name].filter(Boolean).join(" · ");
 }
 
+const SHOW_SOLD_KEY = "dashboard-chart-show-sold";
+
+function loadShowSold(): boolean {
+  try {
+    return localStorage.getItem(SHOW_SOLD_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
 export function Dashboard() {
   const { t } = useTranslation();
   const readOnly = useReadOnly();
@@ -126,6 +136,8 @@ export function Dashboard() {
   const navigate = useNavigate();
   const [statsPeriod, setStatsPeriod] = useState<DashboardStatsPeriod>(loadStatsPeriod);
   const [statsCarId, setStatsCarId] = useState(loadStatsCarId);
+  // Sold cars sit in the archive and stay out of the fleet chart until shown.
+  const [showSold, setShowSold] = useState(loadShowSold);
   const [balanceModal, setBalanceModal] = useState<{ driverId: string; driverName: string } | null>(
     null,
   );
@@ -210,6 +222,22 @@ export function Dashboard() {
       ),
     [paymentsQuery.data, expensesQuery.data, cars.data, statsPeriod, t],
   );
+
+  const soldCarIds = useMemo(
+    () => new Set((cars.data ?? []).filter((c) => c.status === CarStatus.SOLD).map((c) => c.id)),
+    [cars.data],
+  );
+  const soldInChart = chartByCar.filter((r) => soldCarIds.has(r.carId)).length;
+  const visibleChartRows = showSold ? chartByCar : chartByCar.filter((r) => !soldCarIds.has(r.carId));
+  function toggleShowSold() {
+    const next = !showSold;
+    setShowSold(next);
+    try {
+      localStorage.setItem(SHOW_SOLD_KEY, next ? "1" : "0");
+    } catch {
+      // Per-device convenience only.
+    }
+  }
 
   const owing = (balances.data ?? []).filter((b) => b.balance > 0.005);
   const income = formatMoney(stats.income);
@@ -359,7 +387,22 @@ export function Dashboard() {
         ) : (
           // Same period filters as the stat cards — not the raw report `byCar`,
           // which can disagree on expense months (e.g. one-time purchase costs).
-          <StatsChart rows={chartByCar} period={statsPeriod} />
+          <>
+            <StatsChart rows={visibleChartRows} period={statsPeriod} />
+            {soldInChart > 0 ? (
+              <button
+                type="button"
+                className={`crm-stats-chart__archive${showSold ? " crm-stats-chart__archive--on" : ""}`}
+                aria-pressed={showSold}
+                onClick={toggleShowSold}
+              >
+                <Icon name="archive-01" size={16} color="currentColor" />
+                {showSold
+                  ? t("dashboard.chartHideSold", { count: soldInChart })
+                  : t("dashboard.chartShowSold", { count: soldInChart })}
+              </button>
+            ) : null}
+          </>
         )}
       </SectionCard>
 
