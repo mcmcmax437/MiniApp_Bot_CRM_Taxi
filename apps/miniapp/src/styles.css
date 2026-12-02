@@ -9465,3 +9465,66 @@ select.crm-input option {
   font-weight: 700;
 }
 
+
+/* Records behind one month-sheet cell. */
+.crm-month-entries {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  background: rgba(8, 18, 31, 0.35);
+}
+
+.crm-month-entries > .crm-car-deals__title {
+  margin-bottom: 8px;
+}
+
+.crm-month-entries__heading {
+  margin: 12px 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.crm-month-entries__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.crm-month-entries__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.crm-month-entries__main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.crm-month-entries__title {
+  overflow-wrap: anywhere;
+}
+
+.crm-month-entries__sub {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.6);
+  overflow-wrap: anywhere;
+}
+
+.crm-month-sheet__cars--open {
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+}

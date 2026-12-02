@@ -1,7 +1,7 @@
 import { ExpenseCategory, PaymentMethod, PaymentType } from "@taxi/shared";
 import { describe, expect, it } from "vitest";
 import type { Car, Expense, Payment } from "../../types";
-import { monthCarDeals, sumMonthSheet } from "./monthSheet";
+import { monthCarDeals, monthSheetEntries, sumMonthSheet } from "./monthSheet";
 
 function payment(partial: Partial<Payment> & Pick<Payment, "amount" | "method">): Payment {
   return {
@@ -103,6 +103,31 @@ describe("other income", () => {
     expect(sheet.incomeSum).toBe(1200);
     // The partner still holds the 150 in cash.
     expect(sheet.partnerNet).toBe(150);
+  });
+
+  it("lists exactly the records behind each cell", () => {
+    const payments = [
+      payment({ id: "rent", amount: 700, method: PaymentMethod.CASH, date: "2026-09-02" }),
+      payment({ id: "other", amount: 300, method: PaymentMethod.BANK, type: PaymentType.OTHER, date: "2026-09-03" }),
+      payment({ id: "nodriver", amount: 150, method: PaymentMethod.CASH, driverId: null, date: "2026-09-01" }),
+      payment({ id: "deposit", amount: 500, method: PaymentMethod.CASH, type: PaymentType.DEPOSIT }),
+      payment({ id: "oct", amount: 90, method: PaymentMethod.BANK, type: PaymentType.OTHER, date: "2026-10-01" }),
+    ];
+    const expenses = [
+      expense({ id: "mine", amount: 40 }),
+      expense({ id: "tax", amount: 50, category: ExpenseCategory.TAX }),
+      expense({ id: "partner", amount: 10, paidByPartner: true }),
+    ];
+    const ids = (bucket: Parameters<typeof monthSheetEntries>[3]) => {
+      const r = monthSheetEntries(payments, expenses, "2026-09", bucket);
+      return [...r.payments, ...r.expenses].map((x) => x.id);
+    };
+    expect(ids("other")).toEqual(["nodriver", "other"]);
+    expect(ids("cashMine")).toEqual(["rent"]);
+    expect(ids("bank")).toEqual([]);
+    expect(ids("expenseMine")).toEqual(["mine"]);
+    expect(ids("tax")).toEqual(["tax"]);
+    expect(ids("expensePartner")).toEqual(["partner"]);
   });
 });
 

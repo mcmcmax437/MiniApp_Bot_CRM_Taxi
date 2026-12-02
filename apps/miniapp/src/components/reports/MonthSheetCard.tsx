@@ -1,10 +1,26 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { formatDate } from "../../dates";
 import { useCars, useExpenses, usePayments } from "../../hooks";
+import type { Expense, Payment } from "../../types";
 import { Icon } from "../crm";
+import {
+  expenseDisplaySubtitle,
+  expenseDisplayTitle,
+  paymentDisplaySubtitle,
+  paymentDisplayTitle,
+} from "../finance/financeLabels";
 import { formatFinanceMonthLabel } from "../finance/FinanceUi";
 import { formatMoney } from "../ui";
-import { monthCarDeals, monthSheetKeys, sumMonthSheet, type CarDeals, type MonthSheet } from "./monthSheet";
+import {
+  monthCarDeals,
+  monthSheetEntries,
+  monthSheetKeys,
+  sumMonthSheet,
+  type CarDeals,
+  type MonthSheet,
+  type SheetBucket,
+} from "./monthSheet";
 import { ReportYearMonthPicker } from "./ReportYearMonthPicker";
 import { CollapsibleReportBlock, ReportBlockHead } from "./ReportSections";
 import { useReportYearMonths } from "./useReportYearMonths";
@@ -32,6 +48,7 @@ function CarDealsSection(props: {
   includeCarDeals: boolean;
   open: boolean;
   onToggle: () => void;
+  children?: ReactNode;
 }) {
   const { t } = useTranslation();
   const sale = props.kind === "sale";
@@ -113,32 +130,88 @@ function CarDealsSection(props: {
               </li>
             ))}
           </ul>
-          {!props.includeCarDeals ? (
-            <p className="crm-form-hint">{t("reports.carDealsHintExcluded")}</p>
-          ) : null}
+          {props.children}
+          {!props.includeCarDeals ? <p className="crm-form-hint">{t("reports.carDealsHintExcluded")}</p> : null}
         </>
       ) : null}
     </div>
   );
 }
 
-function DealCell(props: { kind: DealKind; amount: number; counted: boolean; open: boolean; onToggle: () => void }) {
+const BUCKET_LABEL: Record<SheetBucket, string> = {
+  cashMine: "reports.monthSheetCashMine",
+  cashPartner: "reports.monthSheetCashPartner",
+  bank: "reports.monthSheetBank",
+  other: "reports.monthSheetOther",
+  sale: "reports.monthSheetCarSales",
+  expensePartner: "reports.monthSheetExpensePartner",
+  expenseMine: "reports.monthSheetExpenseMine",
+  tax: "reports.monthSheetTaxes",
+  purchase: "reports.monthSheetCarPurchases",
+};
+
+/** Every payment and expense in one table cell, with date, who / what and method. */
+function EntriesList(props: { payments: Payment[]; expenses: Expense[]; empty?: string }) {
   const { t } = useTranslation();
-  if (props.amount <= 0) {
+  const none = t("common.none");
+  const rows = [
+    ...props.payments.map((p) => ({
+      id: `p:${p.id}`,
+      date: p.date,
+      title: paymentDisplayTitle(p, t, none),
+      subtitle: paymentDisplaySubtitle(p, formatDate(p.date), t, none),
+      amount: p.amount,
+      tone: "in",
+    })),
+    ...props.expenses.map((e) => ({
+      id: `e:${e.id}`,
+      date: e.date,
+      title: expenseDisplayTitle(e, t),
+      subtitle: expenseDisplaySubtitle(e, formatDate(e.date), t, none),
+      amount: e.amount,
+      tone: "out",
+    })),
+  ].sort((a, b) => a.date.localeCompare(b.date));
+  if (rows.length === 0) return <p className="crm-form-hint">{props.empty ?? t("reports.monthSheetNoEntries")}</p>;
+  return (
+    <ul className="crm-month-entries__list">
+      {rows.map((r) => (
+        <li key={r.id} className="crm-month-entries__row">
+          <div className="crm-month-entries__main">
+            <span className="crm-month-entries__title">{r.title}</span>
+            <span className="crm-month-entries__sub">{r.subtitle}</span>
+          </div>
+          <span className={`crm-car-deals__${r.tone}`}>{formatMoney(r.amount)}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** A money cell that opens the list of records counted in it. */
+function MoneyCell(props: {
+  amount: number;
+  tone: "in" | "out" | "tax";
+  open: boolean;
+  onToggle: () => void;
+  className?: string;
+  muted?: boolean;
+  title?: string;
+}) {
+  const extra = props.className ? ` ${props.className}` : "";
+  if (props.amount === 0) {
     return (
-      <div className={`crm-month-sheet__cell crm-month-sheet__money--${props.kind === "sale" ? "in" : "out"}`}>
-        {formatMoney(0)}
-      </div>
+      <div className={`crm-month-sheet__cell crm-month-sheet__money--${props.tone}${extra}`}>{formatMoney(0)}</div>
     );
   }
   return (
     <button
       type="button"
-      className={`crm-month-sheet__cell crm-month-sheet__cars crm-month-sheet__money--${props.kind === "sale" ? "in" : "out"}${
-        props.counted ? "" : " crm-month-sheet__cars--muted"
-      }`}
+      className={`crm-month-sheet__cell crm-month-sheet__cars crm-month-sheet__money--${props.tone}${
+        props.muted ? " crm-month-sheet__cars--muted" : ""
+      }${props.open ? " crm-month-sheet__cars--open" : ""}${extra}`}
       aria-expanded={props.open}
-      title={props.counted ? t("reports.monthSheetCarsHint") : t("reports.carDealsHintExcluded")}
+      title={props.title}
       onClick={props.onToggle}
     >
       <span>{formatMoney(props.amount)}</span>
@@ -152,15 +225,36 @@ function DealCell(props: { kind: DealKind; amount: number; counted: boolean; ope
   );
 }
 
-function MonthSheetTable(props: { sheet: MonthSheet; title: string; deals: CarDeals; includeCarDeals: boolean }) {
+function MonthSheetTable(props: {
+  sheet: MonthSheet;
+  title: string;
+  deals: CarDeals;
+  includeCarDeals: boolean;
+  payments: Payment[];
+  expenses: Expense[];
+}) {
   const { t } = useTranslation();
   const s = props.sheet;
   const net = signedNet(s.net);
-  const [saleOpen, setSaleOpen] = useState(false);
-  const [purchaseOpen, setPurchaseOpen] = useState(false);
+  const [open, setOpen] = useState<SheetBucket | null>(null);
+  const toggle = (bucket: SheetBucket) => setOpen((cur) => (cur === bucket ? null : bucket));
+  const entries = (bucket: SheetBucket) => monthSheetEntries(props.payments, props.expenses, s.monthKey, bucket);
+  const cell = (bucket: SheetBucket, amount: number, tone: "in" | "out" | "tax", className?: string) => (
+    <MoneyCell
+      amount={amount}
+      tone={tone}
+      open={open === bucket}
+      onToggle={() => toggle(bucket)}
+      className={className}
+      title={t("reports.monthSheetEntriesHint")}
+    />
+  );
+  const listed = open && open !== "sale" && open !== "purchase" ? entries(open) : null;
+  const listedTotal = listed ? [...listed.payments, ...listed.expenses].reduce((sum, r) => sum + r.amount, 0) : 0;
   const hasDeals = s.carSales > 0 || s.carPurchases > 0;
   // The other way round from the table: without deals when they are counted, with them when not.
   const other = signedNet(props.includeCarDeals ? s.netWithoutCars : s.netWithCars);
+  const dealHint = props.includeCarDeals ? t("reports.monthSheetCarsHint") : t("reports.carDealsHintExcluded");
   return (
     <div className="crm-month-sheet">
       <div className="crm-month-sheet__title">{props.title}</div>
@@ -181,11 +275,9 @@ function MonthSheetTable(props: { sheet: MonthSheet; title: string; deals: CarDe
         </div>
 
         <div className="crm-month-sheet__cell crm-month-sheet__cell--label">{t("reports.monthSheetCashMine")}</div>
-        <div className="crm-month-sheet__cell crm-month-sheet__money--in">{formatMoney(s.cashMine)}</div>
+        {cell("cashMine", s.cashMine, "in")}
         <div className="crm-month-sheet__cell crm-month-sheet__who">{t("reports.monthSheetWhoPartner")}</div>
-        <div className="crm-month-sheet__cell crm-month-sheet__money--out crm-month-sheet__span-exp">
-          {formatMoney(s.expensePartner)}
-        </div>
+        {cell("expensePartner", s.expensePartner, "out", "crm-month-sheet__span-exp")}
         <div className="crm-month-sheet__cell crm-month-sheet__money--partner crm-month-sheet__span-partner">
           {formatMoney(s.partnerNet)}
         </div>
@@ -194,38 +286,40 @@ function MonthSheetTable(props: { sheet: MonthSheet; title: string; deals: CarDe
         </div>
 
         <div className="crm-month-sheet__cell crm-month-sheet__cell--label">{t("reports.monthSheetCashPartner")}</div>
-        <div className="crm-month-sheet__cell crm-month-sheet__money--in">{formatMoney(s.cashPartner)}</div>
+        {cell("cashPartner", s.cashPartner, "in")}
         <div className="crm-month-sheet__cell" />
 
         <div className="crm-month-sheet__cell crm-month-sheet__cell--label">{t("reports.monthSheetBank")}</div>
-        <div className="crm-month-sheet__cell crm-month-sheet__money--in">{formatMoney(s.bankIncome)}</div>
+        {cell("bank", s.bankIncome, "in")}
         <div className="crm-month-sheet__cell crm-month-sheet__who">{t("reports.monthSheetWhoMine")}</div>
-        <div className="crm-month-sheet__cell crm-month-sheet__money--out">{formatMoney(s.expenseMine)}</div>
+        {cell("expenseMine", s.expenseMine, "out")}
 
         <div className="crm-month-sheet__cell crm-month-sheet__cell--label" title={t("reports.monthSheetOtherHint")}>
           {t("reports.monthSheetOther")}
         </div>
-        <div className="crm-month-sheet__cell crm-month-sheet__money--in">{formatMoney(s.otherIncome)}</div>
+        {cell("other", s.otherIncome, "in")}
         <div className="crm-month-sheet__cell crm-month-sheet__who crm-month-sheet__who--tax">
           {t("reports.monthSheetTaxes")}
         </div>
-        <div className="crm-month-sheet__cell crm-month-sheet__money--tax">{formatMoney(s.tax)}</div>
+        {cell("tax", s.tax, "tax")}
 
         <div className="crm-month-sheet__cell crm-month-sheet__cell--label">{t("reports.monthSheetCarSales")}</div>
-        <DealCell
-          kind="sale"
+        <MoneyCell
           amount={s.carSales}
-          counted={props.includeCarDeals}
-          open={saleOpen}
-          onToggle={() => setSaleOpen((v) => !v)}
+          tone="in"
+          muted={!props.includeCarDeals}
+          open={open === "sale"}
+          onToggle={() => toggle("sale")}
+          title={dealHint}
         />
         <div className="crm-month-sheet__cell crm-month-sheet__who">{t("reports.monthSheetCarPurchases")}</div>
-        <DealCell
-          kind="purchase"
+        <MoneyCell
           amount={s.carPurchases}
-          counted={props.includeCarDeals}
-          open={purchaseOpen}
-          onToggle={() => setPurchaseOpen((v) => !v)}
+          tone="out"
+          muted={!props.includeCarDeals}
+          open={open === "purchase"}
+          onToggle={() => toggle("purchase")}
+          title={dealHint}
         />
 
         <div className="crm-month-sheet__cell crm-month-sheet__cell--label crm-month-sheet__sum">
@@ -240,26 +334,52 @@ function MonthSheetTable(props: { sheet: MonthSheet; title: string; deals: CarDe
           {net.text}
         </div>
       </div>
+      {listed && open ? (
+        <div className="crm-month-entries">
+          <button type="button" className="crm-car-deals__title" aria-expanded onClick={() => setOpen(null)}>
+            <span className="crm-car-deals__title-text">
+              {t(BUCKET_LABEL[open])} ·{" "}
+              {t("reports.monthSheetEntriesCount", { count: listed.payments.length + listed.expenses.length })}
+            </span>
+            <span className={`crm-car-deals__${listed.payments.length > 0 ? "in" : "out"}`}>
+              {formatMoney(Math.round(listedTotal * 100) / 100)}
+            </span>
+            <Icon
+              name="arrow-down-01"
+              size={18}
+              color="currentColor"
+              className="crm-car-deals__chevron crm-car-deals__chevron--open"
+            />
+          </button>
+          <EntriesList payments={listed.payments} expenses={listed.expenses} />
+        </div>
+      ) : null}
       {hasDeals ? (
         <p className="crm-month-sheet__without-cars">
           {props.includeCarDeals ? t("reports.carDealsNetWithout") : t("reports.carDealsNetWith")}:{" "}
           <strong className={`crm-car-deals__${other.tone === "minus" ? "out" : "in"}`}>{other.text}</strong>
         </p>
       ) : null}
-      <CarDealsSection
-        kind="sale"
-        deals={props.deals}
-        includeCarDeals={props.includeCarDeals}
-        open={saleOpen}
-        onToggle={() => setSaleOpen((v) => !v)}
-      />
-      <CarDealsSection
-        kind="purchase"
-        deals={props.deals}
-        includeCarDeals={props.includeCarDeals}
-        open={purchaseOpen}
-        onToggle={() => setPurchaseOpen((v) => !v)}
-      />
+      {(["sale", "purchase"] as const).map((kind) => {
+        const list = open === kind ? entries(kind) : null;
+        return (
+          <CarDealsSection
+            key={kind}
+            kind={kind}
+            deals={props.deals}
+            includeCarDeals={props.includeCarDeals}
+            open={open === kind}
+            onToggle={() => toggle(kind)}
+          >
+            {list ? (
+              <>
+                <div className="crm-month-entries__heading">{t("reports.monthSheetEntriesTitle")}</div>
+                <EntriesList payments={list.payments} expenses={list.expenses} />
+              </>
+            ) : null}
+          </CarDealsSection>
+        );
+      })}
     </div>
   );
 }
@@ -357,6 +477,8 @@ export function MonthSheetCard() {
               sheet={sheet}
               deals={deals}
               includeCarDeals={includeCarDeals}
+              payments={paymentList}
+              expenses={expenseList}
               title={monthLabel(sheet.monthKey)}
             />
           ))

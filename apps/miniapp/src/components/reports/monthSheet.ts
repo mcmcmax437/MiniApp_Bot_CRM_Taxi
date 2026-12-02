@@ -56,12 +56,7 @@ export function emptyMonthSheet(monthKey: string): MonthSheet {
   };
 }
 
-export function monthSheetKeys(
-  payments: Payment[],
-  expenses: Expense[],
-  from: string,
-  to: string,
-): string[] {
+export function monthSheetKeys(payments: Payment[], expenses: Expense[], from: string, to: string): string[] {
   const keys = new Set<string>();
   const fromKey = from.slice(0, 7);
   const toKey = to.slice(0, 7);
@@ -85,6 +80,48 @@ export function isOtherIncomePayment(p: Pick<Payment, "type" | "driverId">): boo
   return p.type === PaymentType.OTHER || !p.driverId;
 }
 
+/** The table cell a record is counted in. */
+export type SheetBucket =
+  | "cashMine"
+  | "cashPartner"
+  | "bank"
+  | "other"
+  | "sale"
+  | "expensePartner"
+  | "expenseMine"
+  | "tax"
+  | "purchase";
+
+/** Which income cell a payment goes to; null for deposits, refunds and discounts. */
+export function paymentBucket(p: Payment): SheetBucket | null {
+  if (!isIncomePayment(p.type as PaymentType)) return null;
+  if (p.type === PaymentType.SALE) return "sale";
+  if (isOtherIncomePayment(p)) return "other";
+  if (p.method === PaymentMethod.BANK) return "bank";
+  return p.receivedByPartner ? "cashPartner" : "cashMine";
+}
+
+/** Which expense cell an expense goes to. */
+export function expenseBucket(e: Expense): SheetBucket {
+  if (isCarPurchaseExpense(e)) return "purchase";
+  if (e.category === ExpenseCategory.TAX) return "tax";
+  return e.paidByPartner ? "expensePartner" : "expenseMine";
+}
+
+/** Every payment and expense counted in one cell of one month, oldest first. */
+export function monthSheetEntries(
+  payments: Payment[],
+  expenses: Expense[],
+  monthKey: string,
+  bucket: SheetBucket,
+): { payments: Payment[]; expenses: Expense[] } {
+  const byDate = <T extends { date: string }>(a: T, b: T) => a.date.localeCompare(b.date);
+  return {
+    payments: payments.filter((p) => monthKeyFromIso(p.date) === monthKey && paymentBucket(p) === bucket).sort(byDate),
+    expenses: expenses.filter((e) => monthKeyFromIso(e.date) === monthKey && expenseBucket(e) === bucket).sort(byDate),
+  };
+}
+
 /**
  * One month: cash you received, cash the partner received, bank, other income
  * and who paid expenses. Car sales and purchases are their own lines and count
@@ -103,33 +140,28 @@ export function sumMonthSheet(
 
   for (const p of payments) {
     if (monthKeyFromIso(p.date) !== monthKey) continue;
-    if (!isIncomePayment(p.type as PaymentType)) continue;
-    if (p.type === PaymentType.SALE) {
+    const bucket = paymentBucket(p);
+    // The partner still holds cash they took for a sale or other income.
+    const partnerCash = p.method !== PaymentMethod.BANK && p.receivedByPartner;
+    if (bucket === "sale") {
       out.carSales += p.amount;
-      // The partner still holds sale cash they took.
-      if (p.method !== PaymentMethod.BANK && p.receivedByPartner) partnerSaleCash += p.amount;
-      continue;
-    }
-    if (isOtherIncomePayment(p)) {
+      if (partnerCash) partnerSaleCash += p.amount;
+    } else if (bucket === "other") {
       out.otherIncome += p.amount;
-      if (p.method !== PaymentMethod.BANK && p.receivedByPartner) partnerOtherCash += p.amount;
-      continue;
-    }
-    if (p.method === PaymentMethod.BANK) out.bankIncome += p.amount;
-    else if (p.receivedByPartner) out.cashPartner += p.amount;
-    else out.cashMine += p.amount;
+      if (partnerCash) partnerOtherCash += p.amount;
+    } else if (bucket === "bank") out.bankIncome += p.amount;
+    else if (bucket === "cashPartner") out.cashPartner += p.amount;
+    else if (bucket === "cashMine") out.cashMine += p.amount;
   }
 
   for (const e of expenses) {
     if (monthKeyFromIso(e.date) !== monthKey) continue;
-    const purchase = isCarPurchaseExpense(e);
-    if (purchase) {
+    const bucket = expenseBucket(e);
+    if (bucket === "purchase") {
       out.carPurchases += e.amount;
       if (e.paidByPartner) partnerPurchases += e.amount;
-      continue;
-    }
-    if (e.category === ExpenseCategory.TAX) out.tax += e.amount;
-    else if (e.paidByPartner) out.expensePartner += e.amount;
+    } else if (bucket === "tax") out.tax += e.amount;
+    else if (bucket === "expensePartner") out.expensePartner += e.amount;
     else out.expenseMine += e.amount;
   }
 
@@ -233,7 +265,10 @@ export function monthCarDeals(payments: Payment[], expenses: Expense[], cars: Ca
     if (r.carId) {
       r.saleReceived = round2(
         payments
-          .filter((p) => p.type === PaymentType.SALE && (p.carId ?? p.car?.id) === r.carId && monthKeyFromIso(p.date) <= monthKey)
+          .filter(
+            (p) =>
+              p.type === PaymentType.SALE && (p.carId ?? p.car?.id) === r.carId && monthKeyFromIso(p.date) <= monthKey,
+          )
           .reduce((s, p) => s + p.amount, 0),
       );
     } else {
