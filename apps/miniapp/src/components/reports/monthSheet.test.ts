@@ -75,7 +75,11 @@ describe("sumMonthSheet", () => {
     const hidden = sumMonthSheet([], rows, "2026-09");
     const shown = sumMonthSheet([], rows, "2026-09", true);
     expect(hidden.expenseMine).toBe(0);
-    expect(shown.expenseMine).toBe(20000);
+    expect(hidden.carPurchases).toBe(20000);
+    expect(hidden.expenseSum).toBe(0);
+    // Its own line: never in "mine", only in the sum once included.
+    expect(shown.expenseMine).toBe(0);
+    expect(shown.expenseSum).toBe(20000);
     expect(shown.net).toBe(-20000);
   });
 });
@@ -110,6 +114,23 @@ describe("car sales and purchases", () => {
     const bought = deals.rows.find((r) => r.carId === "new")!;
     expect(bought.bought).toEqual({ total: 9000, cash: 3000, bank: 5000, partner: 1000, unknown: 0 });
     expect(bought.margin).toBeNull();
+  });
+
+  it("keeps sale and purchase money out of the cash, bank and expense rows", () => {
+    const sheet = sumMonthSheet(payments, expenses, "2026-11", true);
+    // Only the 500 rent is cash; the 6000 + 2000 sale is its own line.
+    expect(sheet.cashMine).toBe(500);
+    expect(sheet.cashPartner).toBe(0);
+    expect(sheet.bankIncome).toBe(0);
+    expect(sheet.carSales).toBe(8000);
+    expect(sheet.incomeSum).toBe(8500);
+    // Only the 200 expense is "mine"; the purchase is its own line.
+    expect(sheet.expenseMine).toBe(200);
+    expect(sheet.expensePartner).toBe(0);
+    expect(sheet.carPurchases).toBe(9000);
+    expect(sheet.expenseSum).toBe(9200);
+    // Partner took 2000 of the sale in cash and paid 1000 of the purchase.
+    expect(sheet.partnerNet).toBe(1000);
   });
 
   it("works out what the fleet earned without car deals", () => {

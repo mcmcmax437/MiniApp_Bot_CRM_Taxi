@@ -17,9 +17,10 @@ export type MonthSheet = {
   partnerNet: number;
   /** All income minus all expenses. */
   net: number;
-  /** Car sale money in this month (part of the income above). */
+  /** Car sale money: its own income line, never in cash / bank above. */
   carSales: number;
-  /** Car purchase money in this month (in the expenses above only when included). */
+  /** Car purchase money: its own expense line, never in partner / mine above.
+   *  Counted in expenseSum only when purchases are included. */
   carPurchases: number;
   /** Net with car sales and purchases taken out: what the fleet itself earned. */
   netWithoutCars: number;
@@ -80,11 +81,18 @@ export function sumMonthSheet(
   includeCarPurchases = false,
 ): MonthSheet {
   const out = emptyMonthSheet(monthKey);
+  let partnerSaleCash = 0;
+  let partnerPurchases = 0;
 
   for (const p of payments) {
     if (monthKeyFromIso(p.date) !== monthKey) continue;
     if (!isIncomePayment(p.type as PaymentType)) continue;
-    if (p.type === PaymentType.SALE) out.carSales += p.amount;
+    if (p.type === PaymentType.SALE) {
+      out.carSales += p.amount;
+      // The partner still holds sale cash they took.
+      if (p.method !== PaymentMethod.BANK && p.receivedByPartner) partnerSaleCash += p.amount;
+      continue;
+    }
     if (p.method === PaymentMethod.BANK) out.bankIncome += p.amount;
     else if (p.receivedByPartner) out.cashPartner += p.amount;
     else out.cashMine += p.amount;
@@ -93,8 +101,11 @@ export function sumMonthSheet(
   for (const e of expenses) {
     if (monthKeyFromIso(e.date) !== monthKey) continue;
     const purchase = isCarPurchaseExpense(e);
-    if (purchase) out.carPurchases += e.amount;
-    if (!includeCarPurchases && purchase) continue;
+    if (purchase) {
+      out.carPurchases += e.amount;
+      if (e.paidByPartner) partnerPurchases += e.amount;
+      continue;
+    }
     if (e.category === ExpenseCategory.TAX) out.tax += e.amount;
     else if (e.paidByPartner) out.expensePartner += e.amount;
     else out.expenseMine += e.amount;
@@ -103,15 +114,18 @@ export function sumMonthSheet(
   out.cashMine = round2(out.cashMine);
   out.cashPartner = round2(out.cashPartner);
   out.bankIncome = round2(out.bankIncome);
-  out.incomeSum = round2(out.cashMine + out.cashPartner + out.bankIncome);
+  out.carSales = round2(out.carSales);
+  out.carPurchases = round2(out.carPurchases);
+  out.incomeSum = round2(out.cashMine + out.cashPartner + out.bankIncome + out.carSales);
   out.expensePartner = round2(out.expensePartner);
   out.expenseMine = round2(out.expenseMine);
   out.tax = round2(out.tax);
-  out.expenseSum = round2(out.expensePartner + out.expenseMine + out.tax);
-  out.partnerNet = round2(out.cashPartner - out.expensePartner);
+  const purchasesCounted = includeCarPurchases ? out.carPurchases : 0;
+  out.expenseSum = round2(out.expensePartner + out.expenseMine + out.tax + purchasesCounted);
+  out.partnerNet = round2(
+    out.cashPartner + partnerSaleCash - out.expensePartner - (includeCarPurchases ? partnerPurchases : 0),
+  );
   out.net = round2(out.incomeSum - out.expenseSum);
-  out.carSales = round2(out.carSales);
-  out.carPurchases = round2(out.carPurchases);
   out.netWithoutCars = round2(out.net - out.carSales + (includeCarPurchases ? out.carPurchases : 0));
   return out;
 }
