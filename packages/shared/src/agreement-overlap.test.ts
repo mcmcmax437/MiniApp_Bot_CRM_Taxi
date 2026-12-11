@@ -115,13 +115,22 @@ describe("validateAgreementDates", () => {
     ).toEqual({ ok: false, key: "past_rental_needs_end" });
   });
 
-  it("requires past rental end to be before today", () => {
+  it("rejects a past rental ending in the future", () => {
+    expect(
+      validateAgreementDates("2026-03-20", "2026-07-14", {
+        requireEndDate: true,
+        asOf: "2026-07-13",
+      }),
+    ).toEqual({ ok: false, key: "past_rental_end_must_be_past" });
+  });
+
+  it("allows ending a rental today", () => {
     expect(
       validateAgreementDates("2026-03-20", "2026-07-13", {
         requireEndDate: true,
         asOf: "2026-07-13",
       }),
-    ).toEqual({ ok: false, key: "past_rental_end_must_be_past" });
+    ).toEqual({ ok: true });
   });
 
   it("accepts a finished past rental in a gap", () => {

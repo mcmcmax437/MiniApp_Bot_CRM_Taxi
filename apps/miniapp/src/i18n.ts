@@ -650,7 +650,7 @@ const en = {
     endDateHint:
       "Leave empty for an open-ended rental. Pick a future date to schedule the hand-off — you'll get a reminder 7 days and 1 day before. Pick a past date to record a rental that's already finished.",
     pastRentalNeedsEndDate: "Past rentals need an end date.",
-    pastRentalEndMustBePast: "Past rentals must end before today.",
+    pastRentalEndMustBePast: "A finished rental cannot end later than today.",
     carAlreadyRented: "This car already has an active rental. End it first, or add a past rental with an end date in the past.",
     agreementExists: "This driver already has an active rental for this car.",
     invalidCarOrDriver: "Could not find the selected car or driver.",
@@ -1777,7 +1777,7 @@ const uk: Resources = {
     endDateHint:
       "Залиште порожнім для безстрокової оренди. Виберіть майбутню дату, щоб запланувати повернення — ви отримаєте нагадування за 7 днів і за 1 день. Виберіть минулу дату, щоб записати вже завершену оренду.",
     pastRentalNeedsEndDate: "Для минулої оренди потрібна дата закінчення.",
-    pastRentalEndMustBePast: "Минула оренда має завершуватися до сьогодні.",
+    pastRentalEndMustBePast: "Завершена оренда не може закінчуватися пізніше за сьогодні.",
     carAlreadyRented: "У цього авто вже є активна оренда. Спочатку завершіть її або додайте минулу оренду з датою закінчення в минулому.",
     agreementExists: "У цього водія вже є активна оренда цього авто.",
     invalidCarOrDriver: "Не вдалося знайти обране авто або водія.",
@@ -2902,7 +2902,7 @@ const ru: Resources = {
     endDateHint:
       "Оставьте пустым для бессрочной аренды. Выберите будущую дату, чтобы запланировать возврат — вы получите напоминание за 7 дней и за 1 день. Выберите прошедшую дату, чтобы записать уже завершённую аренду.",
     pastRentalNeedsEndDate: "Для прошлой аренды нужна дата окончания.",
-    pastRentalEndMustBePast: "Прошлая аренда должна заканчиваться до сегодняшнего дня.",
+    pastRentalEndMustBePast: "Завершённая аренда не может заканчиваться позже сегодняшнего дня.",
     carAlreadyRented: "У этого авто уже есть активная аренда. Сначала завершите её или добавьте прошлую аренду с датой окончания в прошлом.",
     agreementExists: "У этого водителя уже есть активная аренда этого авто.",
     invalidCarOrDriver: "Не удалось найти выбранное авто или водителя.",

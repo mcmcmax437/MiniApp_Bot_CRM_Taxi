@@ -46,7 +46,8 @@ export function validateAgreementDates(
   if (options?.requireEndDate && !end) {
     return { ok: false, key: "past_rental_needs_end" };
   }
-  if (options?.requireEndDate && end && end >= asOf) {
+  // Ending a rental today is allowed; only future end dates are rejected.
+  if (options?.requireEndDate && end && end > asOf) {
     return { ok: false, key: "past_rental_end_must_be_past" };
   }
   return { ok: true };
