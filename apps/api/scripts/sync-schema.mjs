@@ -3,36 +3,22 @@
  * Used by `npm run dev` — you should not need to run Prisma commands manually.
  */
 import { spawnSync } from "node:child_process";
+import { readdirSync } from "node:fs";
+import path from "node:path";
 import { apiDir, ensureDatabaseUrl } from "./load-env.mjs";
 import { isMysqlAuthPluginError } from "./mysql-url.mjs";
 
 const MIGRATION_NAME = "20250603000000_init";
 
-/** All migrations in order — used to mark failed/pending steps as applied after db push. */
-const ALL_MIGRATIONS = [
-  "20250603000000_init",
-  "20250604000000_car_tracking",
-  "20250605000000_owner_currency",
-  "20250606000000_car_purchase_tires",
-  "20250607000000_car_vin_tracker",
-  "20250608000000_driver_postal_code",
-  "20250609000000_document_meta",
-  "20250610000000_payment_partner_expense",
-  "20250611000000_expense_tag_optional_driver",
-  "20250612000000_tire_front_rear",
-  "20250613000000_inspection_mileage_interval",
-  "20250614000000_tracker_sim_number",
-  "20250615000000_fleet_members",
-  "20250615000000_payment_discount",
-  "20250616000000_rent_period_yearly",
-  "20250617000000_fleet_member_locale",
-  "20250618000000_payment_received_by_partner",
-  "20250619000000_note_medium_text",
-  "20250620000000_weekly_mileage_skip",
-  "20250622000000_payment_discount_amount",
-  "20250701000000_expense_payer",
-  "20250712000000_agreement_temporary_driver",
-];
+/**
+ * All migrations in order — used to mark failed/pending steps as applied after db push.
+ * Read from prisma/migrations so new migrations are never missed. Sorted by name,
+ * the same order Prisma applies them in.
+ */
+const ALL_MIGRATIONS = readdirSync(path.join(apiDir, "prisma", "migrations"), { withFileTypes: true })
+  .filter((entry) => entry.isDirectory() && /^\d{14}_/.test(entry.name))
+  .map((entry) => entry.name)
+  .sort();
 
 function failedMigrationName(output) {
   const match = output.match(/Migration name:\s*(\S+)/i);
