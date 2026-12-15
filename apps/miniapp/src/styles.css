@@ -42,8 +42,9 @@ body {
   --taxi-text: #f2f3f5;
   --taxi-text-muted: rgba(242, 243, 245, 0.54);
   --taxi-text-subtle: rgba(242, 243, 245, 0.38);
-  --taxi-income: #f2f3f5;
-  --taxi-expense: rgba(242, 243, 245, 0.62);
+  --taxi-income: #69f0ae;
+  --taxi-expense: #ff5252;
+  --taxi-roi: #448aff;
   --taxi-profit: #f2f3f5;
   --taxi-surface-raised: #1a1c20;
   --taxi-surface: #1a1c20;
@@ -408,11 +409,11 @@ body {
 }
 
 .crm-stats-chart__profit-value--profit {
-  color: var(--taxi-income, #f2f3f5);
+  color: var(--taxi-income);
 }
 
 .crm-stats-chart__profit-value--loss {
-  color: var(--taxi-expense, rgba(242, 243, 245, 0.62));
+  color: var(--taxi-expense);
 }
 
 .crm-stats-chart__profit-value--neutral {
@@ -475,7 +476,7 @@ body {
 }
 
 .crm-car-finance-chart__total--income .crm-car-finance-chart__total-value {
-  color: var(--taxi-income, #f2f3f5);
+  color: var(--taxi-income);
 }
 
 .crm-car-finance-chart__total--expense {
@@ -483,7 +484,7 @@ body {
 }
 
 .crm-car-finance-chart__total--expense .crm-car-finance-chart__total-value {
-  color: var(--taxi-expense, rgba(242, 243, 245, 0.62));
+  color: var(--taxi-expense);
 }
 
 .crm-car-finance-chart__total--profit {
@@ -491,7 +492,7 @@ body {
 }
 
 .crm-car-finance-chart__total--profit .crm-car-finance-chart__total-value {
-  color: var(--taxi-income, #f2f3f5);
+  color: var(--taxi-income);
 }
 
 .crm-car-finance-chart__total--loss {
@@ -499,7 +500,7 @@ body {
 }
 
 .crm-car-finance-chart__total--loss .crm-car-finance-chart__total-value {
-  color: var(--taxi-expense, rgba(242, 243, 245, 0.62));
+  color: var(--taxi-expense);
 }
 
 .crm-car-finance-chart__months {
@@ -3100,11 +3101,11 @@ button.crm-driver-stat:hover {
 }
 
 .crm-driver-stat--balance .crm-driver-stat__value {
-  color: #f2f3f5;
+  color: var(--taxi-income);
 }
 
 .crm-driver-stat--balance.crm-driver-stat--owing .crm-driver-stat__value {
-  color: rgba(242, 243, 245, 0.62);
+  color: var(--taxi-expense);
 }
 
 .crm-driver-empty {
@@ -3429,7 +3430,7 @@ button.crm-driver-stat:hover {
 }
 
 .crm-fleet-card__amount--income {
-  color: #f2f3f5;
+  color: var(--taxi-income);
 }
 
 .crm-fleet-card__meta {
@@ -3466,14 +3467,14 @@ button.crm-driver-stat:hover {
 .crm-fleet-card__rent-amount {
   font-size: 15px;
   font-weight: 800;
-  color: #f2f3f5;
+  color: var(--taxi-income);
   letter-spacing: -0.02em;
 }
 
 .crm-fleet-card__rent-period {
   font-size: 12px;
   font-weight: 600;
-  color: rgba(242, 243, 245, 0.72);
+  color: var(--taxi-income);
 }
 
 .crm-fleet-card__temp-badge {
@@ -4348,11 +4349,11 @@ button.crm-driver-stat:hover {
 }
 
 .crm-finance-stat--green .crm-finance-stat__value {
-  color: #f2f3f5;
+  color: var(--taxi-income);
 }
 
 .crm-finance-stat--red .crm-finance-stat__value {
-  color: rgba(242, 243, 245, 0.62);
+  color: var(--taxi-expense);
 }
 
 .crm-finance-stat--purple .crm-finance-stat__value {
@@ -4808,11 +4809,11 @@ button.crm-driver-stat:hover {
 }
 
 .crm-finance-month-divider__total--income {
-  color: #f2f3f5;
+  color: var(--taxi-income);
 }
 
 .crm-finance-month-divider__total--expense {
-  color: rgba(242, 243, 245, 0.62);
+  color: var(--taxi-expense);
 }
 
 .crm-finance-month-divider__total--neutral {
@@ -5109,11 +5110,11 @@ div.crm-finance-item {
 }
 
 .crm-finance-item__amount--income {
-  color: #f2f3f5;
+  color: var(--taxi-income);
 }
 
 .crm-finance-item__amount--expense {
-  color: rgba(242, 243, 245, 0.62);
+  color: var(--taxi-expense);
 }
 
 .crm-finance-item__amount--neutral {
@@ -6198,7 +6199,7 @@ select.crm-input option {
   flex-shrink: 0;
   font-size: 16px;
   font-weight: 700;
-  color: var(--taxi-expense, rgba(242, 243, 245, 0.62));
+  color: var(--taxi-expense);
 }
 
 .crm-note-viewer__date {
@@ -7145,7 +7146,7 @@ select.crm-input option {
 }
 
 .crm-discount-preview strong {
-  color: #f2f3f5;
+  color: var(--taxi-income);
   font-variant-numeric: tabular-nums;
 }
 
@@ -7176,11 +7177,11 @@ select.crm-input option {
 }
 
 .crm-discount-preview__row--total strong {
-  color: #f2f3f5;
+  color: var(--taxi-income);
 }
 
 .crm-discount-preview__discount {
-  color: rgba(242, 243, 245, 0.62) !important;
+  color: var(--taxi-expense) !important;
 }
 
 /* ---------------------------------------------------------------
@@ -7307,12 +7308,12 @@ select.crm-input option {
 }
 
 .amount-pos {
-  color: var(--taxi-expense, rgba(242, 243, 245, 0.62));
+  color: var(--taxi-expense);
   font-weight: 600;
 }
 
 .amount-neg {
-  color: var(--taxi-income, #f2f3f5);
+  color: var(--taxi-income);
   font-weight: 600;
 }
 
@@ -7485,11 +7486,11 @@ select.crm-input option {
 }
 
 .crm-report-summary__item--income .crm-report-summary__value {
-  color: #f2f3f5;
+  color: var(--taxi-income);
 }
 
 .crm-report-summary__item--expense .crm-report-summary__value {
-  color: rgba(242, 243, 245, 0.62);
+  color: var(--taxi-expense);
 }
 
 .crm-report-summary__item--profit .crm-report-summary__value {
@@ -8158,14 +8159,14 @@ select.crm-input option {
 .crm-month-sheet__money--plus {
   justify-content: center;
   background: rgba(54, 56, 59, 0.45);
-  color: #f2f3f5;
+  color: var(--taxi-income);
   font-weight: 700;
 }
 
 .crm-month-sheet__money--minus {
   justify-content: center;
   background: rgba(242, 243, 245, 0.279);
-  color: rgba(242, 243, 245, 0.62);
+  color: var(--taxi-expense);
   font-weight: 700;
 }
 
@@ -9115,19 +9116,19 @@ select.crm-input option {
 }
 
 .crm-pko-check__amount--in {
-  color: #f2f3f5;
+  color: var(--taxi-income);
 }
 
 .crm-pko-check__amount--out {
-  color: rgba(242, 243, 245, 0.62);
+  color: var(--taxi-expense);
 }
 
 .crm-pko-check__sum-total dd.crm-pko-check__amount--in {
-  color: #f2f3f5;
+  color: var(--taxi-income);
 }
 
 .crm-pko-check__sum-total dd.crm-pko-check__amount--out {
-  color: rgba(242, 243, 245, 0.62);
+  color: var(--taxi-expense);
 }
 
 .crm-pko-check__group {
@@ -9406,11 +9407,11 @@ select.crm-input option {
 }
 
 .crm-car-deals__in {
-  color: #f2f3f5;
+  color: var(--taxi-income);
 }
 
 .crm-car-deals__out {
-  color: rgba(242, 243, 245, 0.62);
+  color: var(--taxi-expense);
 }
 
 .crm-car-deals__line {
@@ -9597,7 +9598,7 @@ select.crm-input option {
 /* ------------------------------------------------------------------ */
 
 .crm-stat--roi .crm-stat__value {
-  color: var(--taxi-text);
+  color: var(--taxi-roi);
 }
 
 .crm-stat--hero {
