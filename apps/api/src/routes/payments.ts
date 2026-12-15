@@ -1,7 +1,8 @@
 import type { FastifyInstance } from "fastify";
 import { prisma } from "../prisma.js";
 import { paymentCreateSchema, paymentUpdateSchema } from "@taxi/shared";
-import { ownerId, parse, toDates } from "./helpers.js";
+import { assertOwnRefs, ownerId, parse, toDates } from "./helpers.js";
+import { actorOf, auditData, recordAudit } from "../services/audit.js";
 import { restoreMisfiledSalePayments, syncSoldCarFromSalePayments } from "../services/car-sale.js";
 
 export async function paymentsRoutes(app: FastifyInstance): Promise<void> {
@@ -38,13 +39,12 @@ export async function paymentsRoutes(app: FastifyInstance): Promise<void> {
     const body = parse(paymentCreateSchema, req.body, reply);
     if (!body) return;
     const oid = ownerId(req);
-    if (body.driverId) {
-      const driver = await prisma.driver.findFirst({ where: { id: body.driverId, ownerId: oid } });
-      if (!driver) return reply.code(400).send({ error: "invalid_driver" });
-    }
+    if (!(await assertOwnRefs(oid, body, reply))) return;
     const data = toDates(body, ["date"]);
     if (data.method === "CASH") data.bank = "NONE";
-    return prisma.payment.create({ data: { ...data, ownerId: oid } });
+    const created = await prisma.payment.create({ data: { ...data, ownerId: oid } });
+    await recordAudit(req, oid, { entity: "payment", entityId: created.id, action: "CREATE", after: created });
+    return created;
   });
 
   app.patch("/payments/:id", async (req, reply) => {
@@ -53,12 +53,7 @@ export async function paymentsRoutes(app: FastifyInstance): Promise<void> {
     if (!body) return;
     const existing = await prisma.payment.findFirst({ where: { id, ownerId: ownerId(req) } });
     if (!existing) return reply.code(404).send({ error: "not_found" });
-    if (body.driverId) {
-      const driver = await prisma.driver.findFirst({
-        where: { id: body.driverId, ownerId: ownerId(req) },
-      });
-      if (!driver) return reply.code(400).send({ error: "invalid_driver" });
-    }
+    if (!(await assertOwnRefs(ownerId(req), body, reply))) return;
     const data = toDates(body, ["date"]);
     const nextMethod = data.method ?? existing.method;
     if (nextMethod === "CASH") data.bank = "NONE";
@@ -71,6 +66,13 @@ export async function paymentsRoutes(app: FastifyInstance): Promise<void> {
       data.discountAmount = 0;
     }
     const updated = await prisma.payment.update({ where: { id }, data });
+    await recordAudit(req, ownerId(req), {
+      entity: "payment",
+      entityId: id,
+      action: "UPDATE",
+      before: existing,
+      after: updated,
+    });
     if (existing.type === "SALE" || updated.type === "SALE") {
       await syncSoldCarFromSalePayments(ownerId(req), existing.carId);
       if (updated.carId && updated.carId !== existing.carId) {
@@ -84,7 +86,18 @@ export async function paymentsRoutes(app: FastifyInstance): Promise<void> {
     const { id } = req.params as { id: string };
     const existing = await prisma.payment.findFirst({ where: { id, ownerId: ownerId(req) } });
     if (!existing) return reply.code(404).send({ error: "not_found" });
-    await prisma.payment.delete({ where: { id } });
+    // The audit row keeps the whole payment, so it can be restored later.
+    await prisma.$transaction([
+      prisma.auditLog.create({
+        data: auditData(ownerId(req), actorOf(req), {
+          entity: "payment",
+          entityId: id,
+          action: "DELETE",
+          before: existing,
+        }),
+      }),
+      prisma.payment.delete({ where: { id } }),
+    ]);
     if (existing.type === "SALE") {
       await syncSoldCarFromSalePayments(ownerId(req), existing.carId);
     }

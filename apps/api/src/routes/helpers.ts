@@ -1,5 +1,6 @@
 import type { FastifyReply, FastifyRequest } from "fastify";
 import type { ZodSchema } from "zod";
+import { prisma } from "../prisma.js";
 
 export function parse<T>(schema: ZodSchema<T>, data: unknown, reply: FastifyReply): T | undefined {
   const result = schema.safeParse(data);
@@ -13,6 +14,35 @@ export function parse<T>(schema: ZodSchema<T>, data: unknown, reply: FastifyRepl
 export function ownerId(req: FastifyRequest): string {
   if (!req.owner) throw new Error("owner not attached to request");
   return req.owner.id;
+}
+
+/**
+ * Check that the car and driver a record points at belong to this fleet.
+ * Sends 400 invalid_car / invalid_driver and returns false when one does not.
+ */
+export async function assertOwnRefs(
+  oid: string,
+  refs: { carId?: string | null; driverId?: string | null },
+  reply: FastifyReply,
+): Promise<boolean> {
+  if (refs.carId) {
+    const car = await prisma.car.findFirst({ where: { id: refs.carId, ownerId: oid }, select: { id: true } });
+    if (!car) {
+      reply.code(400).send({ error: "invalid_car" });
+      return false;
+    }
+  }
+  if (refs.driverId) {
+    const driver = await prisma.driver.findFirst({
+      where: { id: refs.driverId, ownerId: oid },
+      select: { id: true },
+    });
+    if (!driver) {
+      reply.code(400).send({ error: "invalid_driver" });
+      return false;
+    }
+  }
+  return true;
 }
 
 /** Convert ISO date strings to Date objects for the given keys (if present). */
