@@ -88,7 +88,7 @@ export function StatsChart(props: { rows: ReportSummary["byCar"]; period: Dashbo
                 <Icon
                   name="arrow-right-01"
                   size={14}
-                  color="rgba(255,255,255,0.45)"
+                  color="rgba(242, 243, 245, 0.45)"
                 />
               </div>
               <div className="crm-stats-chart__bars">

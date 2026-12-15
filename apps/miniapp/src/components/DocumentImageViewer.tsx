@@ -285,7 +285,7 @@ export function DocumentImageViewer(props: {
     <div className="crm-image-viewer" role="dialog" aria-modal="true" aria-label={alt}>
       <div className="crm-image-viewer__toolbar">
         <button type="button" className="crm-image-viewer__back" onClick={props.onClose}>
-          <Icon name="arrow-left-01" size={22} color="#fff" />
+          <Icon name="arrow-left-01" size={22} color="currentColor" />
           <span>{t("common.back")}</span>
         </button>
         <div className="crm-image-viewer__toolbar-actions">
@@ -301,7 +301,7 @@ export function DocumentImageViewer(props: {
               aria-label={t("documents.download")}
               onClick={() => void downloadDocumentFile(current.documentId, current.fileName)}
             >
-              <Icon name="download-01" size={20} color="#fff" />
+              <Icon name="download-01" size={20} color="currentColor" />
             </button>
           ) : null}
         </div>
@@ -346,7 +346,7 @@ export function DocumentImageViewer(props: {
             disabled={zoom <= MIN_ZOOM}
             onClick={() => applyZoom(zoomRef.current - ZOOM_STEP)}
           >
-            <Icon name="minus-sign" size={20} color="#fff" />
+            <Icon name="minus-sign" size={20} color="currentColor" />
           </button>
           <button
             type="button"
@@ -355,7 +355,7 @@ export function DocumentImageViewer(props: {
             disabled={zoom >= MAX_ZOOM}
             onClick={() => applyZoom(zoomRef.current + ZOOM_STEP)}
           >
-            <Icon name="add-01" size={20} color="#fff" />
+            <Icon name="add-01" size={20} color="currentColor" />
           </button>
           <button
             type="button"
@@ -383,7 +383,7 @@ export function DocumentImageViewer(props: {
             aria-label={t("cars.prevPhoto")}
           >
             <span className="crm-image-viewer__side-icon">
-              <Icon name="arrow-left-01" size={24} color="#fff" />
+              <Icon name="arrow-left-01" size={24} color="currentColor" />
             </span>
           </button>
           <button
@@ -393,7 +393,7 @@ export function DocumentImageViewer(props: {
             aria-label={t("cars.nextPhoto")}
           >
             <span className="crm-image-viewer__side-icon">
-              <Icon name="arrow-right-01" size={24} color="#fff" />
+              <Icon name="arrow-right-01" size={24} color="currentColor" />
             </span>
           </button>
         </>

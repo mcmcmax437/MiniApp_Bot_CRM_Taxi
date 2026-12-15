@@ -23,23 +23,23 @@ const TAB_META: Record<
   { color: string; icon: (color: string) => ReactNode }
 > = {
   payments: {
-    color: "#448aff",
+    color: "#f2f3f5",
     icon: (c) => <Icon name="credit-card" size={18} color={c} />,
   },
   expenses: {
-    color: "#ff5252",
+    color: "rgba(242, 243, 245, 0.62)",
     icon: (c) => <Icon name="fire" size={18} color={c} />,
   },
   taxes: {
-    color: "#ffb74d",
+    color: "#ffc107",
     icon: (c) => <Icon name="lock" size={18} color={c} />,
   },
   fleet: {
-    color: "#69f0ae",
+    color: "#f2f3f5",
     icon: (c) => <Icon name="car-01" size={18} color={c} />,
   },
   balances: {
-    color: "#b388ff",
+    color: "#f2f3f5",
     icon: (c) => <Icon name="wallet-01" size={18} color={c} />,
   },
 };
@@ -106,7 +106,7 @@ export function FinanceTabs(props: { active: FinanceTabId; onChange: (tab: Finan
         }}
       >
         <div className="crm-finance-tabs__current-row">
-          <span className="crm-finance-tab__icon">{meta.icon("#fff")}</span>
+          <span className="crm-finance-tab__icon">{meta.icon("currentColor")}</span>
           <span className="crm-finance-tab__label">{financeTabLabel(props.active, t)}</span>
         </div>
         <div className="crm-finance-tabs__dots" aria-hidden>
@@ -151,7 +151,7 @@ export function FinanceAddButton(props: {
       aria-disabled={props.blockedReason ? true : undefined}
       title={props.blockedReason}
     >
-      <Icon name="add-01" size={20} color="#fff" />
+      <Icon name="add-01" size={20} color="currentColor" />
       <span>{props.label}</span>
     </button>
   );
@@ -440,7 +440,7 @@ export function FinanceSearchRow(props: {
     <>
       <div className="crm-finance-filters">
         <label className="crm-search-input crm-finance-search">
-          <Icon name="search-01" size={20} color="rgba(255,255,255,0.45)" />
+          <Icon name="search-01" size={20} color="rgba(242, 243, 245, 0.45)" />
           <input
             type="search"
             value={props.search}
@@ -462,7 +462,7 @@ export function FinanceSearchRow(props: {
             <Icon
               name={props.switchToggle.icon ?? "car-01"}
               size={20}
-              color={props.switchToggle.checked ? "#82b1ff" : "rgba(255,255,255,0.55)"}
+              color={props.switchToggle.checked ? "#f2f3f5" : "rgba(242, 243, 245, 0.55)"}
             />
             <span className={`crm-switch${props.switchToggle.checked ? " crm-switch--on" : ""}`} aria-hidden />
           </button>
@@ -473,7 +473,7 @@ export function FinanceSearchRow(props: {
           className={`crm-finance-filter-btn${filterActive ? " crm-finance-filter-btn--active" : ""}`}
           onClick={() => setSidebarOpen(true)}
         >
-          <Icon name="filter" size={18} color="rgba(255,255,255,0.7)" />
+          <Icon name="filter" size={18} color="rgba(242, 243, 245, 0.7)" />
           <span className="crm-finance-filter-btn__label">{t("finance.filter")}</span>
           {filterActive ? <span className="crm-finance-filter-btn__count">{filterCount}</span> : null}
         </button>
@@ -543,13 +543,13 @@ export function FinanceEmptyState(props: {
   return (
     <div className="crm-finance-empty glass-card">
       <div className="crm-finance-empty__icon">
-        <Icon name="lock" size={72} color="#4B8FFF" />
+        <Icon name="lock" size={72} color="currentColor" />
       </div>
       <h3 className="crm-finance-empty__title">{props.title}</h3>
       <p className="crm-finance-empty__desc">{props.description}</p>
       {props.actionLabel && props.onAction ? (
         <button type="button" className="crm-btn-primary" onClick={props.onAction}>
-          <Icon name="add-01" size={18} color="#fff" />
+          <Icon name="add-01" size={18} color="currentColor" />
           <span>{props.actionLabel}</span>
         </button>
       ) : null}

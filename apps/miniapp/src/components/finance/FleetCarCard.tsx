@@ -44,7 +44,7 @@ export function FleetCarCard(props: {
             <img src={art.src} alt={modelLine || car.plate} className="crm-fleet-card__art" />
           ) : (
             <span className="crm-fleet-card__art-fallback" aria-hidden>
-              <Icon name="car-01" size={34} color="rgba(255,255,255,0.42)" />
+              <Icon name="car-01" size={34} color="rgba(242, 243, 245, 0.42)" />
             </span>
           )}
         </div>
@@ -114,7 +114,7 @@ export function FleetCarCard(props: {
 
           <span className="crm-fleet-card__history-link">
             {t("fleet.viewDriverHistory")}
-            <Icon name="arrow-right-01" size={14} color="rgba(255,255,255,0.45)" />
+            <Icon name="arrow-right-01" size={14} color="rgba(242, 243, 245, 0.45)" />
           </span>
         </div>
       </button>

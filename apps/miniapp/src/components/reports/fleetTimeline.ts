@@ -440,7 +440,17 @@ export function buildFleetTimeline(
 }
 
 export function barColor(seed: string): string {
-  const palette = ["#448aff", "#69f0ae", "#ffc107", "#b388ff", "#ff8a65", "#4dd0e1", "#f48fb1"];
+  // Graphite palette: tints of the light base plus the accent, so bars stay
+  // distinguishable without introducing extra hues.
+  const palette = [
+    "rgba(242, 243, 245, 0.9)",
+    "rgba(242, 243, 245, 0.7)",
+    "rgba(255, 193, 7, 0.9)",
+    "rgba(242, 243, 245, 0.5)",
+    "rgba(255, 193, 7, 0.55)",
+    "rgba(242, 243, 245, 0.35)",
+    "rgba(255, 193, 7, 0.35)",
+  ];
   let hash = 0;
   for (let i = 0; i < seed.length; i++) hash = (hash * 31 + seed.charCodeAt(i)) | 0;
   return palette[Math.abs(hash) % palette.length]!;

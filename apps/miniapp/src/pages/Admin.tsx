@@ -29,7 +29,7 @@ export function AdminPage(props: { isSuperAdmin: boolean }) {
         </div>
         {props.isSuperAdmin ? (
           <button type="button" className="crm-btn-primary" onClick={() => setAddOpen(true)}>
-            <Icon name="add-01" size={18} color="#fff" />
+            <Icon name="add-01" size={18} color="currentColor" />
             <span>{t("admin.addOwner")}</span>
           </button>
         ) : null}

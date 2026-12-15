@@ -43,7 +43,7 @@ export function NoteViewerModal(props: {
 
         {props.item.date ? (
           <div className="crm-note-viewer__date">
-            <Icon name="calendar-01" size={16} color="rgba(255,255,255,0.55)" />
+            <Icon name="calendar-01" size={16} color="rgba(242, 243, 245, 0.55)" />
             <span>{formatDate(props.item.date)}</span>
           </div>
         ) : null}

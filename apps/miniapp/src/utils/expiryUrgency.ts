@@ -45,23 +45,20 @@ function rgb([r, g, b]: RGB): string {
   return `rgb(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)})`;
 }
 
-/** Warm sand — just distinct from the muted grey start-date text. */
-const FAR: RGB = [196, 178, 118];
-const SOON: RGB = [255, 193, 7];
-const WARN: RGB = [255, 145, 0];
-const DUE: RGB = [255, 82, 82];
+/** Muted light text (graphite palette) when the end date is far out. */
+const FAR: RGB = [150, 151, 154];
+/** Graphite accent — the only highlight colour in the palette. */
+const DUE: RGB = [255, 193, 7];
 
 /**
- * Text color for a fleet contract end date: sand when far out, then amber →
- * orange → red as the end day approaches.
+ * Text color for a fleet contract end date: muted light when far out, then
+ * blending into the accent as the end day approaches (fully accent when due).
  */
 export function contractEndTextColor(isoDate: string, asOf: Date = new Date()): string {
   const days = daysUntilExpiry(isoDate, asOf);
-  if (days == null) return "rgba(255, 255, 255, 0.52)";
+  if (days == null) return "rgba(242, 243, 245, 0.52)";
   if (days <= 0) return rgb(DUE);
   if (days >= 60) return rgb(FAR);
-  if (days >= 21) return rgb(mix(FAR, SOON, (60 - days) / (60 - 21)));
-  if (days >= 7) return rgb(mix(SOON, WARN, (21 - days) / (21 - 7)));
-  return rgb(mix(WARN, DUE, (7 - days) / 7));
+  return rgb(mix(FAR, DUE, (60 - days) / 60));
 }
 

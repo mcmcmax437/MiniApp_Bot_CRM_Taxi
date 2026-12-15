@@ -19,16 +19,16 @@ describe("contractEndTextColor", () => {
   const close = contractEndTextColor("2026-09-10", asOf("2026-09-01"));
   const due = contractEndTextColor("2026-09-01", asOf("2026-09-01"));
 
-  it("uses a warm sand when the end date is far away", () => {
-    expect(far).toBe("rgb(196, 178, 118)");
+  it("uses muted light text when the end date is far away", () => {
+    expect(far).toBe("rgb(150, 151, 154)");
   });
 
-  it("shifts toward amber, then orange, then red as the end day nears", () => {
+  it("blends toward the accent as the end day nears", () => {
     expect(mid).not.toBe(far);
     expect(close).not.toBe(mid);
-    expect(due).toBe("rgb(255, 82, 82)");
-    const green = (c: string) => Number(c.match(/rgb\(\d+, (\d+)/)?.[1]);
-    expect(green(close)).toBeLessThan(green(mid));
-    expect(green(due)).toBeLessThan(green(close));
+    expect(due).toBe("rgb(255, 193, 7)");
+    const red = (c: string) => Number(c.match(/rgb\((\d+)/)?.[1]);
+    expect(red(close)).toBeGreaterThan(red(mid));
+    expect(red(due)).toBeGreaterThan(red(close));
   });
 });

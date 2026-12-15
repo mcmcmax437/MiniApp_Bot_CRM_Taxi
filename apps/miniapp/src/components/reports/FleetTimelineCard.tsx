@@ -132,7 +132,7 @@ export function FleetTimelineCard() {
       head={
         <ReportBlockHead
           avatarClassName="crm-report-section__avatar--car"
-          icon={<Icon name="chart-bar-line" size={22} color="#69f0ae" />}
+          icon={<Icon name="chart-bar-line" size={22} color="currentColor" />}
           title={t("reports.fleetTimelineTitle")}
           subtitle={t("reports.fleetTimelineSubtitle")}
         />
@@ -211,7 +211,7 @@ export function FleetTimelineCard() {
                     style={{
                       background:
                         cell.cars === 0
-                          ? "rgba(255,255,255,0.06)"
+                          ? "rgba(242, 243, 245, 0.06)"
                           : `rgba(105, 240, 174, ${0.18 + tLevel * 0.72})`,
                     }}
                   />

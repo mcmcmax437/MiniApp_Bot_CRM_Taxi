@@ -38,6 +38,8 @@ import {
   SelectInput,
   SearchableSelect,
   FormActions,
+  FormGroup,
+  ChoiceChips,
   formatMoney,
   formatDate,
   MoneyNumberInput,
@@ -498,7 +500,7 @@ function PaymentsTab() {
           value={String(scoped.length)}
           subtitle={periodSubtitle}
           tone="blue"
-          icon={<Icon name="credit-card" size={16} color="#448aff" />}
+          icon={<Icon name="credit-card" size={16} color="currentColor" />}
         />
         <FinanceStatCard
           title={t("finance.incomeAllTime")}
@@ -517,14 +519,14 @@ function PaymentsTab() {
                 })
           }
           tone="green"
-          icon={<Icon name="chart-increase" size={16} color="#69f0ae" />}
+          icon={<Icon name="chart-increase" size={16} color="currentColor" />}
         />
         <FinanceStatCard
           title={t("finance.debts")}
           value={formatMoney(debts)}
           subtitle={t("finance.allTime")}
           tone="red"
-          icon={<Icon name="chart-decrease" size={16} color="#ff5252" />}
+          icon={<Icon name="chart-decrease" size={16} color="rgba(242, 243, 245, 0.62)" />}
         />
         <FinanceStatCard
           title={t("finance.thisMonthIncome")}
@@ -539,7 +541,7 @@ function PaymentsTab() {
               : t("finance.monthIncomeOnly", { count: monthIncomeItems.length })
           }
           tone="purple"
-          icon={<Icon name="calendar-01" size={16} color="#b388ff" />}
+          icon={<Icon name="calendar-01" size={16} color="currentColor" />}
         />
       </FinanceStatsRow>
 
@@ -890,21 +892,21 @@ function ExpensesTab() {
           value={String(scoped.length)}
           subtitle={periodSubtitle}
           tone="blue"
-          icon={<Icon name="fire" size={16} color="#448aff" />}
+          icon={<Icon name="fire" size={16} color="currentColor" />}
         />
         <FinanceStatCard
           title={t("finance.spent")}
           value={formatMoney(total)}
           subtitle={periodSubtitle}
           tone="red"
-          icon={<Icon name="chart-decrease" size={16} color="#ff5252" />}
+          icon={<Icon name="chart-decrease" size={16} color="rgba(242, 243, 245, 0.62)" />}
         />
         <FinanceStatCard
           title={t("finance.thisMonth")}
           value={formatMoney(monthSum)}
           subtitle={t("finance.expenseCount", { count: monthItems.length })}
           tone="purple"
-          icon={<Icon name="calendar-01" size={16} color="#b388ff" />}
+          icon={<Icon name="calendar-01" size={16} color="currentColor" />}
         />
       </FinanceStatsRow>
 
@@ -1192,14 +1194,14 @@ function BalancesTab() {
           value={String(all.length)}
           subtitle={t("finance.allTime")}
           tone="purple"
-          icon={<Icon name="lock" size={16} color="#b388ff" />}
+          icon={<Icon name="lock" size={16} color="currentColor" />}
         />
         <FinanceStatCard
           title={t("finance.debts")}
           value={formatMoney(totalDebt)}
           subtitle={t("finance.allTime")}
           tone="red"
-          icon={<Icon name="chart-decrease" size={16} color="#ff5252" />}
+          icon={<Icon name="chart-decrease" size={16} color="rgba(242, 243, 245, 0.62)" />}
         />
       </FinanceStatsRow>
 
@@ -1466,251 +1468,262 @@ function PaymentModal(props: {
         </div>
       }
     >
-      <Field label={t("finance.driver")}>
-        <SearchableSelect
-          value={form.driverId}
-          onChange={onDriverChange}
-          options={driverOptions}
-        />
-      </Field>
-      <Field
-        label={t("finance.car")}
-        hint={form.type === PaymentType.SALE ? t("finance.salePaymentCarLocked") : undefined}
-      >
-        <SearchableSelect value={form.carId} onChange={onCarChange} options={carOptions} />
-      </Field>
-      {form.driverId || form.carId ? (
-        <div
-          className={`crm-contract-note crm-contract-note--${contractAgreement?.status === AgreementStatus.ACTIVE ? "active" : contractAgreement ? "ended" : "none"}`}
-        >
-          {contractAgreement ? (
-            <>
-              <div className="crm-contract-note__row crm-contract-note__row--primary">
-                <Icon
-                  name="invoice-01"
-                  size={16}
-                  color="var(--taxi-accent, #ffc107)"
-                />
-                <span>
-                  {t("finance.contractRequires", {
-                    amount: formatMoney(contractAgreement.rentAmount),
-                    period: contractPeriodLabel,
-                  })}
-                </span>
-              </div>
-              <div className="crm-contract-note__row crm-contract-note__row--meta">
-                <Icon
-                  name="calendar-01"
-                  size={14}
-                  color="rgba(255, 255, 255, 0.55)"
-                />
-                <span>
-                  {t("finance.contractStartsOn", {
-                    date: formatDate(contractAgreement.startDate),
-                  })}
-                  {contractAgreement.endDate
-                    ? ` · ${
-                        contractAgreement.status === AgreementStatus.ACTIVE
-                          ? t("finance.contractEndsOn", {
-                              date: formatDate(contractAgreement.endDate),
-                            })
-                          : t("finance.contractEnded", {
-                              date: formatDate(contractAgreement.endDate),
-                            })
-                      }`
-                    : null}
-                </span>
-              </div>
-            </>
-          ) : (
-            <div className="crm-contract-note__row">
-              <Icon
-                name="information-circle"
-                size={16}
-                color="rgba(255, 255, 255, 0.55)"
-              />
-              <span>
-                {form.carId
-                  ? t("finance.contractNoAgreementForCar")
-                  : form.driverId
-                    ? t("finance.contractNoAgreementForDriver")
-                    : t("finance.contractNoAgreement")}
-              </span>
-            </div>
-          )}
-          {lastWeekWorked ? (
-            <div className="crm-contract-note__row crm-contract-note__row--meta">
-              <Icon name="clock-01" size={14} color="rgba(255, 255, 255, 0.55)" />
-              <span>
-                {t("finance.workedLastWeek", { count: lastWeekWorked.days })}
-                {" · "}
-                {formatDate(lastWeekWorked.from)} – {formatDate(lastWeekWorked.to)}
-              </span>
-            </div>
-          ) : null}
-        </div>
-      ) : null}
-      <Field
-        label={t("finance.amount")}
-        invalid={fieldErrors.amount}
-        errorMessage={fieldErrors.amount ? t("common.requiredField") : undefined}
-      >
-        <MoneyNumberInput
-          value={form.amount}
-          invalid={fieldErrors.amount}
-          onChange={(v) => {
-            setForm({ ...form, amount: v });
-            if (v !== "") props.onFieldErrorClear?.("amount");
-          }}
-        />
-      </Field>
-      {form.type === PaymentType.RENT ? (
+      <FormGroup title={t("finance.groupWho")}>
+        <Field label={t("finance.driver")}>
+          <SearchableSelect
+            value={form.driverId}
+            onChange={onDriverChange}
+            options={driverOptions}
+          />
+        </Field>
         <Field
-          label={t("finance.discount")}
-          hint={t("finance.discountHint")}
-          invalid={fieldErrors.discount}
-          errorMessage={
-            fieldErrors.discount ? t("finance.discountInvalid") : undefined
-          }
+          label={t("finance.car")}
+          hint={form.type === PaymentType.SALE ? t("finance.salePaymentCarLocked") : undefined}
+        >
+          <SearchableSelect value={form.carId} onChange={onCarChange} options={carOptions} />
+        </Field>
+        {form.driverId || form.carId ? (
+          <div
+            className={`crm-contract-note crm-contract-note--${contractAgreement?.status === AgreementStatus.ACTIVE ? "active" : contractAgreement ? "ended" : "none"}`}
+          >
+            {contractAgreement ? (
+              <>
+                <div className="crm-contract-note__row crm-contract-note__row--primary">
+                  <Icon
+                    name="invoice-01"
+                    size={16}
+                    color="var(--taxi-accent, #ffc107)"
+                  />
+                  <span>
+                    {t("finance.contractRequires", {
+                      amount: formatMoney(contractAgreement.rentAmount),
+                      period: contractPeriodLabel,
+                    })}
+                  </span>
+                </div>
+                <div className="crm-contract-note__row crm-contract-note__row--meta">
+                  <Icon
+                    name="calendar-01"
+                    size={14}
+                    color="rgba(242, 243, 245, 0.55)"
+                  />
+                  <span>
+                    {t("finance.contractStartsOn", {
+                      date: formatDate(contractAgreement.startDate),
+                    })}
+                    {contractAgreement.endDate
+                      ? ` · ${
+                          contractAgreement.status === AgreementStatus.ACTIVE
+                            ? t("finance.contractEndsOn", {
+                                date: formatDate(contractAgreement.endDate),
+                              })
+                            : t("finance.contractEnded", {
+                                date: formatDate(contractAgreement.endDate),
+                              })
+                        }`
+                      : null}
+                  </span>
+                </div>
+              </>
+            ) : (
+              <div className="crm-contract-note__row">
+                <Icon
+                  name="information-circle"
+                  size={16}
+                  color="rgba(242, 243, 245, 0.55)"
+                />
+                <span>
+                  {form.carId
+                    ? t("finance.contractNoAgreementForCar")
+                    : form.driverId
+                      ? t("finance.contractNoAgreementForDriver")
+                      : t("finance.contractNoAgreement")}
+                </span>
+              </div>
+            )}
+            {lastWeekWorked ? (
+              <div className="crm-contract-note__row crm-contract-note__row--meta">
+                <Icon name="clock-01" size={14} color="rgba(242, 243, 245, 0.55)" />
+                <span>
+                  {t("finance.workedLastWeek", { count: lastWeekWorked.days })}
+                  {" · "}
+                  {formatDate(lastWeekWorked.from)} – {formatDate(lastWeekWorked.to)}
+                </span>
+              </div>
+            ) : null}
+          </div>
+        ) : null}
+      </FormGroup>
+      <FormGroup title={t("finance.groupAmount")}>
+        <Field
+          label={t("finance.amount")}
+          invalid={fieldErrors.amount}
+          errorMessage={fieldErrors.amount ? t("common.requiredField") : undefined}
         >
           <MoneyNumberInput
-            value={form.discount}
-            invalid={fieldErrors.discount}
+            value={form.amount}
+            invalid={fieldErrors.amount}
             onChange={(v) => {
-              // Clamp negatives at the input layer so the preview never
-              // shows a "negative discount" (which would actually
-              // *increase* the driver's balance via the formula).
-              const clamped = typeof v === "number" && v < 0 ? 0 : v;
-              setForm({ ...form, discount: clamped });
-              props.onFieldErrorClear?.("discount");
+              setForm({ ...form, amount: v });
+              if (v !== "") props.onFieldErrorClear?.("amount");
             }}
-            placeholder="0"
           />
         </Field>
-      ) : null}
-      {form.type === PaymentType.RENT &&
-      form.amount !== "" &&
-      form.discount !== "" &&
-      form.discount > 0 ? (
-        <div className="crm-discount-preview">
-          <div className="crm-discount-preview__row">
-            <span>{t("finance.fullRent")}</span>
-            <strong>{formatMoney(previewFullRent ?? form.amount + form.discount)}</strong>
+        {form.type === PaymentType.RENT ? (
+          <Field
+            label={t("finance.discount")}
+            hint={t("finance.discountHint")}
+            invalid={fieldErrors.discount}
+            errorMessage={
+              fieldErrors.discount ? t("finance.discountInvalid") : undefined
+            }
+          >
+            <MoneyNumberInput
+              value={form.discount}
+              invalid={fieldErrors.discount}
+              onChange={(v) => {
+                // Clamp negatives at the input layer so the preview never
+                // shows a "negative discount" (which would actually
+                // *increase* the driver's balance via the formula).
+                const clamped = typeof v === "number" && v < 0 ? 0 : v;
+                setForm({ ...form, discount: clamped });
+                props.onFieldErrorClear?.("discount");
+              }}
+              placeholder="0"
+            />
+          </Field>
+        ) : null}
+        {form.type === PaymentType.RENT &&
+        form.amount !== "" &&
+        form.discount !== "" &&
+        form.discount > 0 ? (
+          <div className="crm-discount-preview">
+            <div className="crm-discount-preview__row">
+              <span>{t("finance.fullRent")}</span>
+              <strong>{formatMoney(previewFullRent ?? form.amount + form.discount)}</strong>
+            </div>
+            <div className="crm-discount-preview__row">
+              <span>{t("finance.discount")}</span>
+              <strong className="crm-discount-preview__discount">
+                −{formatMoney(form.discount)}
+              </strong>
+            </div>
+            <div className="crm-discount-preview__row crm-discount-preview__row--total">
+              <span>{t("finance.amountPaid")}</span>
+              <strong>{formatMoney(form.amount)}</strong>
+            </div>
           </div>
-          <div className="crm-discount-preview__row">
-            <span>{t("finance.discount")}</span>
-            <strong className="crm-discount-preview__discount">
-              −{formatMoney(form.discount)}
-            </strong>
-          </div>
-          <div className="crm-discount-preview__row crm-discount-preview__row--total">
-            <span>{t("finance.amountPaid")}</span>
-            <strong>{formatMoney(form.amount)}</strong>
-          </div>
-        </div>
-      ) : null}
-      <Field
-        label={t("finance.date")}
-        invalid={fieldErrors.date}
-        errorMessage={fieldErrors.date ? t("common.requiredField") : undefined}
-      >
-        <DateInput
-          value={form.date}
+        ) : null}
+      </FormGroup>
+      <FormGroup title={t("finance.groupDetails")}>
+        <Field
+          label={t("finance.date")}
           invalid={fieldErrors.date}
-          onChange={(v) => {
-            setForm({ ...form, date: v });
-            if (v.trim()) props.onFieldErrorClear?.("date");
-          }}
-        />
-      </Field>
-      <Field label={t("finance.paymentType")}>
-        <SelectInput
-          value={form.type}
-          onChange={(v) => setForm({ ...form, type: v })}
-          // The payment form only collects money that the owner actually
-          // receives from a driver (RENT) or holds on their behalf as a
-          // refundable deposit (DEPOSIT). Refunds are issued via the
-          // dashboard's deposit controls, fines live in the dedicated Fines
-          // module, and discounts are now recorded inline on a RENT payment
-          // (see the Discount field above) — they don't need their own
-          // payment-type entry.
-          options={
-            form.type === PaymentType.SALE
-              ? [{ value: PaymentType.SALE, label: t(`finance.${PaymentType.SALE}`) }]
-              : [
-                  { value: PaymentType.RENT, label: t(`finance.${PaymentType.RENT}`) },
-                  { value: PaymentType.DEPOSIT, label: t(`finance.${PaymentType.DEPOSIT}`) },
-                  { value: PaymentType.OTHER, label: t(`finance.${PaymentType.OTHER}`) },
-                ]
-          }
-        />
-      </Field>
-      <Field
-        label={t("finance.method")}
-        invalid={fieldErrors.method}
-        errorMessage={fieldErrors.method ? t("common.requiredField") : undefined}
-      >
-        <SelectInput
-          value={form.method}
-          invalid={fieldErrors.method}
-          onChange={(v) => {
-            const method = v as PaymentMethod;
-            setForm({
-              ...form,
-              method,
-              // Switching to cash clears the bank parameter.
-              bank: method === PaymentMethod.BANK ? form.bank : PaymentBank.NONE,
-            });
-            props.onFieldErrorClear?.("method");
-          }}
-          options={PAYMENT_METHODS.map((x) => ({ value: x, label: t(`finance.${x}`) }))}
-        />
-      </Field>
-      {form.method === PaymentMethod.BANK ? (
-        <Field label={t("finance.bank")}>
-          <SelectInput
-            value={form.bank}
-            onChange={(v) => setForm({ ...form, bank: v as PaymentBank })}
-            options={PAYMENT_BANKS.map((x) => ({
-              value: x,
-              label: x === PaymentBank.NONE ? t("common.none") : t(`finance.bank_${x}`),
-            }))}
+          errorMessage={fieldErrors.date ? t("common.requiredField") : undefined}
+        >
+          <DateInput
+            value={form.date}
+            invalid={fieldErrors.date}
+            onChange={(v) => {
+              setForm({ ...form, date: v });
+              if (v.trim()) props.onFieldErrorClear?.("date");
+            }}
           />
         </Field>
-      ) : null}
-      <Field label={t("finance.note")}>
-        <TextArea
-          value={form.note}
-          maxLength={12000}
-          rows={3}
-          maxRows={10}
-          onChange={(v) => setForm({ ...form, note: v })}
-        />
-      </Field>
-      <label className="crm-checkbox-field">
-        <input
-          type="checkbox"
-          checked={form.receivedByPartner}
-          onChange={(e) =>
-            setForm({
-              ...form,
-              receivedByPartner: e.target.checked,
-              partnerSettled: e.target.checked ? form.partnerSettled : false,
-            })
-          }
-        />
-        <span>{t("finance.receivedByPartner")}</span>
-      </label>
-      {form.receivedByPartner ? (
+        <Field label={t("finance.paymentType")}>
+          <ChoiceChips
+            ariaLabel={t("finance.paymentType")}
+            value={form.type}
+            onChange={(v) => setForm({ ...form, type: v })}
+            // The payment form only collects money that the owner actually
+            // receives from a driver (RENT) or holds on their behalf as a
+            // refundable deposit (DEPOSIT). Refunds are issued via the
+            // dashboard's deposit controls, fines live in the dedicated Fines
+            // module, and discounts are now recorded inline on a RENT payment
+            // (see the Discount field above) — they don't need their own
+            // payment-type entry.
+            options={
+              form.type === PaymentType.SALE
+                ? [{ value: PaymentType.SALE, label: t(`finance.${PaymentType.SALE}`) }]
+                : [
+                    { value: PaymentType.RENT, label: t(`finance.${PaymentType.RENT}`) },
+                    { value: PaymentType.DEPOSIT, label: t(`finance.${PaymentType.DEPOSIT}`) },
+                    { value: PaymentType.OTHER, label: t(`finance.${PaymentType.OTHER}`) },
+                  ]
+            }
+          />
+        </Field>
+        <Field
+          label={t("finance.method")}
+          invalid={fieldErrors.method}
+          errorMessage={fieldErrors.method ? t("common.requiredField") : undefined}
+        >
+          <ChoiceChips
+            ariaLabel={t("finance.method")}
+            value={form.method}
+            invalid={fieldErrors.method}
+            onChange={(v) => {
+              const method = v as PaymentMethod;
+              setForm({
+                ...form,
+                method,
+                // Switching to cash clears the bank parameter.
+                bank: method === PaymentMethod.BANK ? form.bank : PaymentBank.NONE,
+              });
+              props.onFieldErrorClear?.("method");
+            }}
+            options={PAYMENT_METHODS.map((x) => ({ value: x, label: t(`finance.${x}`) }))}
+          />
+        </Field>
+        {form.method === PaymentMethod.BANK ? (
+          <Field label={t("finance.bank")}>
+            <ChoiceChips
+              ariaLabel={t("finance.bank")}
+              value={form.bank}
+              onChange={(v) => setForm({ ...form, bank: v as PaymentBank })}
+              options={PAYMENT_BANKS.map((x) => ({
+                value: x,
+                label: x === PaymentBank.NONE ? t("common.none") : t(`finance.bank_${x}`),
+              }))}
+            />
+          </Field>
+        ) : null}
+      </FormGroup>
+      <FormGroup title={t("finance.groupMore")}>
+        <Field label={t("finance.note")}>
+          <TextArea
+            value={form.note}
+            maxLength={12000}
+            rows={3}
+            maxRows={10}
+            onChange={(v) => setForm({ ...form, note: v })}
+          />
+        </Field>
         <label className="crm-checkbox-field">
           <input
             type="checkbox"
-            checked={form.partnerSettled}
-            onChange={(e) => setForm({ ...form, partnerSettled: e.target.checked })}
+            checked={form.receivedByPartner}
+            onChange={(e) =>
+              setForm({
+                ...form,
+                receivedByPartner: e.target.checked,
+                partnerSettled: e.target.checked ? form.partnerSettled : false,
+              })
+            }
           />
-          <span>{t("finance.partnerSettled")}</span>
+          <span>{t("finance.receivedByPartner")}</span>
         </label>
-      ) : null}
+        {form.receivedByPartner ? (
+          <label className="crm-checkbox-field">
+            <input
+              type="checkbox"
+              checked={form.partnerSettled}
+              onChange={(e) => setForm({ ...form, partnerSettled: e.target.checked })}
+            />
+            <span>{t("finance.partnerSettled")}</span>
+          </label>
+        ) : null}
+      </FormGroup>
     </Modal>
   );
 }

@@ -139,7 +139,7 @@ export function SwipeToDelete(props: {
           onPointerUp={handleDelete}
           aria-label={t("common.delete")}
         >
-          <Icon name="delete-02" size={props.iconSize ?? 22} color="#fff" />
+          <Icon name="delete-02" size={props.iconSize ?? 22} color="currentColor" />
         </button>
         {props.onEdit ? (
           <button
@@ -148,7 +148,7 @@ export function SwipeToDelete(props: {
             onPointerUp={handleEdit}
             aria-label={t("common.edit")}
           >
-            <Icon name="pencil" size={props.iconSize ?? 22} color="#fff" />
+            <Icon name="pencil" size={props.iconSize ?? 22} color="currentColor" />
           </button>
         ) : null}
       </div>

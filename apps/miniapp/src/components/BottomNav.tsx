@@ -22,9 +22,12 @@ export function BottomNav(props: { isViewer: boolean }) {
   return (
     <div className="crm-bottom-nav-wrap">
       <nav className="crm-bottom-nav" aria-label="Main">
+        <div className="crm-bottom-nav__brand" aria-hidden>
+          Taxi <span>CRM</span>
+        </div>
         {tabs.map((tab) => {
           const active = current === tab.id;
-          const color = active ? "var(--taxi-accent)" : "rgba(255, 255, 255, 0.72)";
+          const color = active ? "var(--taxi-accent)" : "rgba(242, 243, 245, 0.72)";
           return (
             <button
               key={tab.id}

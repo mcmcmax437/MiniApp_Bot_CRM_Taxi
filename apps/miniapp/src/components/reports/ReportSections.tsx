@@ -71,7 +71,7 @@ export function CollapsibleReportBlock(props: {
         <Icon
           name="arrow-down-01"
           size={24}
-          color="rgba(255,255,255,0.45)"
+          color="rgba(242, 243, 245, 0.45)"
           className={`crm-report-section__chevron crm-report-section__chevron--toggle${open ? " crm-report-section__chevron--open" : ""}`}
         />
       </button>
@@ -120,7 +120,7 @@ export function ReportFiltersCard(props: {
         <label className="crm-report-date-field">
           <span className="crm-report-date-field__label">{t("reports.from")}</span>
           <div className="crm-report-date-field__value">
-            <Icon name="calendar-01" size={22} color="rgba(255,255,255,0.7)" />
+            <Icon name="calendar-01" size={22} color="rgba(242, 243, 245, 0.7)" />
             <DateInput value={props.from} onChange={props.onFromChange} />
             <span className="crm-report-date-field__display">{formatDate(props.from)}</span>
           </div>
@@ -129,7 +129,7 @@ export function ReportFiltersCard(props: {
         <label className="crm-report-date-field">
           <span className="crm-report-date-field__label">{t("reports.to")}</span>
           <div className="crm-report-date-field__value">
-            <Icon name="calendar-01" size={22} color="rgba(255,255,255,0.7)" />
+            <Icon name="calendar-01" size={22} color="rgba(242, 243, 245, 0.7)" />
             <DateInput value={props.to} onChange={props.onToChange} />
             <span className="crm-report-date-field__display">{formatDate(props.to)}</span>
           </div>
@@ -137,7 +137,7 @@ export function ReportFiltersCard(props: {
       </div>
 
       <button type="button" className="crm-report-apply" onClick={props.onApply} disabled={props.applying}>
-        <Icon name="chart-bar-line" size={22} color="#fff" />
+        <Icon name="chart-bar-line" size={22} color="currentColor" />
         <span>{t("reports.apply")}</span>
       </button>
     </section>
@@ -159,7 +159,7 @@ export function ReportSummaryCard(props: {
       head={
         <ReportBlockHead
           avatarClassName="crm-report-section__avatar--summary"
-          icon={<Icon name="chart-bar-line" size={28} color="#82B1FF" />}
+          icon={<Icon name="chart-bar-line" size={28} color="currentColor" />}
           title={t("reports.summaryTitle")}
           subtitle={t("reports.summarySubtitle")}
         />
@@ -170,21 +170,21 @@ export function ReportSummaryCard(props: {
           tone="income"
           value={props.loading ? "…" : props.income}
           label={t("reports.income")}
-          icon={<Icon name="receipt-dollar" size={26} color="#69F0AE" />}
+          icon={<Icon name="receipt-dollar" size={26} color="currentColor" />}
         />
         <div className="crm-report-summary__divider" />
         <ReportSummaryItem
           tone="expense"
           value={props.loading ? "…" : props.expenses}
           label={t("reports.expenses")}
-          icon={<Icon name="chart-decrease" size={26} color="#FF8A80" />}
+          icon={<Icon name="chart-decrease" size={26} color="rgba(242, 243, 245, 0.62)" />}
         />
         <div className="crm-report-summary__divider" />
         <ReportSummaryItem
           tone="profit"
           value={props.loading ? "…" : props.profit}
           label={t("reports.profit")}
-          icon={<Icon name="clock-01" size={26} color="#82B1FF" />}
+          icon={<Icon name="clock-01" size={26} color="currentColor" />}
         />
       </div>
     </CollapsibleReportBlock>
@@ -229,9 +229,9 @@ export function ReportSectionCard(props: {
           avatarClassName={`crm-report-section__avatar--${props.tone}`}
           icon={
             props.tone === "car" ? (
-              <Icon name="car-01" size={28} color="#3B82F6" />
+              <Icon name="car-01" size={28} color="currentColor" />
             ) : (
-              <Icon name="user" size={28} color="#A855F7" />
+              <Icon name="user" size={28} color="currentColor" />
             )
           }
           title={props.title}
@@ -248,7 +248,7 @@ export function ReportSectionCard(props: {
         ) : !hasRows ? (
           <div className="crm-report-section__empty">
             <div className="crm-report-section__empty-icon">
-              <Icon name="archive-01" size={28} color="rgba(255,255,255,0.7)" />
+              <Icon name="archive-01" size={28} color="rgba(242, 243, 245, 0.7)" />
             </div>
             <div>
               <div className="crm-report-section__empty-title">{t("reports.emptyTitle")}</div>

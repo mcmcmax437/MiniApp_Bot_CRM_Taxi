@@ -14,7 +14,7 @@ function initials(name: string): string {
 }
 
 function avatarColor(name: string): string {
-  const palette = ["#6933c3", "#1d4ed8", "#7b4bc4", "#448aff", "#26a69a", "#5c6bc0"];
+  const palette = ["rgba(242, 243, 245, 0.08)", "rgba(242, 243, 245, 0.14)", "rgba(255, 193, 7, 0.16)", "rgba(242, 243, 245, 0.2)"];
   let hash = 0;
   for (let i = 0; i < name.length; i += 1) hash = name.charCodeAt(i) + ((hash << 5) - hash);
   return palette[Math.abs(hash) % palette.length] ?? palette[0];
@@ -76,15 +76,15 @@ export function OwnerCard(props: {
 
         <div className="crm-owner-card__meta-row">
           <span className="crm-owner-card__meta-item">
-            <Icon name="car-01" size={14} color="rgba(255,255,255,0.55)" />
+            <Icon name="car-01" size={14} color="rgba(242, 243, 245, 0.55)" />
             {t("admin.cars")}: <strong>{owner.cars}</strong>
           </span>
           <span className="crm-owner-card__meta-item">
-            <Icon name="user" size={14} color="rgba(255,255,255,0.55)" />
+            <Icon name="user" size={14} color="rgba(242, 243, 245, 0.55)" />
             {t("admin.drivers")}: <strong>{owner.drivers}</strong>
           </span>
           <span className="crm-owner-card__meta-item">
-            <Icon name="calendar-01" size={14} color="rgba(255,255,255,0.55)" />
+            <Icon name="calendar-01" size={14} color="rgba(242, 243, 245, 0.55)" />
             {t("admin.createdAt")}: <strong>{formatJoined(owner.createdAt)}</strong>
           </span>
         </div>
@@ -123,12 +123,12 @@ export function OwnersAddSection(props: { onAdd: () => void }) {
   return (
     <section className="crm-owner-add-section">
       <div className="crm-owner-add-section__icon">
-        <Icon name="user-add-01" size={56} color="#3b82f6" />
+        <Icon name="user-add-01" size={56} color="currentColor" />
       </div>
       <h3 className="crm-owner-add-section__title">{t("admin.addOwnerTitle")}</h3>
       <p className="crm-owner-add-section__desc">{t("admin.addOwnerDesc")}</p>
       <button type="button" className="crm-btn-primary" onClick={props.onAdd}>
-        <Icon name="add-01" size={18} color="#fff" />
+        <Icon name="add-01" size={18} color="currentColor" />
         <span>{t("admin.addOwner")}</span>
       </button>
     </section>

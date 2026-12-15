@@ -19,7 +19,7 @@ export function WeeklyMileageSkipBanner(props: {
     <div
       className={`crm-weekly-mileage-skip glass-card${props.compact ? " crm-weekly-mileage-skip--compact" : ""}`}
     >
-      <Icon name="chart-line-data-01" size={22} color="var(--taxi-warning, #ffb300)" />
+      <Icon name="chart-line-data-01" size={22} color="var(--taxi-warning, #ffc107)" />
       <div className="crm-weekly-mileage-skip__body">
         <div className="crm-weekly-mileage-skip__title">
           {skipped ? t("reminders.weeklySkippedTitle") : t("reminders.weeklySkipTitle")}

@@ -6,7 +6,7 @@ export function CardOpenHint() {
       className="crm-card-open-hint"
       name="arrow-right-01"
       size={24}
-      color="rgba(255,255,255,0.62)"
+      color="rgba(242, 243, 245, 0.62)"
     />
   );
 }

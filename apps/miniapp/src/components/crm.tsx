@@ -231,8 +231,12 @@ export function StatCard(props: {
   tone: "income" | "expense" | "profit" | "roi";
   icon: ReactNode;
   onClick?: () => void;
+  /** Wide, emphasised card (dashboard profit). */
+  hero?: boolean;
+  /** Marks the card as a toggle (e.g. shows a hint) for assistive tech. */
+  pressed?: boolean;
 }) {
-  const className = `crm-stat glass-card crm-stat--${props.tone}${props.onClick ? " crm-stat--link" : ""}`;
+  const className = `crm-stat glass-card crm-stat--${props.tone}${props.hero ? " crm-stat--hero" : ""}${props.onClick ? " crm-stat--link" : ""}`;
   const body = (
     <>
       <div className="crm-stat__icon">{props.icon}</div>
@@ -244,7 +248,7 @@ export function StatCard(props: {
   );
   if (props.onClick) {
     return (
-      <button type="button" className={className} onClick={props.onClick}>
+      <button type="button" className={className} onClick={props.onClick} aria-pressed={props.pressed}>
         {body}
       </button>
     );

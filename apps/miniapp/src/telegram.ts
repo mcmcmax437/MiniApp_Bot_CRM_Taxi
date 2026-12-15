@@ -82,8 +82,8 @@ function syncSafeAreaInsets(): void {
 /** Match html/body to Telegram theme so edges never show the light fallback. */
 function syncDocumentTheme(): void {
   if (!tg) return;
-  const secondary = "#08111F";
-  const bg = "#08111F";
+  const secondary = "#0f1115";
+  const bg = "#0f1115";
 
   document.documentElement.style.colorScheme = "dark";
   document.documentElement.style.backgroundColor = secondary;

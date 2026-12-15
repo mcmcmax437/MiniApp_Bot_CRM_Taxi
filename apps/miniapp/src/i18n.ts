@@ -549,6 +549,10 @@ const en = {
     // The placeholder is replaced with the formatted rent amount and a
     // per-period label (e.g. "700 / week"), pulled from the agreement
     // that matches the selected driver + car.
+    groupWho: "Who pays",
+    groupAmount: "Amount",
+    groupDetails: "Details",
+    groupMore: "More",
     contractRequires: "Contract requires {{amount}} per {{period}}",
     contractEndsOn: "Active until {{date}}",
     contractStartsOn: "Started {{date}}",
@@ -1686,6 +1690,10 @@ const uk: Resources = {
     expenseTagHint: "Тег допомагає групувати схожі витрати у звітах.",
     addExpenseHint: "Додати нову витрату для авто.",
     save: "Зберегти",
+    groupWho: "Хто платить",
+    groupAmount: "Сума",
+    groupDetails: "Деталі",
+    groupMore: "Додатково",
     contractRequires: "За договором {{amount}} за {{period}}",
     contractEndsOn: "Активний до {{date}}",
     contractStartsOn: "Початок {{date}}",
@@ -2811,6 +2819,10 @@ const ru: Resources = {
     expenseTagHint: "Тег помогает группировать похожие расходы в отчётах.",
     addExpenseHint: "Добавить новый расход для авто.",
     save: "Сохранить",
+    groupWho: "Кто платит",
+    groupAmount: "Сумма",
+    groupDetails: "Детали",
+    groupMore: "Дополнительно",
     contractRequires: "По договору {{amount}} за {{period}}",
     contractEndsOn: "Активен до {{date}}",
     contractStartsOn: "Начало {{date}}",

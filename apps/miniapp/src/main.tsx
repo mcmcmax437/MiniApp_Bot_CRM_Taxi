@@ -33,7 +33,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
         style={{
           width: "100%",
           minHeight: "var(--tg-viewport-height, 100vh)",
-          background: "#08111F",
+          background: "#0f1115",
           fontFamily: '"Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
         }}
       >

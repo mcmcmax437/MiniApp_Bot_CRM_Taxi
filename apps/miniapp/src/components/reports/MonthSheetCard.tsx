@@ -456,7 +456,7 @@ export function MonthSheetCard() {
       head={
         <ReportBlockHead
           avatarClassName="crm-report-section__avatar--month"
-          icon={<Icon name="clipboard" size={28} color="#69f0ae" />}
+          icon={<Icon name="clipboard" size={28} color="currentColor" />}
           title={t("reports.monthSheetTitle")}
           subtitle={t("reports.monthSheetSubtitle")}
         />

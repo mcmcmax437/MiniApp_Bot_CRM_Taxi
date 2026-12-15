@@ -56,7 +56,7 @@ export function CarDetailHeroGallery(props: {
     return (
       <div className="crm-car-detail-hero">
         <div className="crm-car-detail-hero__placeholder">
-          <Icon name="car-01" size={48} color="rgba(255,255,255,0.35)" />
+          <Icon name="car-01" size={48} color="rgba(242, 243, 245, 0.35)" />
         </div>
       </div>
     );
@@ -87,7 +87,7 @@ export function CarDetailHeroGallery(props: {
               onClick={goPrev}
               aria-label={t("cars.prevPhoto")}
             >
-              <Icon name="arrow-left-01" size={22} color="#fff" />
+              <Icon name="arrow-left-01" size={22} color="currentColor" />
             </button>
             <button
               type="button"
@@ -95,7 +95,7 @@ export function CarDetailHeroGallery(props: {
               onClick={goNext}
               aria-label={t("cars.nextPhoto")}
             >
-              <Icon name="arrow-right-01" size={22} color="#fff" />
+              <Icon name="arrow-right-01" size={22} color="currentColor" />
             </button>
           </>
         ) : null}

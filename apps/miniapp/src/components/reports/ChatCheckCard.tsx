@@ -156,7 +156,7 @@ export function ChatCheckCard() {
       head={
         <ReportBlockHead
           avatarClassName="crm-report-section__avatar--chat"
-          icon={<Icon name="clipboard" size={28} color="#4fc3f7" />}
+          icon={<Icon name="clipboard" size={28} color="currentColor" />}
           title={t("reports.chatTitle")}
           subtitle={t("reports.chatSubtitle")}
         />
