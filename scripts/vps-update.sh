@@ -80,7 +80,9 @@ if deps_current; then
   echo "==> Dependencies unchanged — skip npm install"
 else
   echo "==> Install dependencies (pause app to free RAM)"
-  pm2 stop all || true
+  # Stop only this app's processes. `pm2 stop all` also stopped other
+  # projects on the same VPS, and the restart below only brings ours back.
+  pm2 stop deploy/ecosystem.config.cjs || true
   # Incremental install: `npm ci` deletes node_modules first and often OOM-kills 1 GB boxes.
   npm install --no-audit --no-fund --no-progress
   lockfile_sha > "$LOCK_SHA_FILE"
