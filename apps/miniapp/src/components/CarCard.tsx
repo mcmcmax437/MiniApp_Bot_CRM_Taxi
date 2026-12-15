@@ -35,7 +35,7 @@ export function CarCard(props: {
           {props.coverDocumentId ? (
             <DocumentThumbnail documentId={props.coverDocumentId} alt={subtitle || car.plate} className="crm-car-card__photo" />
           ) : (
-            <Icon name="car-01" size={36} color="rgba(255,255,255,0.35)" />
+            <Icon name="car-01" size={36} color="rgba(242, 243, 245, 0.35)" />
           )}
         </div>
 
@@ -65,7 +65,7 @@ export function CarCard(props: {
               tone="insurance"
               label={t("cars.salePrice")}
               date={car.salePrice != null ? formatMoney(car.salePrice) : "—"}
-              icon={<Icon name="wallet-01" size={22} color="#f5c542" />}
+              icon={<Icon name="wallet-01" size={22} color="#ffc107" />}
             />
             <div className="crm-car-card__divider" />
             <DateInfo
@@ -73,7 +73,7 @@ export function CarCard(props: {
               label={t("cars.saleDate")}
               date={formatDate(car.saleDate)}
               rawDate={car.saleDate}
-              icon={<Icon name="calendar-01" size={22} color="#448AFF" />}
+              icon={<Icon name="calendar-01" size={22} color="currentColor" />}
             />
           </>
         ) : (
@@ -83,7 +83,7 @@ export function CarCard(props: {
               label={t("cars.insurance")}
               date={formatDate(car.insuranceExpiry)}
               rawDate={car.insuranceExpiry}
-              icon={<Icon name="calendar-01" size={22} color="#448AFF" />}
+              icon={<Icon name="calendar-01" size={22} color="currentColor" />}
             />
             <div className="crm-car-card__divider" />
             <DateInfo
@@ -91,7 +91,7 @@ export function CarCard(props: {
               label={t("cars.inspection")}
               date={formatDate(car.inspectionExpiry)}
               rawDate={car.inspectionExpiry}
-              icon={<Icon name="pencil" size={22} color="#FF9800" />}
+              icon={<Icon name="pencil" size={22} color="#ffc107" />}
             />
           </>
         )}
@@ -124,13 +124,13 @@ export function CarsEmptyState(props: { onAdd: () => void }) {
   return (
     <div className="crm-car-empty">
       <div className="crm-car-empty__icon">
-        <Icon name="car-01" size={72} color="rgba(68, 138, 255, 0.85)" />
+        <Icon name="car-01" size={72} color="rgba(242, 243, 245, 0.85)" />
         <span className="crm-car-empty__plus">+</span>
       </div>
       <h3 className="crm-car-empty__title">{t("cars.noCarsYet")}</h3>
       <p className="crm-car-empty__subtitle">{t("cars.addFirstCar")}</p>
       <button type="button" className="crm-btn-primary" onClick={props.onAdd}>
-        <Icon name="add-01" size={18} color="#fff" />
+        <Icon name="add-01" size={18} color="currentColor" />
         <span>{t("cars.addCar")}</span>
       </button>
     </div>

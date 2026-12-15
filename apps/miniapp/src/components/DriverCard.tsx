@@ -16,7 +16,7 @@ function initials(name: string): string {
 }
 
 function avatarColor(name: string): string {
-  const palette = ["#7b4bc4", "#448aff", "#26a69a", "#ff9800", "#e91e63", "#5c6bc0"];
+  const palette = ["rgba(242, 243, 245, 0.08)", "rgba(242, 243, 245, 0.14)", "rgba(255, 193, 7, 0.16)", "rgba(242, 243, 245, 0.2)"];
   let hash = 0;
   for (let i = 0; i < name.length; i += 1) hash = name.charCodeAt(i) + ((hash << 5) - hash);
   return palette[Math.abs(hash) % palette.length] ?? palette[0];
@@ -59,7 +59,7 @@ export function DriverCard(props: {
 
       {driver.phone ? (
         <div className="crm-driver-card__phone">
-          <Icon name="call-02" size={14} color="rgba(255,255,255,0.54)" />
+          <Icon name="call-02" size={14} color="rgba(242, 243, 245, 0.54)" />
           <span>{driver.phone}</span>
         </div>
       ) : null}
@@ -69,14 +69,14 @@ export function DriverCard(props: {
           tone="joined"
           label={t("drivers.joined")}
           value={formatDate(driver.createdAt)}
-          icon={<Icon name="calendar-01" size={16} color="rgba(255,255,255,0.54)" />}
+          icon={<Icon name="calendar-01" size={16} color="rgba(242, 243, 245, 0.54)" />}
         />
         <div className="crm-driver-card__divider" />
         <StatColumn
           tone="trips"
           label={t("drivers.tripsMonth")}
           value={String(props.tripsThisMonth)}
-          icon={<Icon name="car-01" size={16} color="rgba(255,255,255,0.54)" />}
+          icon={<Icon name="car-01" size={16} color="rgba(242, 243, 245, 0.54)" />}
         />
         <div className="crm-driver-card__divider" />
         <StatColumn
@@ -84,7 +84,7 @@ export function DriverCard(props: {
           state={(props.balance?.balance ?? 0) > 0 ? "owing" : "settled"}
           label={t("drivers.balance")}
           value={formatMoney(props.balance?.balance ?? 0)}
-          icon={<Icon name="dollar-01" size={16} color="rgba(255,255,255,0.54)" />}
+          icon={<Icon name="dollar-01" size={16} color="rgba(242, 243, 245, 0.54)" />}
           onClick={props.onBalanceClick}
           clickable={Boolean(props.onBalanceClick)}
         />
@@ -147,13 +147,13 @@ export function DriversEmptyState(props: { onAdd: () => void }) {
   return (
     <div className="crm-driver-empty">
       <div className="crm-driver-empty__icon">
-        <Icon name="user" size={72} color="#448AFF" />
+        <Icon name="user" size={72} color="currentColor" />
         <span className="crm-driver-empty__plus">+</span>
       </div>
       <h3 className="crm-driver-empty__title">{t("drivers.noDriversYet")}</h3>
       <p className="crm-driver-empty__subtitle">{t("drivers.addFirstDriver")}</p>
       <button type="button" className="crm-btn-primary" onClick={props.onAdd}>
-        <Icon name="add-01" size={18} color="#fff" />
+        <Icon name="add-01" size={18} color="currentColor" />
         <span>{t("drivers.addDriver")}</span>
       </button>
     </div>

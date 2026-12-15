@@ -161,7 +161,7 @@ export function PkoStatementCard() {
       head={
         <ReportBlockHead
           avatarClassName="crm-report-section__avatar--pko"
-          icon={<Icon name="wallet-01" size={28} color="#82b1ff" />}
+          icon={<Icon name="wallet-01" size={28} color="currentColor" />}
           title={t("reports.pkoTitle")}
           subtitle={t("reports.pkoSubtitle")}
         />

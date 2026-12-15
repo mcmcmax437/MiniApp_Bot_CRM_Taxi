@@ -35,7 +35,7 @@ export function DocumentThumbnail(props: {
   if (!src) {
     return (
       <div className={`crm-doc-thumb crm-doc-thumb--placeholder${props.className ? ` ${props.className}` : ""}`}>
-        <Icon name="file-02" size={28} color="rgba(255,255,255,0.35)" />
+        <Icon name="file-02" size={28} color="rgba(242, 243, 245, 0.35)" />
       </div>
     );
   }

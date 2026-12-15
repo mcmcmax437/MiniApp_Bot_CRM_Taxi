@@ -137,6 +137,49 @@ export function Field(props: {
   );
 }
 
+/** Titled block that groups related form fields (e.g. "Amount", "Details"). */
+export function FormGroup(props: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="crm-form-group">
+      <h3 className="crm-form-group__title">{props.title}</h3>
+      <div className="crm-form-group__body">{props.children}</div>
+    </section>
+  );
+}
+
+/** Single-choice pill buttons — a one-tap replacement for a short <select>. */
+export function ChoiceChips<T extends string>(props: {
+  value: T;
+  onChange: (v: T) => void;
+  options: { value: T; label: string }[];
+  invalid?: boolean;
+  ariaLabel?: string;
+}) {
+  return (
+    <div
+      className={`crm-choice-chips${props.invalid ? " crm-choice-chips--error" : ""}`}
+      role="radiogroup"
+      aria-label={props.ariaLabel}
+    >
+      {props.options.map((o) => {
+        const on = o.value === props.value;
+        return (
+          <button
+            key={o.value}
+            type="button"
+            role="radio"
+            aria-checked={on}
+            className={`crm-choice-chip${on ? " crm-choice-chip--on" : ""}`}
+            onClick={() => props.onChange(o.value)}
+          >
+            {o.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 function inputClass(invalid?: boolean): string {
   return invalid ? "crm-input crm-input--error" : "crm-input";
 }

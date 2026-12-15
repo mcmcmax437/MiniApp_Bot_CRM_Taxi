@@ -13,7 +13,7 @@ import { Icon, SectionCard } from "./crm";
 
 function SumRow(props: { label: string; value: string; tone?: "neutral" | "good" | "bad" }) {
   const toneColor =
-    props.tone === "good" ? "#69f0ae" : props.tone === "bad" ? "#ff5252" : "rgba(255,255,255,0.85)";
+    props.tone === "good" ? "#f2f3f5" : props.tone === "bad" ? "rgba(242, 243, 245, 0.62)" : "rgba(242, 243, 245, 0.85)";
   return (
     <div
       style={{
@@ -21,10 +21,10 @@ function SumRow(props: { label: string; value: string; tone?: "neutral" | "good"
         alignItems: "center",
         justifyContent: "space-between",
         padding: "8px 0",
-        borderTop: "1px solid rgba(255,255,255,0.08)",
+        borderTop: "1px solid rgba(242, 243, 245, 0.08)",
       }}
     >
-      <span style={{ color: "rgba(255,255,255,0.7)" }}>{props.label}</span>
+      <span style={{ color: "rgba(242, 243, 245, 0.7)" }}>{props.label}</span>
       <span style={{ color: toneColor, fontVariantNumeric: "tabular-nums" }}>{props.value}</span>
     </div>
   );
@@ -32,7 +32,7 @@ function SumRow(props: { label: string; value: string; tone?: "neutral" | "good"
 
 function MoneyLine(props: { label: string; sublabel?: string; amount: number; tone?: "neutral" | "good" | "bad" }) {
   const toneColor =
-    props.tone === "good" ? "#69f0ae" : props.tone === "bad" ? "#ff5252" : "rgba(255,255,255,0.85)";
+    props.tone === "good" ? "#f2f3f5" : props.tone === "bad" ? "rgba(242, 243, 245, 0.62)" : "rgba(242, 243, 245, 0.85)";
   const prefix = props.tone === "good" ? "+" : "";
   return (
     <div
@@ -45,9 +45,9 @@ function MoneyLine(props: { label: string; sublabel?: string; amount: number; to
       }}
     >
       <div style={{ minWidth: 0, flex: 1 }}>
-        <div style={{ color: "rgba(255,255,255,0.85)", fontSize: 13 }}>{props.label}</div>
+        <div style={{ color: "rgba(242, 243, 245, 0.85)", fontSize: 13 }}>{props.label}</div>
         {props.sublabel ? (
-          <div style={{ color: "rgba(255,255,255,0.45)", fontSize: 11, marginTop: 2 }}>{props.sublabel}</div>
+          <div style={{ color: "rgba(242, 243, 245, 0.45)", fontSize: 11, marginTop: 2 }}>{props.sublabel}</div>
         ) : null}
       </div>
       <div style={{ color: toneColor, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>
@@ -113,7 +113,7 @@ function PastRentalCard(props: { accrual: DriverBalanceAccrual }) {
   return (
     <div className="crm-contract-note crm-contract-note--ended">
       <div className="crm-contract-note__row crm-contract-note__row--primary">
-        <Icon name="car-01" size={16} color="rgba(255,255,255,0.55)" />
+        <Icon name="car-01" size={16} color="rgba(242, 243, 245, 0.55)" />
         <span>{a.carPlate}</span>
         <span>·</span>
         <span>{t(`drivers.${a.period}`)}</span>
@@ -197,24 +197,24 @@ export function DriverBalanceBreakdownModal(props: {
               justifyContent: "space-between",
               padding: "12px 14px",
               borderRadius: 12,
-              background: "rgba(255,255,255,0.04)",
+              background: "rgba(242, 243, 245, 0.04)",
               marginBottom: 12,
             }}
           >
             <div>
-              <div style={{ color: "rgba(255,255,255,0.6)", fontSize: 12 }}>
+              <div style={{ color: "rgba(242, 243, 245, 0.6)", fontSize: 12 }}>
                 {t("balanceBreakdown.driver")}
               </div>
-              <div style={{ color: "rgba(255,255,255,0.95)", fontWeight: 600 }}>{breakdown.driverName}</div>
-              <div style={{ color: "rgba(255,255,255,0.5)", fontSize: 11, marginTop: 2 }}>
+              <div style={{ color: "rgba(242, 243, 245, 0.95)", fontWeight: 600 }}>{breakdown.driverName}</div>
+              <div style={{ color: "rgba(242, 243, 245, 0.5)", fontSize: 11, marginTop: 2 }}>
                 {t("balanceBreakdown.asOf", { date: formatDate(breakdown.asOf) })}
               </div>
             </div>
             <div style={{ textAlign: "right" }}>
-              <div style={{ color: "rgba(255,255,255,0.6)", fontSize: 12 }}>{t("drivers.balance")}</div>
+              <div style={{ color: "rgba(242, 243, 245, 0.6)", fontSize: 12 }}>{t("drivers.balance")}</div>
               <div
                 style={{
-                  color: balanceTone === "bad" ? "#ff5252" : balanceTone === "good" ? "#69f0ae" : "rgba(255,255,255,0.95)",
+                  color: balanceTone === "bad" ? "rgba(242, 243, 245, 0.62)" : balanceTone === "good" ? "#f2f3f5" : "rgba(242, 243, 245, 0.95)",
                   fontWeight: 700,
                   fontSize: 22,
                   fontVariantNumeric: "tabular-nums",
@@ -441,7 +441,7 @@ export function DriverBalanceBreakdownModal(props: {
                 <span>{t("drivers.balance")}</span>
                 <span
                   style={{
-                    color: balanceTone === "bad" ? "#ff5252" : balanceTone === "good" ? "#69f0ae" : undefined,
+                    color: balanceTone === "bad" ? "rgba(242, 243, 245, 0.62)" : balanceTone === "good" ? "#f2f3f5" : undefined,
                   }}
                 >
                   {formatMoney(breakdown.balance)}

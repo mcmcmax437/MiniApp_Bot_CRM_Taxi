@@ -66,7 +66,7 @@ export function DocumentFileRow(props: {
               props.onDownload?.();
             }}
           >
-            <Icon name="download-01" size={18} color="rgba(255,255,255,0.75)" />
+            <Icon name="download-01" size={18} color="rgba(242, 243, 245, 0.75)" />
           </button>
         ) : null}
       </div>

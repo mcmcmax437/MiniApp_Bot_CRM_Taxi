@@ -242,7 +242,7 @@ export function PartnerSettlementCard() {
       head={
         <ReportBlockHead
           avatarClassName="crm-report-section__avatar--partner"
-          icon={<Icon name="wallet-01" size={28} color="#ffb300" />}
+          icon={<Icon name="wallet-01" size={28} color="#ffc107" />}
           title={t("reports.partnerTitle")}
           subtitle={t("reports.partnerSubtitle")}
         />
@@ -297,7 +297,7 @@ export function PartnerSettlementCard() {
           onClick={downloadCsv}
           disabled={!visibleReport || visibleReport.months.length === 0 || report.isFetching}
         >
-          <Icon name="download-01" size={16} color="#82b1ff" />
+          <Icon name="download-01" size={16} color="currentColor" />
           <span>{t("reports.accountantDownload")}</span>
         </button>
       </div>
@@ -324,7 +324,7 @@ export function PartnerSettlementCard() {
         ) : !data || data.months.length === 0 ? (
           <div className="crm-report-section__empty">
             <div className="crm-report-section__empty-icon">
-              <Icon name="wallet-01" size={28} color="rgba(255,255,255,0.7)" />
+              <Icon name="wallet-01" size={28} color="rgba(242, 243, 245, 0.7)" />
             </div>
             <div>
               <div className="crm-report-section__empty-title">{t("reports.partnerEmptyTitle")}</div>

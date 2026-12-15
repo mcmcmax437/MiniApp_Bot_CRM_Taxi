@@ -138,6 +138,7 @@ export function Dashboard() {
   const [statsCarId, setStatsCarId] = useState(loadStatsCarId);
   // Sold cars sit in the archive and stay out of the fleet chart until shown.
   const [showSold, setShowSold] = useState(loadShowSold);
+  const [showRoiHint, setShowRoiHint] = useState(false);
   const [balanceModal, setBalanceModal] = useState<{ driverId: string; driverName: string } | null>(
     null,
   );
@@ -328,6 +329,14 @@ export function Dashboard() {
 
       <div className="crm-stat-grid crm-stat-grid--home">
         <StatCard
+          hero
+          label={t("dashboard.profit")}
+          value={profit}
+          suffix={periodSuffix}
+          tone="profit"
+          icon={<Icon name="chart-line-data-01" size={24} color="currentColor" />}
+        />
+        <StatCard
           label={t("dashboard.income")}
           value={income}
           suffix={periodSuffix}
@@ -356,27 +365,21 @@ export function Dashboard() {
           onClick={() => goToStatBreakdown("expenses")}
         />
         <StatCard
-          label={t("dashboard.profit")}
-          value={profit}
-          suffix={periodSuffix}
-          tone="profit"
-          icon={<Icon name="chart-line-data-01" size={24} color="var(--taxi-profit)" />}
-        />
-        <StatCard
           label={t("dashboard.roi")}
           value={roi}
           suffix={periodSuffix}
           tone={roiTone}
-          icon={<Icon name="chart-increase" size={24} color="var(--taxi-accent)" />}
+          icon={<Icon name="chart-increase" size={24} color="currentColor" />}
+          pressed={showRoiHint}
+          onClick={report.data ? () => setShowRoiHint((v) => !v) : undefined}
         />
       </div>
-      {report.data ? <p className="crm-stat-grid-hint">{roiHint}</p> : null}
+      {report.data && showRoiHint ? <p className="crm-stat-grid-hint">{roiHint}</p> : null}
 
       <SectionCard
         storageKey="dashboard-stats-chart"
         defaultOpen
         title={t("dashboard.chartTitle")}
-        subtitle={t("dashboard.chartSubtitle")}
         icon={<Icon name="chart-increase" size={24} color="var(--taxi-accent)" />}
       >
         {report.isLoading || paymentsQuery.isLoading || expensesQuery.isLoading ? (
@@ -421,7 +424,7 @@ export function Dashboard() {
             }
           }}
         >
-          <Icon name="wallet-01" size={24} color="var(--taxi-warning, #ffb300)" />
+          <Icon name="wallet-01" size={24} color="var(--taxi-warning, #ffc107)" />
           <div>
             <div className="crm-partner-banner__title">{t("dashboard.partnerStatus")}</div>
             <div className="crm-partner-banner__subtitle">
@@ -512,7 +515,7 @@ export function Dashboard() {
               <div className="crm-settled-card__subtitle">{t("dashboard.settledSubtitle")}</div>
             </div>
             <div className="crm-settled-card__check">
-              <Icon name="checkmark-circle-01" size={18} color="#fff" />
+              <Icon name="checkmark-circle-01" size={18} color="currentColor" />
             </div>
           </div>
         ) : (
@@ -559,7 +562,7 @@ export function Dashboard() {
               });
             }}
           >
-            <Icon name="download-01" size={18} color="#fff" />
+            <Icon name="download-01" size={18} color="currentColor" />
             <span>{backup.isPending ? t("common.loading") : t("settings.backupButton")}</span>
           </button>
         </SectionCard>

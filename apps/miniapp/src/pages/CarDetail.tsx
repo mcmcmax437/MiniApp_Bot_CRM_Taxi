@@ -222,7 +222,7 @@ export function CarDetailPage() {
               >
                 <Icon name="user" size={14} color="var(--taxi-accent, #ffc107)" />
                 <span className="crm-car-detail-head__driver-pill-name">{assignedDriver.name}</span>
-                <Icon name="arrow-right-01" size={12} color="rgba(255,255,255,0.45)" />
+                <Icon name="arrow-right-01" size={12} color="rgba(242, 243, 245, 0.45)" />
               </button>
             )
           ) : null}

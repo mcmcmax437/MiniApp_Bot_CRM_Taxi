@@ -67,7 +67,7 @@ export function CarDriverHistoryModal(props: {
                           <Icon
                             name="user"
                             size={14}
-                            color={active ? "#69f0ae" : "rgba(255,255,255,0.55)"}
+                            color={active ? "#f2f3f5" : "rgba(242, 243, 245, 0.55)"}
                           />
                           {agreementDriverDisplayName(agreement)}
                           {agreement.company ? <CompanyTag company={agreement.company} /> : null}

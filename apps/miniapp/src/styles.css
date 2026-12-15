@@ -18,7 +18,7 @@ html {
 }
 
 body {
-  background: #08111f;
+  background: #0f1115;
   font-family: var(--taxi-font, "Inter Variable", "Inter", sans-serif);
   font-size: 16px;
   line-height: 1.45;
@@ -33,19 +33,20 @@ body {
 .taxi-crm-theme {
   --taxi-font: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
-  --taxi-bg: #08111f;
-  --taxi-nav-bg: #09111c;
-  --taxi-glass-from: #13263e;
-  --taxi-glass-to: #0b1627;
-  --taxi-border: rgba(255, 255, 255, 0.06);
+  --taxi-bg: #0f1115;
+  --taxi-nav-bg: #0f1115;
+  --taxi-glass-from: #1a1c20;
+  --taxi-glass-to: #1a1c20;
+  --taxi-border: rgba(242, 243, 245, 0.06);
   --taxi-accent: #ffc107;
-  --taxi-text: #ffffff;
-  --taxi-text-muted: rgba(255, 255, 255, 0.54);
-  --taxi-text-subtle: rgba(255, 255, 255, 0.38);
-  --taxi-income: #69f0ae;
-  --taxi-expense: #ff5252;
-  --taxi-profit: #448aff;
-  --taxi-surface-raised: #101c2e;
+  --taxi-text: #f2f3f5;
+  --taxi-text-muted: rgba(242, 243, 245, 0.54);
+  --taxi-text-subtle: rgba(242, 243, 245, 0.38);
+  --taxi-income: #f2f3f5;
+  --taxi-expense: rgba(242, 243, 245, 0.62);
+  --taxi-profit: #f2f3f5;
+  --taxi-surface-raised: #1a1c20;
+  --taxi-surface: #1a1c20;
 }
 
 .app-shell {
@@ -56,8 +57,8 @@ body {
   max-width: 100%;
   overflow-x: hidden;
   padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
-  background: var(--taxi-bg, #08111f);
-  color: var(--taxi-text, #fff);
+  background: var(--taxi-bg, #0f1115);
+  color: var(--taxi-text, #f2f3f5);
   font-family: var(--taxi-font);
   font-synthesis: none;
 }
@@ -86,7 +87,7 @@ body {
   width: 100%;
   max-width: 100%;
   overflow-x: hidden;
-  background: var(--taxi-bg, #08111f);
+  background: var(--taxi-bg, #0f1115);
 }
 
 .crm-page {
@@ -109,7 +110,7 @@ body {
 .glass-card {
   border-radius: 18px;
   border: 1px solid var(--taxi-border);
-  background: linear-gradient(135deg, var(--taxi-glass-from), var(--taxi-glass-to));
+  background: var(--taxi-surface, #1a1c20);
 }
 
 .crm-stat.glass-card {
@@ -204,13 +205,13 @@ body {
 
 .crm-stat-car-filter__select {
   width: 100%;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(242, 243, 245, 0.12);
   border-radius: 10px;
   padding: 7px 10px;
   font-size: 12px;
   font-weight: 600;
   color: inherit;
-  background: rgba(8, 18, 31, 0.65);
+  background: rgba(17, 19, 23, 0.65);
 }
 
 .crm-stat-period-bar {
@@ -221,8 +222,8 @@ body {
   display: inline-flex;
   padding: 2px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(8, 18, 31, 0.65);
+  border: 1px solid rgba(242, 243, 245, 0.08);
+  background: rgba(17, 19, 23, 0.65);
 }
 
 .crm-period-toggle__btn {
@@ -232,16 +233,16 @@ body {
   font-size: 11px;
   font-weight: 600;
   line-height: 1.2;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(242, 243, 245, 0.5);
   background: transparent;
   cursor: pointer;
   transition: color 0.15s ease, background 0.15s ease;
 }
 
 .crm-period-toggle__btn--active {
-  color: #fff;
-  background: rgba(47, 125, 255, 0.35);
-  box-shadow: inset 0 0 0 1px rgba(47, 125, 255, 0.25);
+  color: #f2f3f5;
+  background: rgba(242, 243, 245, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(242, 243, 245, 0.25);
 }
 
 .crm-period-toggle--triple .crm-period-toggle__btn {
@@ -282,8 +283,8 @@ body {
   gap: 6px;
   padding: 10px 12px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(242, 243, 245, 0.03);
+  border: 1px solid rgba(242, 243, 245, 0.05);
 }
 
 /* The row itself is just a <li> shell — the actual interactive surface
@@ -317,11 +318,11 @@ body {
 }
 
 .crm-stats-chart__row--profit {
-  border-color: rgba(105, 240, 174, 0.2);
+  border-color: rgba(242, 243, 245, 0.2);
 }
 
 .crm-stats-chart__row--loss {
-  border-color: rgba(255, 138, 128, 0.2);
+  border-color: rgba(242, 243, 245, 0.124);
 }
 
 .crm-stats-chart__label {
@@ -331,7 +332,7 @@ body {
   gap: 8px;
   font-size: 13px;
   font-weight: 600;
-  color: #fff;
+  color: #f2f3f5;
   line-height: 1.25;
   white-space: nowrap;
   overflow: hidden;
@@ -369,7 +370,7 @@ body {
 .crm-stats-chart__bar {
   height: 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(242, 243, 245, 0.06);
   overflow: hidden;
 }
 
@@ -380,17 +381,17 @@ body {
 }
 
 .crm-stats-chart__bar--income .crm-stats-chart__bar-fill {
-  background: linear-gradient(90deg, #69f0ae 0%, #00d68f 100%);
+  background: #f2f3f5;
 }
 
 .crm-stats-chart__bar--expense .crm-stats-chart__bar-fill {
-  background: linear-gradient(90deg, #ff8a80 0%, #ff5252 100%);
+  background: var(--taxi-surface, #1a1c20);
 }
 
 .crm-stats-chart__value {
   font-size: 12px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(242, 243, 245, 0.85);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -407,15 +408,15 @@ body {
 }
 
 .crm-stats-chart__profit-value--profit {
-  color: var(--taxi-income, #69f0ae);
+  color: var(--taxi-income, #f2f3f5);
 }
 
 .crm-stats-chart__profit-value--loss {
-  color: var(--taxi-expense, #ff5252);
+  color: var(--taxi-expense, rgba(242, 243, 245, 0.62));
 }
 
 .crm-stats-chart__profit-value--neutral {
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(242, 243, 245, 0.75);
 }
 
 .crm-stats-chart__empty {
@@ -450,8 +451,8 @@ body {
   gap: 4px;
   padding: 10px 12px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(242, 243, 245, 0.03);
+  border: 1px solid rgba(242, 243, 245, 0.06);
 }
 
 .crm-car-finance-chart__total-label {
@@ -466,39 +467,39 @@ body {
   font-size: 16px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: #fff;
+  color: #f2f3f5;
 }
 
 .crm-car-finance-chart__total--income {
-  border-color: rgba(105, 240, 174, 0.2);
+  border-color: rgba(242, 243, 245, 0.2);
 }
 
 .crm-car-finance-chart__total--income .crm-car-finance-chart__total-value {
-  color: var(--taxi-income, #69f0ae);
+  color: var(--taxi-income, #f2f3f5);
 }
 
 .crm-car-finance-chart__total--expense {
-  border-color: rgba(255, 138, 128, 0.2);
+  border-color: rgba(242, 243, 245, 0.124);
 }
 
 .crm-car-finance-chart__total--expense .crm-car-finance-chart__total-value {
-  color: var(--taxi-expense, #ff5252);
+  color: var(--taxi-expense, rgba(242, 243, 245, 0.62));
 }
 
 .crm-car-finance-chart__total--profit {
-  border-color: rgba(105, 240, 174, 0.25);
+  border-color: rgba(242, 243, 245, 0.25);
 }
 
 .crm-car-finance-chart__total--profit .crm-car-finance-chart__total-value {
-  color: var(--taxi-income, #69f0ae);
+  color: var(--taxi-income, #f2f3f5);
 }
 
 .crm-car-finance-chart__total--loss {
-  border-color: rgba(255, 138, 128, 0.25);
+  border-color: rgba(242, 243, 245, 0.155);
 }
 
 .crm-car-finance-chart__total--loss .crm-car-finance-chart__total-value {
-  color: var(--taxi-expense, #ff5252);
+  color: var(--taxi-expense, rgba(242, 243, 245, 0.62));
 }
 
 .crm-car-finance-chart__months {
@@ -539,8 +540,8 @@ body {
   align-self: flex-start;
   padding: 2px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(8, 18, 31, 0.65);
+  border: 1px solid rgba(242, 243, 245, 0.08);
+  background: rgba(17, 19, 23, 0.65);
 }
 
 .crm-car-finance-chart__period-btn {
@@ -550,20 +551,20 @@ body {
   font-size: 11px;
   font-weight: 600;
   line-height: 1.2;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(242, 243, 245, 0.5);
   background: transparent;
   cursor: pointer;
   transition: color 0.15s ease, background 0.15s ease;
 }
 
 .crm-car-finance-chart__period-btn:hover {
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(242, 243, 245, 0.8);
 }
 
 .crm-car-finance-chart__period-btn--active {
-  color: #fff;
-  background: rgba(47, 125, 255, 0.35);
-  box-shadow: inset 0 0 0 1px rgba(47, 125, 255, 0.25);
+  color: #f2f3f5;
+  background: rgba(242, 243, 245, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(242, 243, 245, 0.25);
 }
 
 @media (max-width: 640px) {
@@ -596,7 +597,7 @@ body {
 
 .crm-stat__label {
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(242, 243, 245, 0.7);
   line-height: 1.2;
 }
 
@@ -803,8 +804,8 @@ button.crm-stat {
   gap: 10px;
   padding: 10px 12px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(242, 243, 245, 0.04);
+  border: 1px solid rgba(242, 243, 245, 0.06);
 }
 
 .crm-activity-feed__main {
@@ -853,7 +854,7 @@ button.crm-stat {
 /* Empty / list states */
 .crm-empty-box {
   min-height: 88px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(242, 243, 245, 0.12);
   border-radius: 16px;
   display: flex;
   flex-direction: column;
@@ -914,13 +915,13 @@ button.crm-stat {
 }
 
 .crm-contract-note--active {
-  border-color: rgba(105, 240, 174, 0.25);
-  background: rgba(105, 240, 174, 0.08);
+  border-color: rgba(242, 243, 245, 0.25);
+  background: rgba(242, 243, 245, 0.08);
 }
 
 .crm-contract-note--ended {
-  border-color: rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(242, 243, 245, 0.1);
+  background: rgba(242, 243, 245, 0.03);
 }
 
 .crm-balance-rentals {
@@ -930,11 +931,11 @@ button.crm-stat {
 }
 
 .crm-expiry--unknown {
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(242, 243, 245, 0.03);
 }
 
 .crm-expiry--ok {
-  background: rgba(105, 240, 174, 0.08);
+  background: rgba(242, 243, 245, 0.08);
   border-radius: 8px;
 }
 
@@ -944,12 +945,12 @@ button.crm-stat {
 }
 
 .crm-expiry--warning {
-  background: rgba(255, 152, 0, 0.16);
+  background: rgba(255, 193, 7, 0.16);
   border-radius: 8px;
 }
 
 .crm-expiry--overdue {
-  background: rgba(244, 67, 54, 0.18);
+  background: rgba(242, 243, 245, 0.112);
   border-radius: 8px;
 }
 
@@ -986,22 +987,22 @@ button.crm-stat {
   max-width: min(280px, 70vw);
   padding: 10px 12px;
   border-radius: 10px;
-  background: rgba(18, 18, 24, 0.98);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(18, 20, 24, 0.98);
+  border: 1px solid rgba(242, 243, 245, 0.12);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
 .crm-car-attention-popover__title {
   font-size: 12px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(242, 243, 245, 0.9);
   margin-bottom: 6px;
 }
 
 .crm-car-attention-popover__list {
   margin: 0;
   padding-left: 16px;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(242, 243, 245, 0.75);
   font-size: 12px;
   line-height: 1.35;
 }
@@ -1029,7 +1030,7 @@ button.crm-stat {
   padding: 8px 4px 8px 0;
   border: none;
   background: transparent;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(242, 243, 245, 0.7);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -1045,8 +1046,8 @@ button.crm-stat {
   width: 100%;
   padding: 12px 14px;
   border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(8, 17, 31, 0.92);
+  border: 1px solid rgba(242, 243, 245, 0.1);
+  background: rgba(17, 19, 23, 0.92);
   display: flex;
   align-items: flex-start;
   gap: 12px;
@@ -1073,12 +1074,12 @@ button.crm-stat {
 }
 
 .crm-reminder-item--overdue {
-  border-color: rgba(255, 82, 82, 0.55);
-  background: rgba(255, 82, 82, 0.1);
+  border-color: rgba(242, 243, 245, 0.341);
+  background: rgba(242, 243, 245, 0.062);
 }
 
 .crm-reminder-item--overdue .crm-reminder-item__kind {
-  color: #ff8a80;
+  color: rgba(242, 243, 245, 0.62);
 }
 
 .crm-reminder-item__icon {
@@ -1178,8 +1179,8 @@ button.crm-stat {
 .crm-driver-view__rental-row {
   padding: 10px 12px;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(242, 243, 245, 0.08);
+  background: rgba(242, 243, 245, 0.03);
   display: grid;
   gap: 4px;
 }
@@ -1203,8 +1204,8 @@ button.crm-stat {
 .crm-settled-card {
   padding: 12px 14px;
   border-radius: 16px;
-  border: 1px solid rgba(105, 240, 174, 0.25);
-  background: linear-gradient(135deg, rgba(105, 240, 174, 0.15), rgba(105, 240, 174, 0.08));
+  border: 1px solid rgba(242, 243, 245, 0.25);
+  background: var(--taxi-surface, #1a1c20);
   display: flex;
   align-items: center;
   gap: 16px;
@@ -1226,7 +1227,7 @@ button.crm-stat {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: rgba(105, 240, 174, 0.3);
+  background: rgba(242, 243, 245, 0.3);
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -1264,19 +1265,19 @@ button.crm-stat {
   font-size: 11px;
   white-space: pre-wrap;
   word-break: break-word;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px dashed rgba(255, 255, 255, 0.12);
+  background: rgba(242, 243, 245, 0.04);
+  border: 1px dashed rgba(242, 243, 245, 0.12);
   border-radius: 8px;
   padding: 8px 10px;
   margin: 0 0 6px;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(242, 243, 245, 0.78);
 }
 
 .crm-import-paste__tip {
   font-size: 11px;
-  color: rgba(255, 200, 87, 0.85);
-  background: rgba(255, 200, 87, 0.08);
-  border-left: 2px solid rgba(255, 200, 87, 0.4);
+  color: rgba(255, 193, 7, 0.85);
+  background: rgba(255, 193, 7, 0.08);
+  border-left: 2px solid rgba(255, 193, 7, 0.4);
   border-radius: 4px;
   padding: 6px 10px;
   margin: 0 0 6px;
@@ -1352,7 +1353,7 @@ button.crm-stat {
 
 .crm-info-banner p {
   margin: 0;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(242, 243, 245, 0.6);
   font-size: 14px;
   line-height: 1.4;
 }
@@ -1436,13 +1437,13 @@ button.crm-stat {
   align-items: stretch;
   padding: 10px 8px 8px;
   border-radius: 28px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(12, 22, 36, 0.78);
+  border: 1px solid rgba(242, 243, 245, 0.1);
+  background: rgba(20, 22, 26, 0.78);
   backdrop-filter: blur(22px) saturate(160%);
   -webkit-backdrop-filter: blur(22px) saturate(160%);
   box-shadow:
     0 10px 30px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    inset 0 1px 0 rgba(242, 243, 245, 0.06);
 }
 
 .crm-bottom-nav__item {
@@ -1450,7 +1451,7 @@ button.crm-stat {
   min-width: 0;
   border: 0;
   background: transparent;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(242, 243, 245, 0.72);
   padding: 2px 2px 0;
   display: flex;
   flex-direction: column;
@@ -1498,7 +1499,7 @@ button.crm-stat {
 .crm-spinner {
   width: 24px;
   height: 24px;
-  border: 2px solid rgba(255, 255, 255, 0.15);
+  border: 2px solid rgba(242, 243, 245, 0.15);
   border-top-color: var(--taxi-accent);
   border-radius: 50%;
   animation: crm-spin 0.8s linear infinite;
@@ -1514,7 +1515,7 @@ button.crm-stat {
 .crm-page-header-block {
   margin: -16px -16px 0;
   padding: calc(18px + var(--tg-safe-top, env(safe-area-inset-top, 0px))) 16px 18px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(242, 243, 245, 0.08);
 }
 
 .crm-page-head {
@@ -1547,8 +1548,8 @@ button.crm-stat {
   border: 0;
   border-radius: 16px;
   padding: 12px 18px;
-  background: #2f7dff;
-  color: #fff;
+  background: #ffc107;
+  color: #0f1115;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -1570,8 +1571,8 @@ button.crm-stat {
   padding: 10px 16px;
   border: none;
   border-radius: 12px;
-  background: #ff5252;
-  color: #fff;
+  background: rgba(242, 243, 245, 0.1);
+  color: #f2f3f5;
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
@@ -1591,9 +1592,9 @@ button.crm-stat {
   width: min(100%, 360px);
   padding: 20px;
   border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: var(--taxi-surface-raised, #101c2e);
-  color: var(--taxi-text, #fff);
+  border: 1px solid rgba(242, 243, 245, 0.08);
+  background: var(--taxi-surface-raised, #191b1f);
+  color: var(--taxi-text, #f2f3f5);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
 }
 
@@ -1612,11 +1613,11 @@ button.crm-stat {
 
 .crm-btn-outline {
   width: 100%;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(242, 243, 245, 0.15);
   border-radius: 12px;
   padding: 12px;
   background: transparent;
-  color: #fff;
+  color: #f2f3f5;
   cursor: pointer;
 }
 
@@ -1664,11 +1665,12 @@ button.crm-stat {
 }
 
 .crm-swipe-action-btn--delete {
-  background: #ff3b30;
+  background: rgba(242, 243, 245, 0.16);
 }
 
 .crm-swipe-action-btn--edit {
-  background: #448aff;
+  background: #ffc107;
+  color: #0f1115;
 }
 
 .crm-swipe-row__content {
@@ -1681,15 +1683,15 @@ button.crm-stat {
 }
 
 .crm-swipe-row--car .crm-swipe-row__content {
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(242, 243, 245, 0.05);
   border-radius: 22px;
-  background: linear-gradient(135deg, #13233a, #0a1424);
+  background: var(--taxi-surface, #1a1c20);
 }
 
 .crm-swipe-row--driver .crm-swipe-row__content {
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(242, 243, 245, 0.06);
   border-radius: 24px;
-  background: linear-gradient(135deg, #13233a, #0a1424);
+  background: var(--taxi-surface, #1a1c20);
 }
 
 .crm-swipe-row--driver .crm-swipe-action-btn {
@@ -1702,9 +1704,9 @@ button.crm-stat {
 }
 
 .crm-swipe-row--file .crm-swipe-row__content {
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(242, 243, 245, 0.06);
   border-radius: 14px;
-  background: var(--taxi-surface-raised, #101c2e);
+  background: var(--taxi-surface-raised, #191b1f);
 }
 
 .crm-swipe-row--file .crm-swipe-action-btn {
@@ -1756,9 +1758,9 @@ button.crm-stat {
   width: 100%;
   box-sizing: border-box;
   text-align: left;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(242, 243, 245, 0.05);
   border-radius: 22px;
-  background: linear-gradient(135deg, #13233a, #0a1424);
+  background: var(--taxi-surface, #1a1c20);
   color: inherit;
   padding: 16px;
   display: flex;
@@ -1780,7 +1782,7 @@ button.crm-stat {
   width: 72px;
   height: 72px;
   border-radius: 16px;
-  background: #08121f;
+  background: #0f1115;
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -1805,16 +1807,16 @@ button.crm-stat {
   max-height: 180px;
   object-fit: cover;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(242, 243, 245, 0.12);
 }
 
 .crm-car-photo-picker__placeholder {
   height: 120px;
   border-radius: 12px;
-  border: 1px dashed rgba(255, 255, 255, 0.2);
+  border: 1px dashed rgba(242, 243, 245, 0.2);
   display: grid;
   place-items: center;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(242, 243, 245, 0.45);
   font-size: 14px;
 }
 
@@ -1827,14 +1829,14 @@ button.crm-stat {
 .crm-car-photo-picker__name {
   margin: 0;
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(242, 243, 245, 0.55);
   word-break: break-all;
 }
 
 .crm-form-hint {
   margin: 6px 0 0;
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(242, 243, 245, 0.45);
 }
 
 .crm-formula {
@@ -1848,17 +1850,17 @@ button.crm-stat {
   align-items: center;
   justify-content: space-between;
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(242, 243, 245, 0.85);
 }
 .crm-formula__op {
   text-align: right;
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(242, 243, 245, 0.5);
   font-weight: 600;
 }
 .crm-formula__divider {
   height: 1px;
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(242, 243, 245, 0.15);
   margin: 6px 0;
 }
 .crm-formula__total {
@@ -1867,14 +1869,14 @@ button.crm-stat {
   justify-content: space-between;
   font-size: 16px;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.95);
+  color: rgba(242, 243, 245, 0.95);
 }
 
 .crm-form-readonly {
   padding: 10px 12px;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(242, 243, 245, 0.12);
+  background: rgba(242, 243, 245, 0.04);
   font-weight: 600;
 }
 
@@ -1897,17 +1899,17 @@ button.crm-stat {
   padding: 4px;
   list-style: none;
   overflow-y: auto;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(242, 243, 245, 0.12);
   border-top: 0;
   border-radius: 0 0 10px 10px;
-  background: rgba(12, 22, 36, 0.98);
+  background: rgba(20, 22, 26, 0.98);
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
 }
 
 .crm-searchable-select__popup {
   position: fixed;
   z-index: 600;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid rgba(242, 243, 245, 0.12);
   border-radius: 0 0 10px 10px;
   box-sizing: border-box;
 }
@@ -1929,7 +1931,7 @@ button.crm-stat {
 
 .crm-searchable-select__option:hover,
 .crm-searchable-select__option--active {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(242, 243, 245, 0.08);
 }
 
 .crm-searchable-select__label {
@@ -1951,10 +1953,10 @@ button.crm-stat {
   left: 0;
   right: 0;
   padding: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(242, 243, 245, 0.12);
   border-top: 0;
   border-radius: 0 0 10px 10px;
-  background: rgba(12, 22, 36, 0.98);
+  background: rgba(20, 22, 26, 0.98);
   color: var(--taxi-text-muted);
   font-size: 13px;
 }
@@ -1974,8 +1976,8 @@ button.crm-stat {
 }
 
 .crm-car-photo-tile--cover {
-  border-color: #3b9eff;
-  box-shadow: 0 0 0 1px rgba(59, 158, 255, 0.35);
+  border-color: #f2f3f5;
+  box-shadow: 0 0 0 1px rgba(242, 243, 245, 0.35);
 }
 
 .crm-car-photo-tile__select {
@@ -1983,7 +1985,7 @@ button.crm-stat {
   width: 100%;
   padding: 0;
   border: none;
-  background: #08121f;
+  background: #0f1115;
   cursor: pointer;
   aspect-ratio: 1;
 }
@@ -2010,8 +2012,8 @@ button.crm-stat {
   bottom: 6px;
   padding: 2px 8px;
   border-radius: 6px;
-  background: rgba(59, 158, 255, 0.92);
-  color: #fff;
+  background: rgba(242, 243, 245, 0.92);
+  color: #0f1115;
   font-size: 11px;
   font-weight: 600;
   pointer-events: none;
@@ -2027,7 +2029,7 @@ button.crm-stat {
   border: none;
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.72);
-  color: #fff;
+  color: #f2f3f5;
   font-size: 14px;
   cursor: pointer;
   line-height: 1;
@@ -2040,7 +2042,7 @@ button.crm-stat {
   gap: 8px;
   margin-top: 10px;
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(242, 243, 245, 0.75);
   cursor: pointer;
 }
 
@@ -2050,8 +2052,8 @@ button.crm-stat {
   border-radius: 16px;
   overflow: hidden;
   aspect-ratio: 16 / 9;
-  background: #08121f;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0f1115;
+  border: 1px solid rgba(242, 243, 245, 0.08);
 }
 
 .crm-car-detail-hero__nav {
@@ -2064,9 +2066,9 @@ button.crm-stat {
   height: 40px;
   margin-top: -20px;
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(242, 243, 245, 0.12);
   border-radius: 50%;
-  background: rgba(8, 18, 31, 0.72);
+  background: rgba(17, 19, 23, 0.72);
   backdrop-filter: blur(6px);
   cursor: pointer;
 }
@@ -2080,7 +2082,7 @@ button.crm-stat {
 }
 
 .crm-car-detail-hero__nav:active {
-  background: rgba(47, 125, 255, 0.35);
+  background: rgba(242, 243, 245, 0.35);
 }
 
 .crm-car-detail-hero__img,
@@ -2228,7 +2230,7 @@ button.crm-stat {
 .crm-car-detail-head__driver-pill-name {
   font-size: 12px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(242, 243, 245, 0.92);
   line-height: 1.2;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2248,13 +2250,13 @@ button.crm-stat {
   margin: 0;
   font-size: 15px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(242, 243, 245, 0.9);
 }
 
 .crm-car-overview__subtitle {
   margin: 4px 0 0;
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(242, 243, 245, 0.5);
 }
 
 .crm-car-overview__grid {
@@ -2268,8 +2270,8 @@ button.crm-stat {
   flex-direction: column;
   padding: 10px 12px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(242, 243, 245, 0.04);
+  border: 1px solid rgba(242, 243, 245, 0.06);
   min-width: 0;
   min-height: 56px;
 }
@@ -2279,7 +2281,7 @@ button.crm-stat {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.42);
+  color: rgba(242, 243, 245, 0.42);
   margin-bottom: 4px;
   flex-shrink: 0;
 }
@@ -2290,7 +2292,7 @@ button.crm-stat {
   font-weight: 500;
   text-transform: none;
   letter-spacing: 0;
-  color: rgba(255, 255, 255, 0.3);
+  color: rgba(242, 243, 245, 0.3);
 }
 
 /* Inspection-by-mileage cell — the inline "X km left" badge. The tone
@@ -2311,26 +2313,26 @@ button.crm-stat {
 }
 
 .crm-inspection-km--ok {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.12);
-  color: rgba(255, 255, 255, 0.86);
+  background: rgba(242, 243, 245, 0.06);
+  border-color: rgba(242, 243, 245, 0.12);
+  color: rgba(242, 243, 245, 0.86);
 }
 
 .crm-inspection-km--warning {
   background: rgba(255, 193, 7, 0.16);
   border-color: rgba(255, 193, 7, 0.5);
-  color: #ffd54a;
+  color: #ffc107;
 }
 
 .crm-inspection-km--overdue {
-  background: rgba(255, 82, 82, 0.18);
-  border-color: rgba(255, 82, 82, 0.55);
-  color: #ff8a80;
+  background: rgba(242, 243, 245, 0.112);
+  border-color: rgba(242, 243, 245, 0.341);
+  color: rgba(242, 243, 245, 0.62);
 }
 
 .crm-inspection-km--none {
   background: transparent;
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(242, 243, 245, 0.4);
   padding-left: 0;
   padding-right: 0;
   border: none;
@@ -2347,7 +2349,7 @@ button.crm-stat {
 .crm-car-overview__cell-value {
   font-size: 13px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(242, 243, 245, 0.92);
   line-height: 1.35;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2371,7 +2373,7 @@ button.crm-stat {
 .crm-car-overview__tires {
   margin-top: 12px;
   padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid rgba(242, 243, 245, 0.06);
 }
 
 .crm-car-overview__tires-head {
@@ -2387,7 +2389,7 @@ button.crm-stat {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.42);
+  color: rgba(242, 243, 245, 0.42);
 }
 
 .crm-car-overview__tire-rows {
@@ -2405,19 +2407,19 @@ button.crm-stat {
 }
 
 .crm-car-overview__tire-axle {
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(242, 243, 245, 0.5);
   font-weight: 500;
 }
 
 .crm-car-overview__tire-value {
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(242, 243, 245, 0.9);
   word-break: break-word;
 }
 
 .crm-car-overview__notes {
   margin-top: 12px;
   padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid rgba(242, 243, 245, 0.06);
 }
 
 .crm-car-overview__notes-label {
@@ -2426,7 +2428,7 @@ button.crm-stat {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.42);
+  color: rgba(242, 243, 245, 0.42);
   margin-bottom: 6px;
 }
 
@@ -2434,7 +2436,7 @@ button.crm-stat {
   margin: 0;
   font-size: 13px;
   line-height: 1.45;
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(242, 243, 245, 0.82);
   word-break: break-word;
 }
 
@@ -2447,7 +2449,7 @@ button.crm-stat {
   margin: 0 0 12px;
   font-size: 15px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(242, 243, 245, 0.85);
 }
 
 .crm-car-detail-dl {
@@ -2466,14 +2468,14 @@ button.crm-stat {
 
 .crm-car-detail-dl__row dt {
   margin: 0;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(242, 243, 245, 0.5);
   flex-shrink: 0;
 }
 
 .crm-car-detail-dl__row dd {
   margin: 0;
   text-align: right;
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(242, 243, 245, 0.92);
   word-break: break-word;
 }
 
@@ -2489,7 +2491,7 @@ button.crm-stat {
 .crm-car-detail-drivers li {
   padding: 10px 12px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(242, 243, 245, 0.05);
   font-size: 15px;
 }
 
@@ -2536,28 +2538,28 @@ button.crm-stat {
 }
 
 .crm-car-status--available {
-  background: rgba(105, 240, 174, 0.15);
-  color: #69f0ae;
+  background: rgba(242, 243, 245, 0.15);
+  color: #f2f3f5;
 }
 
 .crm-car-status--rented {
-  background: rgba(68, 138, 255, 0.15);
-  color: #448aff;
+  background: rgba(242, 243, 245, 0.15);
+  color: #f2f3f5;
 }
 
 .crm-car-status--maintenance {
-  background: rgba(255, 152, 0, 0.15);
-  color: #ff9800;
+  background: rgba(255, 193, 7, 0.15);
+  color: #ffc107;
 }
 
 .crm-car-status--inactive {
-  background: rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.55);
+  background: rgba(242, 243, 245, 0.08);
+  color: rgba(242, 243, 245, 0.55);
 }
 
 .crm-car-status--sold {
-  background: rgba(245, 197, 66, 0.16);
-  color: #f5c542;
+  background: rgba(255, 193, 7, 0.16);
+  color: #ffc107;
 }
 
 .crm-car-archive-toggle {
@@ -2573,9 +2575,9 @@ button.crm-stat {
   height: 36px;
   padding: 0 12px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(242, 243, 245, 0.12);
   background: transparent;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(242, 243, 245, 0.7);
   font-size: 13px;
   font-weight: 650;
   cursor: pointer;
@@ -2584,13 +2586,13 @@ button.crm-stat {
 .crm-car-archive-toggle button span {
   min-width: 1.2em;
   text-align: center;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(242, 243, 245, 0.45);
 }
 
 .crm-car-archive-toggle button.is-active {
-  background: rgba(245, 197, 66, 0.16);
-  border-color: rgba(245, 197, 66, 0.45);
-  color: #fff;
+  background: rgba(255, 193, 7, 0.16);
+  border-color: rgba(255, 193, 7, 0.45);
+  color: #f2f3f5;
 }
 
 .crm-car-sell-btn {
@@ -2603,12 +2605,12 @@ button.crm-stat {
   padding: 0 22px;
   border: 0;
   border-radius: 999px;
-  background: linear-gradient(180deg, #ffe08a 0%, #f5c542 100%);
-  color: #1a1404;
+  background: #ffc107;
+  color: #101216;
   font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.01em;
-  box-shadow: 0 8px 20px rgba(245, 197, 66, 0.28);
+  box-shadow: 0 8px 20px rgba(255, 193, 7, 0.28);
   cursor: pointer;
 }
 
@@ -2647,7 +2649,7 @@ button.crm-stat {
   align-items: center;
   padding: 8px 10px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(242, 243, 245, 0.04);
   font-size: 13px;
   text-align: left;
 }
@@ -2656,9 +2658,9 @@ button.crm-stat {
   height: 40px;
   padding: 0 16px;
   border-radius: 999px;
-  border: 1px solid rgba(245, 197, 66, 0.55);
+  border: 1px solid rgba(255, 193, 7, 0.55);
   background: transparent;
-  color: #f5c542;
+  color: #ffc107;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
@@ -2676,8 +2678,8 @@ button.crm-stat {
   gap: 10px;
   padding: 12px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(242, 243, 245, 0.04);
+  border: 1px solid rgba(242, 243, 245, 0.08);
 }
 
 .crm-sale-part__head {
@@ -2696,7 +2698,7 @@ button.crm-stat {
 .crm-sale-part__remove {
   border: 0;
   background: transparent;
-  color: #ff8a80;
+  color: rgba(242, 243, 245, 0.62);
   font: inherit;
   font-size: 13px;
   font-weight: 650;
@@ -2720,12 +2722,12 @@ button.crm-stat {
   gap: 8px;
   align-items: stretch;
   padding-top: 4px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid rgba(242, 243, 245, 0.06);
 }
 
 .crm-car-card__divider {
   width: 1px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(242, 243, 245, 0.1);
   margin: 4px 0;
 }
 
@@ -2761,11 +2763,11 @@ button.crm-stat {
 }
 
 .crm-car-date--insurance .crm-car-date__value {
-  color: #448aff;
+  color: #f2f3f5;
 }
 
 .crm-car-date--inspection .crm-car-date__value {
-  color: #ff9800;
+  color: #ffc107;
 }
 
 /* Drivers page */
@@ -2789,8 +2791,8 @@ button.crm-stat {
   height: 52px;
   padding: 0 16px;
   border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  background: var(--taxi-surface-raised, #101c2e);
+  border: 1px solid rgba(242, 243, 245, 0.06);
+  background: var(--taxi-surface-raised, #191b1f);
 }
 
 .crm-search-input input {
@@ -2798,13 +2800,13 @@ button.crm-stat {
   min-width: 0;
   border: 0;
   background: transparent;
-  color: #fff;
+  color: #f2f3f5;
   font-size: 15px;
   outline: none;
 }
 
 .crm-search-input input::placeholder {
-  color: rgba(255, 255, 255, 0.38);
+  color: rgba(242, 243, 245, 0.38);
 }
 
 .crm-filter-wrap {
@@ -2821,17 +2823,17 @@ button.crm-stat {
   min-width: 110px;
   padding: 0 18px;
   border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  background: var(--taxi-surface-raised, #101c2e);
-  color: #fff;
+  border: 1px solid rgba(242, 243, 245, 0.06);
+  background: var(--taxi-surface-raised, #191b1f);
+  color: #f2f3f5;
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
 }
 
 .crm-filter-btn--active {
-  border-color: rgba(47, 125, 255, 0.45);
-  box-shadow: inset 0 0 0 1px rgba(47, 125, 255, 0.2);
+  border-color: rgba(242, 243, 245, 0.45);
+  box-shadow: inset 0 0 0 1px rgba(242, 243, 245, 0.2);
 }
 
 .crm-filter-menu {
@@ -2842,8 +2844,8 @@ button.crm-stat {
   min-width: 160px;
   padding: 6px;
   border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: #0f1a2b;
+  border: 1px solid rgba(242, 243, 245, 0.08);
+  background: #17191d;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
 
@@ -2857,15 +2859,15 @@ button.crm-stat {
   border-radius: 10px;
   padding: 10px 12px;
   background: transparent;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(242, 243, 245, 0.85);
   text-align: left;
   font-size: 14px;
   cursor: pointer;
 }
 
 .crm-filter-menu__item--active {
-  background: rgba(47, 125, 255, 0.15);
-  color: #fff;
+  background: rgba(242, 243, 245, 0.15);
+  color: #f2f3f5;
 }
 
 .crm-filter-menu__heading {
@@ -2874,13 +2876,13 @@ button.crm-stat {
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(242, 243, 245, 0.45);
 }
 
 .crm-filter-menu__divider {
   height: 1px;
   margin: 6px 4px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(242, 243, 245, 0.08);
 }
 
 .crm-filter-menu__item--check {
@@ -2894,21 +2896,21 @@ button.crm-stat {
   height: 18px;
   flex-shrink: 0;
   border-radius: 5px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(242, 243, 245, 0.25);
   display: grid;
   place-items: center;
   font-size: 12px;
   line-height: 1;
-  color: #fff;
+  color: #f2f3f5;
 }
 
 .crm-filter-check--on {
-  border-color: rgba(47, 125, 255, 0.7);
-  background: rgba(47, 125, 255, 0.35);
+  border-color: rgba(242, 243, 245, 0.7);
+  background: rgba(242, 243, 245, 0.35);
 }
 
 .crm-filter-menu__item--clear {
-  color: rgba(255, 180, 180, 0.9);
+  color: rgba(242, 243, 245, 0.558);
   text-align: center;
 }
 
@@ -2917,8 +2919,8 @@ button.crm-stat {
   height: 18px;
   padding: 0 5px;
   border-radius: 999px;
-  background: rgba(47, 125, 255, 0.35);
-  color: #fff;
+  background: rgba(242, 243, 245, 0.35);
+  color: #f2f3f5;
   font-size: 11px;
   font-weight: 700;
   display: inline-flex;
@@ -2938,9 +2940,9 @@ button.crm-stat {
   width: 100%;
   box-sizing: border-box;
   text-align: left;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(242, 243, 245, 0.06);
   border-radius: 16px;
-  background: linear-gradient(135deg, #13233a, #0a1424);
+  background: var(--taxi-surface, #1a1c20);
   color: inherit;
   padding: 10px 12px;
   display: flex;
@@ -2973,7 +2975,7 @@ button.crm-stat {
   flex-shrink: 0;
   font-size: 14px;
   font-weight: 700;
-  color: #fff;
+  color: #f2f3f5;
 }
 
 .crm-driver-card__meta {
@@ -2997,8 +2999,8 @@ button.crm-stat {
   margin-top: 3px;
   padding: 2px 8px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.05);
-  color: rgba(255, 255, 255, 0.55);
+  background: rgba(242, 243, 245, 0.05);
+  color: rgba(242, 243, 245, 0.55);
   font-size: 11px;
   max-width: 100%;
   overflow: hidden;
@@ -3010,20 +3012,20 @@ button.crm-stat {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.45);
+  background: rgba(242, 243, 245, 0.45);
   flex-shrink: 0;
 }
 
 .crm-driver-card__badge-dot--active {
-  background: #69f0ae;
-  box-shadow: 0 0 0 3px rgba(105, 240, 174, 0.18);
+  background: #f2f3f5;
+  box-shadow: 0 0 0 3px rgba(242, 243, 245, 0.18);
 }
 
 .crm-driver-card__phone {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(242, 243, 245, 0.72);
   font-size: 12px;
 }
 
@@ -3033,12 +3035,12 @@ button.crm-stat {
   gap: 6px;
   align-items: stretch;
   padding-top: 6px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid rgba(242, 243, 245, 0.06);
 }
 
 .crm-driver-card__divider {
   width: 1px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(242, 243, 245, 0.1);
   margin: 2px 0;
 }
 
@@ -3064,7 +3066,7 @@ button.crm-driver-stat {
 }
 
 button.crm-driver-stat:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(242, 243, 245, 0.04);
 }
 
 .crm-driver-stat__icon {
@@ -3077,7 +3079,7 @@ button.crm-driver-stat:hover {
 }
 
 .crm-driver-stat__label {
-  color: rgba(255, 255, 255, 0.54);
+  color: rgba(242, 243, 245, 0.54);
   font-size: 10px;
   line-height: 1.15;
 }
@@ -3094,15 +3096,15 @@ button.crm-driver-stat:hover {
 
 .crm-driver-stat--joined .crm-driver-stat__value,
 .crm-driver-stat--trips .crm-driver-stat__value {
-  color: #448aff;
+  color: #f2f3f5;
 }
 
 .crm-driver-stat--balance .crm-driver-stat__value {
-  color: #69f0ae;
+  color: #f2f3f5;
 }
 
 .crm-driver-stat--balance.crm-driver-stat--owing .crm-driver-stat__value {
-  color: #ff5252;
+  color: rgba(242, 243, 245, 0.62);
 }
 
 .crm-driver-empty {
@@ -3120,7 +3122,7 @@ button.crm-driver-stat:hover {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: rgba(68, 138, 255, 0.08);
+  background: rgba(242, 243, 245, 0.08);
 }
 
 .crm-driver-empty__plus {
@@ -3132,8 +3134,8 @@ button.crm-driver-stat:hover {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #448aff;
-  color: #fff;
+  background: #ffc107;
+  color: #0f1115;
   font-size: 28px;
   font-weight: 500;
   line-height: 1;
@@ -3171,7 +3173,7 @@ button.crm-driver-stat:hover {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: rgba(68, 138, 255, 0.08);
+  background: rgba(242, 243, 245, 0.08);
 }
 
 .crm-car-empty__plus {
@@ -3183,8 +3185,8 @@ button.crm-driver-stat:hover {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #448aff;
-  color: #fff;
+  background: #ffc107;
+  color: #0f1115;
   font-size: 28px;
   font-weight: 500;
   line-height: 1;
@@ -3242,24 +3244,18 @@ button.crm-driver-stat:hover {
   box-sizing: border-box;
   padding: 12px;
   border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background:
-    radial-gradient(120% 90% at 0% 0%, rgba(68, 138, 255, 0.14), transparent 55%),
-    linear-gradient(145deg, rgba(22, 38, 62, 0.98), rgba(8, 16, 30, 0.98));
+  border: 1px solid rgba(242, 243, 245, 0.08);
+  background: var(--taxi-surface, #1a1c20);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
   overflow: hidden;
 }
 
 .crm-fleet-card--available {
-  background:
-    radial-gradient(120% 90% at 0% 0%, rgba(68, 138, 255, 0.16), transparent 55%),
-    linear-gradient(145deg, rgba(22, 38, 62, 0.98), rgba(8, 16, 30, 0.98));
+  background: var(--taxi-surface, #1a1c20);
 }
 
 .crm-fleet-card--rented {
-  background:
-    radial-gradient(120% 90% at 0% 0%, rgba(105, 240, 174, 0.12), transparent 55%),
-    linear-gradient(145deg, rgba(22, 38, 62, 0.98), rgba(8, 16, 30, 0.98));
+  background: var(--taxi-surface, #1a1c20);
 }
 
 .crm-fleet-card__body {
@@ -3284,9 +3280,9 @@ button.crm-driver-stat:hover {
   width: 92px;
   height: 92px;
   border-radius: 18px;
-  background: #08121f;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  background: #0f1115;
+  border: 1px solid rgba(242, 243, 245, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(242, 243, 245, 0.04);
   overflow: hidden;
   flex-shrink: 0;
   display: grid;
@@ -3306,7 +3302,7 @@ button.crm-driver-stat:hover {
   place-items: center;
   width: 100%;
   height: 100%;
-  background: linear-gradient(160deg, rgba(68, 138, 255, 0.16), rgba(8, 18, 31, 0.9));
+  background: rgba(242, 243, 245, 0.08);
 }
 
 .crm-fleet-card__media .crm-doc-thumb,
@@ -3351,7 +3347,7 @@ button.crm-driver-stat:hover {
 .crm-fleet-card__model {
   font-size: 12px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.58);
+  color: rgba(242, 243, 245, 0.58);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -3378,7 +3374,7 @@ button.crm-driver-stat:hover {
   border-radius: 999px;
   background: rgba(255, 193, 7, 0.18);
   border: 1px solid rgba(255, 193, 7, 0.45);
-  color: #ffe082;
+  color: #ffc107;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -3386,11 +3382,11 @@ button.crm-driver-stat:hover {
 
 .crm-fleet-card__cash-toggle {
   flex: 0 0 auto;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(242, 243, 245, 0.16);
   border-radius: 12px;
   padding: 10px 12px;
   background: transparent;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(242, 243, 245, 0.72);
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -3400,25 +3396,25 @@ button.crm-driver-stat:hover {
 .crm-fleet-card__cash-toggle--on {
   border-color: rgba(255, 193, 7, 0.55);
   background: rgba(255, 193, 7, 0.16);
-  color: #ffe082;
+  color: #ffc107;
 }
 
 .crm-fleet-card__status--rented {
-  color: #69f0ae;
-  background: rgba(105, 240, 174, 0.14);
-  border: 1px solid rgba(105, 240, 174, 0.28);
+  color: #f2f3f5;
+  background: rgba(242, 243, 245, 0.14);
+  border: 1px solid rgba(242, 243, 245, 0.28);
 }
 
 .crm-fleet-card__status--free {
-  color: #90caf9;
-  background: rgba(68, 138, 255, 0.14);
-  border: 1px solid rgba(68, 138, 255, 0.28);
+  color: #f2f3f5;
+  background: rgba(242, 243, 245, 0.14);
+  border: 1px solid rgba(242, 243, 245, 0.28);
 }
 
 .crm-fleet-card__status--sold {
-  color: #f5c542;
-  background: rgba(245, 197, 66, 0.16);
-  border: 1px solid rgba(245, 197, 66, 0.35);
+  color: #ffc107;
+  background: rgba(255, 193, 7, 0.16);
+  border: 1px solid rgba(255, 193, 7, 0.35);
 }
 
 .crm-fleet-card__amount {
@@ -3428,26 +3424,26 @@ button.crm-driver-stat:hover {
   font-weight: 600;
   line-height: 1.3;
   text-align: right;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(242, 243, 245, 0.85);
   word-break: break-word;
 }
 
 .crm-fleet-card__amount--income {
-  color: #69f0ae;
+  color: #f2f3f5;
 }
 
 .crm-fleet-card__meta {
   margin: 0;
   font-size: 12px;
   line-height: 1.35;
-  color: rgba(255, 255, 255, 0.52);
+  color: rgba(242, 243, 245, 0.52);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .crm-fleet-card__driver {
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(242, 243, 245, 0.78);
   font-weight: 600;
 }
 
@@ -3470,14 +3466,14 @@ button.crm-driver-stat:hover {
 .crm-fleet-card__rent-amount {
   font-size: 15px;
   font-weight: 800;
-  color: #69f0ae;
+  color: #f2f3f5;
   letter-spacing: -0.02em;
 }
 
 .crm-fleet-card__rent-period {
   font-size: 12px;
   font-weight: 600;
-  color: rgba(105, 240, 174, 0.72);
+  color: rgba(242, 243, 245, 0.72);
 }
 
 .crm-fleet-card__temp-badge {
@@ -3500,7 +3496,7 @@ button.crm-driver-stat:hover {
   gap: 4px;
   font-size: 11px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.42);
+  color: rgba(242, 243, 245, 0.42);
   margin-top: 4px;
 }
 
@@ -3530,9 +3526,9 @@ button.crm-driver-stat:hover {
   flex: 1;
   padding: 8px 10px;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(242, 243, 245, 0.12);
+  background: rgba(242, 243, 245, 0.04);
+  color: rgba(242, 243, 245, 0.72);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -3545,7 +3541,7 @@ button.crm-driver-stat:hover {
 }
 
 .crm-field--error .crm-fleet-driver-mode__btn {
-  border-color: rgba(255, 69, 58, 0.55);
+  border-color: rgba(242, 243, 245, 0.341);
 }
 
 .crm-fleet-history__driver .crm-fleet-card__temp-badge {
@@ -3575,7 +3571,7 @@ button.crm-driver-stat:hover {
 
 .crm-fleet-history-head__subtitle {
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(242, 243, 245, 0.5);
 }
 
 .crm-fleet-history {
@@ -3590,8 +3586,8 @@ button.crm-driver-stat:hover {
 .crm-fleet-history__item {
   padding: 10px 12px;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(242, 243, 245, 0.08);
+  background: rgba(242, 243, 245, 0.04);
 }
 
 .crm-fleet-history__row {
@@ -3608,7 +3604,7 @@ button.crm-driver-stat:hover {
 .crm-fleet-history__delete {
   flex-shrink: 0;
   margin-top: 2px;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(242, 243, 245, 0.45);
 }
 
 .crm-fleet-history__actions {
@@ -3624,8 +3620,8 @@ button.crm-driver-stat:hover {
 }
 
 .crm-fleet-history__item--active {
-  border-color: rgba(105, 240, 174, 0.35);
-  background: rgba(105, 240, 174, 0.08);
+  border-color: rgba(242, 243, 245, 0.35);
+  background: rgba(242, 243, 245, 0.08);
 }
 
 .crm-fleet-history__top {
@@ -3656,26 +3652,26 @@ button.crm-driver-stat:hover {
   letter-spacing: 0.04em;
   padding: 3px 8px;
   border-radius: 999px;
-  color: rgba(255, 255, 255, 0.55);
-  background: rgba(255, 255, 255, 0.08);
+  color: rgba(242, 243, 245, 0.55);
+  background: rgba(242, 243, 245, 0.08);
 }
 
 .crm-fleet-history__status--active {
-  color: #69f0ae;
-  background: rgba(105, 240, 174, 0.15);
+  color: #f2f3f5;
+  background: rgba(242, 243, 245, 0.15);
 }
 
 .crm-fleet-history__dates {
   margin-top: 6px;
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(242, 243, 245, 0.5);
 }
 
 .crm-fleet-history__rent {
   margin-top: 4px;
   font-size: 12px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(242, 243, 245, 0.78);
 }
 
 .crm-fleet-history-add {
@@ -3686,7 +3682,7 @@ button.crm-driver-stat:hover {
 
 .crm-agreement-section {
   margin-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(242, 243, 245, 0.08);
   padding-top: 12px;
   display: flex;
   flex-direction: column;
@@ -3703,7 +3699,7 @@ button.crm-driver-stat:hover {
 .crm-agreement-section__summary {
   padding: 10px 12px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(242, 243, 245, 0.04);
 }
 
 .crm-agreement-section__meta {
@@ -3771,20 +3767,20 @@ button.crm-driver-stat:hover {
 }
 
 .crm-doc-tab {
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(242, 243, 245, 0.08);
   border-radius: 999px;
   padding: 8px 14px;
-  background: var(--taxi-surface-raised, #101c2e);
-  color: rgba(255, 255, 255, 0.72);
+  background: var(--taxi-surface-raised, #191b1f);
+  color: rgba(242, 243, 245, 0.72);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
 }
 
 .crm-doc-tab--active {
-  background: rgba(47, 125, 255, 0.18);
-  border-color: rgba(47, 125, 255, 0.45);
-  color: #fff;
+  background: rgba(242, 243, 245, 0.18);
+  border-color: rgba(242, 243, 245, 0.45);
+  color: #f2f3f5;
 }
 
 .crm-doc-search {
@@ -3805,9 +3801,9 @@ button.crm-driver-stat:hover {
   gap: 12px;
   align-items: center;
   text-align: left;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(242, 243, 245, 0.06);
   border-radius: 20px;
-  background: linear-gradient(135deg, #13233a, #0a1424);
+  background: var(--taxi-surface, #1a1c20);
   color: inherit;
   padding: 14px;
   cursor: pointer;
@@ -3818,7 +3814,7 @@ button.crm-driver-stat:hover {
   height: 64px;
   border-radius: 14px;
   overflow: hidden;
-  background: #08121f;
+  background: #0f1115;
 }
 
 .crm-doc-entity__thumb .crm-doc-thumb,
@@ -3843,7 +3839,7 @@ button.crm-driver-stat:hover {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(242, 243, 245, 0.45);
 }
 
 .crm-doc-entity__label {
@@ -3864,7 +3860,7 @@ button.crm-driver-stat:hover {
 
 .crm-doc-entity__count {
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(242, 243, 245, 0.55);
   white-space: nowrap;
 }
 
@@ -3879,7 +3875,7 @@ button.crm-driver-stat:hover {
   margin-top: 8px;
   border: 0;
   background: transparent;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(242, 243, 245, 0.72);
   font-size: 14px;
   cursor: pointer;
   padding: 0;
@@ -3893,8 +3889,8 @@ button.crm-driver-stat:hover {
   display: inline-flex;
   padding: 6px 10px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.65);
+  background: rgba(242, 243, 245, 0.06);
+  color: rgba(242, 243, 245, 0.65);
   font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
@@ -3916,7 +3912,7 @@ button.crm-driver-stat:hover {
 
 .crm-doc-detail-head__count {
   margin: 8px 0 0;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(242, 243, 245, 0.55);
   font-size: 13px;
 }
 
@@ -3928,7 +3924,7 @@ button.crm-driver-stat:hover {
   margin: 0 0 12px;
   font-size: 15px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(242, 243, 245, 0.85);
 }
 
 .crm-doc-grid {
@@ -3942,7 +3938,7 @@ button.crm-driver-stat:hover {
   aspect-ratio: 1;
   border-radius: 14px;
   overflow: hidden;
-  background: #08121f;
+  background: #0f1115;
 }
 
 .crm-doc-thumb--btn {
@@ -3987,21 +3983,21 @@ button.crm-driver-stat:hover {
   border-radius: 10px;
   display: grid;
   place-items: center;
-  background: rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.75);
+  background: rgba(242, 243, 245, 0.08);
+  color: rgba(242, 243, 245, 0.75);
   font-size: 11px;
   font-weight: 700;
   flex-shrink: 0;
 }
 
 .crm-doc-file__icon--pdf {
-  background: rgba(255, 82, 82, 0.15);
-  color: #ff5252;
+  background: rgba(242, 243, 245, 0.093);
+  color: rgba(242, 243, 245, 0.62);
 }
 
 .crm-doc-file__icon--img {
-  background: rgba(47, 125, 255, 0.15);
-  color: #6ea8ff;
+  background: rgba(242, 243, 245, 0.15);
+  color: #f2f3f5;
 }
 
 .crm-doc-file__text {
@@ -4021,7 +4017,7 @@ button.crm-driver-stat:hover {
 .crm-doc-file__notes {
   margin-top: 2px;
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(242, 243, 245, 0.55);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -4042,17 +4038,17 @@ button.crm-driver-stat:hover {
 .crm-dropzone {
   margin-top: 10px;
   padding: 20px 16px;
-  border: 1px dashed rgba(255, 255, 255, 0.22);
+  border: 1px dashed rgba(242, 243, 245, 0.22);
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(242, 243, 245, 0.03);
   text-align: center;
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 
 .crm-dropzone--active {
-  border-color: var(--taxi-accent, #f5c400);
-  background: rgba(245, 196, 0, 0.08);
+  border-color: var(--taxi-accent, #ffc107);
+  background: rgba(255, 193, 7, 0.08);
 }
 
 .crm-dropzone__title {
@@ -4081,19 +4077,19 @@ button.crm-driver-stat:hover {
   margin: 8px 0 4px;
   padding: 12px;
   border-radius: 12px;
-  background: var(--taxi-surface-raised, #101c2e);
-  border: 1px solid color-mix(in srgb, var(--taxi-accent, #ffc107) 28%, var(--taxi-border, rgba(255, 255, 255, 0.06)));
-  color: var(--taxi-text, #fff);
+  background: var(--taxi-surface-raised, #191b1f);
+  border: 1px solid color-mix(in srgb, var(--taxi-accent, #ffc107) 28%, var(--taxi-border, rgba(242, 243, 245, 0.06)));
+  color: var(--taxi-text, #f2f3f5);
 }
 
 .crm-purchase-parts--invalid {
-  border-color: #ff5252;
+  border-color: rgba(242, 243, 245, 0.62);
 }
 
 .crm-purchase-parts .crm-form-hint,
 .crm-purchase-parts .crm-field-label,
 .crm-purchase-parts .crm-field > span:first-child {
-  color: var(--taxi-text-muted, rgba(255, 255, 255, 0.54));
+  color: var(--taxi-text-muted, rgba(242, 243, 245, 0.54));
 }
 
 .crm-purchase-part {
@@ -4101,7 +4097,7 @@ button.crm-driver-stat:hover {
   flex-direction: column;
   gap: 8px;
   padding: 10px 0;
-  border-top: 1px solid var(--taxi-border, rgba(255, 255, 255, 0.06));
+  border-top: 1px solid var(--taxi-border, rgba(242, 243, 245, 0.06));
 }
 
 .crm-purchase-part:first-of-type {
@@ -4119,7 +4115,7 @@ button.crm-driver-stat:hover {
 .crm-purchase-part__title {
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--taxi-text-muted, rgba(255, 255, 255, 0.54));
+  color: var(--taxi-text-muted, rgba(242, 243, 245, 0.54));
 }
 
 .crm-purchase-part__row {
@@ -4141,13 +4137,13 @@ button.crm-driver-stat:hover {
 }
 
 .crm-purchase-part__rate-error {
-  color: #ff5252 !important;
+  color: rgba(242, 243, 245, 0.62) !important;
 }
 
 .crm-purchase-parts__total {
   font-size: 0.95rem;
   padding-top: 4px;
-  color: var(--taxi-text, #fff);
+  color: var(--taxi-text, #f2f3f5);
 }
 
 .crm-purchase-parts__total strong {
@@ -4197,14 +4193,14 @@ button.crm-driver-stat:hover {
   width: 44px;
   border: 0;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.88);
+  background: rgba(242, 243, 245, 0.06);
+  color: rgba(242, 243, 245, 0.88);
   cursor: pointer;
   padding: 0;
 }
 
 .crm-finance-tabs__chevron:active {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(242, 243, 245, 0.12);
 }
 
 .crm-finance-tabs__current {
@@ -4216,15 +4212,14 @@ button.crm-driver-stat:hover {
   min-height: 52px;
   padding: 8px 12px 7px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #1a4f9c, #153d7a);
-  border: 1px solid rgba(91, 157, 255, 0.45);
-  color: #fff;
-  box-shadow: 0 2px 10px rgba(21, 61, 122, 0.3);
+  background: rgba(242, 243, 245, 0.06);
+  border: 1px solid rgba(242, 243, 245, 0.1);
+  color: var(--taxi-accent);
   touch-action: pan-y;
 }
 
 .crm-finance-tabs__current:focus-visible {
-  outline: 2px solid rgba(91, 157, 255, 0.85);
+  outline: 2px solid rgba(242, 243, 245, 0.85);
   outline-offset: 2px;
 }
 
@@ -4242,7 +4237,7 @@ button.crm-driver-stat:hover {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(242, 243, 245, 0.14);
   flex-shrink: 0;
 }
 
@@ -4264,12 +4259,12 @@ button.crm-driver-stat:hover {
   width: 6px;
   height: 6px;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.28);
+  background: rgba(242, 243, 245, 0.28);
 }
 
 .crm-finance-tabs__dot--on {
   width: 14px;
-  background: #fff;
+  background: var(--taxi-accent);
 }
 
 .crm-finance-add-btn {
@@ -4296,8 +4291,8 @@ button.crm-driver-stat:hover {
 .crm-finance-stat {
   padding: 10px 8px;
   border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  background: linear-gradient(135deg, #13233a, #0a1424);
+  border: 1px solid rgba(242, 243, 245, 0.06);
+  background: var(--taxi-surface, #1a1c20);
   display: flex;
   flex-direction: column;
   gap: 1px;
@@ -4320,23 +4315,23 @@ button.crm-driver-stat:hover {
 }
 
 .crm-finance-stat--blue .crm-finance-stat__icon {
-  background: rgba(68, 138, 255, 0.15);
+  background: rgba(242, 243, 245, 0.15);
 }
 
 .crm-finance-stat--green .crm-finance-stat__icon {
-  background: rgba(105, 240, 174, 0.15);
+  background: rgba(242, 243, 245, 0.15);
 }
 
 .crm-finance-stat--red .crm-finance-stat__icon {
-  background: rgba(255, 82, 82, 0.15);
+  background: rgba(242, 243, 245, 0.093);
 }
 
 .crm-finance-stat--purple .crm-finance-stat__icon {
-  background: rgba(179, 136, 255, 0.15);
+  background: rgba(242, 243, 245, 0.15);
 }
 
 .crm-finance-stat__title {
-  color: rgba(255, 255, 255, 0.65);
+  color: rgba(242, 243, 245, 0.65);
   font-size: 12px;
   line-height: 1.2;
 }
@@ -4349,24 +4344,24 @@ button.crm-driver-stat:hover {
 }
 
 .crm-finance-stat--blue .crm-finance-stat__value {
-  color: #448aff;
+  color: #f2f3f5;
 }
 
 .crm-finance-stat--green .crm-finance-stat__value {
-  color: #69f0ae;
+  color: #f2f3f5;
 }
 
 .crm-finance-stat--red .crm-finance-stat__value {
-  color: #ff5252;
+  color: rgba(242, 243, 245, 0.62);
 }
 
 .crm-finance-stat--purple .crm-finance-stat__value {
-  color: #b388ff;
+  color: #f2f3f5;
 }
 
 .crm-finance-stat__subtitle {
   margin-top: 1px;
-  color: rgba(255, 255, 255, 0.38);
+  color: rgba(242, 243, 245, 0.38);
   font-size: 11px;
   line-height: 1.2;
 }
@@ -4393,16 +4388,16 @@ button.crm-driver-stat:hover {
   min-width: 100px;
   padding: 0 14px;
   border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  background: var(--taxi-surface-raised, #101c2e);
-  color: #fff;
+  border: 1px solid rgba(242, 243, 245, 0.06);
+  background: var(--taxi-surface-raised, #191b1f);
+  color: #f2f3f5;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
 }
 
 .crm-finance-filter-btn--active {
-  border-color: rgba(47, 125, 255, 0.45);
+  border-color: rgba(242, 243, 245, 0.45);
 }
 
 .crm-finance-switch {
@@ -4413,15 +4408,15 @@ button.crm-driver-stat:hover {
   height: 52px;
   padding: 0 12px 0 14px;
   border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  background: var(--taxi-surface-raised, #101c2e);
-  color: #fff;
+  border: 1px solid rgba(242, 243, 245, 0.06);
+  background: var(--taxi-surface-raised, #191b1f);
+  color: #f2f3f5;
   cursor: pointer;
   flex: 0 0 auto;
 }
 
 .crm-finance-switch--on {
-  border-color: rgba(47, 125, 255, 0.45);
+  border-color: rgba(242, 243, 245, 0.45);
 }
 
 .crm-switch {
@@ -4430,7 +4425,7 @@ button.crm-driver-stat:hover {
   height: 24px;
   flex-shrink: 0;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(242, 243, 245, 0.16);
   transition: background 0.18s ease;
 }
 
@@ -4442,13 +4437,13 @@ button.crm-driver-stat:hover {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #fff;
+  background: #f2f3f5;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
   transition: transform 0.18s ease;
 }
 
 .crm-switch--on {
-  background: #2f7dff;
+  background: #ffc107;
 }
 
 .crm-switch--on::after {
@@ -4492,8 +4487,8 @@ button.crm-driver-stat:hover {
   max-height: var(--tg-viewport-height, 100vh);
   display: flex;
   flex-direction: column;
-  background: linear-gradient(165deg, #13263e 0%, #0b1627 55%, #09111c 100%);
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--taxi-surface, #1a1c20);
+  border-left: 1px solid rgba(242, 243, 245, 0.08);
   box-shadow: -16px 0 40px rgba(0, 0, 0, 0.35);
   animation: crm-finance-sidebar-in 0.28s cubic-bezier(0.32, 0.72, 0, 1);
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -4514,7 +4509,7 @@ button.crm-driver-stat:hover {
   justify-content: space-between;
   gap: 12px;
   padding: 18px 16px 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(242, 243, 245, 0.08);
   flex-shrink: 0;
 }
 
@@ -4534,7 +4529,7 @@ button.crm-driver-stat:hover {
 
 .crm-finance-sidebar__section {
   padding: 12px 0 8px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(242, 243, 245, 0.06);
 }
 
 .crm-finance-sidebar__section:last-child {
@@ -4547,7 +4542,7 @@ button.crm-driver-stat:hover {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(242, 243, 245, 0.45);
 }
 
 .crm-finance-sidebar__options {
@@ -4565,7 +4560,7 @@ button.crm-driver-stat:hover {
   border-radius: 12px;
   padding: 12px 10px;
   background: transparent;
-  color: rgba(255, 255, 255, 0.88);
+  color: rgba(242, 243, 245, 0.88);
   text-align: left;
   font-size: 15px;
   font-weight: 500;
@@ -4573,8 +4568,8 @@ button.crm-driver-stat:hover {
 }
 
 .crm-finance-sidebar__option--active {
-  background: rgba(47, 125, 255, 0.14);
-  color: #fff;
+  background: rgba(242, 243, 245, 0.14);
+  color: #f2f3f5;
 }
 
 .crm-finance-period-custom--sidebar {
@@ -4589,7 +4584,7 @@ button.crm-driver-stat:hover {
   flex-direction: column;
   gap: 8px;
   padding: 12px 16px 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(242, 243, 245, 0.08);
   flex-shrink: 0;
 }
 
@@ -4610,7 +4605,7 @@ button.crm-driver-stat:hover {
   flex-direction: column;
   gap: 10px;
   padding: 10px 12px 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(242, 243, 245, 0.08);
   min-width: 220px;
 }
 
@@ -4619,7 +4614,7 @@ button.crm-driver-stat:hover {
   flex-direction: column;
   gap: 4px;
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(242, 243, 245, 0.55);
 }
 
 .crm-finance-period-custom__field .crm-date-field,
@@ -4647,7 +4642,7 @@ button.crm-driver-stat:hover {
   text-align: center;
   padding: 32px 20px;
   border-style: dashed;
-  border-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(242, 243, 245, 0.12);
 }
 
 .crm-finance-empty__icon {
@@ -4656,7 +4651,7 @@ button.crm-driver-stat:hover {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: rgba(75, 143, 255, 0.08);
+  background: rgba(242, 243, 245, 0.08);
 }
 
 .crm-finance-empty__title {
@@ -4685,14 +4680,14 @@ button.crm-driver-stat:hover {
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(242, 243, 245, 0.06);
   border-radius: 12px;
   overflow: hidden;
-  background: rgba(8, 18, 31, 0.55);
+  background: rgba(17, 19, 23, 0.55);
 }
 
 .crm-finance-month-group--alt .crm-finance-item {
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(242, 243, 245, 0.025);
 }
 
 /* Subtle week-level zebra-striping: every other ISO week within a month
@@ -4700,19 +4695,19 @@ button.crm-driver-stat:hover {
    billing weeks are visually grouped. The class is applied at the week
    boundary (toggle of getFinanceWeekKey) rather than per-row. */
 .crm-finance-month-group .crm-finance-month-group__item--week-alt .crm-finance-item {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(242, 243, 245, 0.04);
 }
 
 .crm-finance-month-group--alt .crm-finance-month-group__item--week-alt .crm-finance-item {
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(242, 243, 245, 0.07);
 }
 
 .crm-finance-item--interactive:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(242, 243, 245, 0.06);
 }
 
 .crm-finance-month-group--alt .crm-finance-item--interactive:hover {
-  background: rgba(255, 255, 255, 0.085);
+  background: rgba(242, 243, 245, 0.085);
 }
 
 .crm-finance-month-divider {
@@ -4720,7 +4715,7 @@ button.crm-driver-stat:hover {
   align-items: stretch;
   gap: 10px;
   padding: 10px 14px 8px;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(242, 243, 245, 0.03);
   border-top: 2px solid rgba(255, 193, 7, 0.4);
 }
 
@@ -4758,7 +4753,7 @@ button.crm-driver-stat:hover {
 }
 
 .crm-finance-month-group--collapsed {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(242, 243, 245, 0.06);
 }
 
 .crm-finance-month-divider--first {
@@ -4813,21 +4808,21 @@ button.crm-driver-stat:hover {
 }
 
 .crm-finance-month-divider__total--income {
-  color: #69f0ae;
+  color: #f2f3f5;
 }
 
 .crm-finance-month-divider__total--expense {
-  color: #ff5252;
+  color: rgba(242, 243, 245, 0.62);
 }
 
 .crm-finance-month-divider__total--neutral {
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(242, 243, 245, 0.92);
 }
 
 .crm-finance-month-divider__count {
   font-size: 10px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(242, 243, 245, 0.45);
   white-space: nowrap;
 }
 
@@ -4836,7 +4831,7 @@ button.crm-driver-stat:hover {
 }
 
 .crm-finance-month-group:not(:last-child) .crm-finance-month-group__item:last-child .crm-finance-item {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(242, 243, 245, 0.06);
 }
 
 .crm-finance-item {
@@ -4850,7 +4845,7 @@ button.crm-driver-stat:hover {
   align-items: center;
   text-align: left;
   border: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(242, 243, 245, 0.06);
   border-radius: 0;
   background: transparent;
   color: inherit;
@@ -4867,7 +4862,7 @@ button.crm-finance-item {
 }
 
 .crm-finance-item--interactive:active {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(242, 243, 245, 0.04);
 }
 
 .crm-finance-item__main {
@@ -4884,19 +4879,19 @@ div.crm-finance-item {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: rgba(255, 183, 77, 0.22);
-  color: #ffb74d;
+  background: rgba(255, 193, 7, 0.22);
+  color: #ffc107;
   font-size: 12px;
   font-weight: 800;
   line-height: 1;
   flex-shrink: 0;
-  border: 1px solid rgba(255, 183, 77, 0.45);
+  border: 1px solid rgba(255, 193, 7, 0.45);
 }
 
 .crm-payer-mark--father {
-  background: rgba(129, 212, 250, 0.2);
-  color: #81d4fa;
-  border-color: rgba(129, 212, 250, 0.45);
+  background: rgba(242, 243, 245, 0.2);
+  color: #f2f3f5;
+  border-color: rgba(242, 243, 245, 0.45);
 }
 
 .crm-car-attention {
@@ -4905,13 +4900,13 @@ div.crm-finance-item {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: rgba(244, 67, 54, 0.22);
-  color: #f44336;
+  background: rgba(242, 243, 245, 0.136);
+  color: rgba(242, 243, 245, 0.62);
   font-size: 12px;
   font-weight: 800;
   line-height: 1;
   flex-shrink: 0;
-  border: 1px solid rgba(244, 67, 54, 0.5);
+  border: 1px solid rgba(242, 243, 245, 0.31);
   appearance: none;
   padding: 0;
   cursor: pointer;
@@ -4932,14 +4927,14 @@ div.crm-finance-item {
   height: 36px;
   border: none;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(242, 243, 245, 0.08);
   display: grid;
   place-items: center;
   cursor: pointer;
 }
 
 .crm-doc-file__download:active {
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(242, 243, 245, 0.16);
 }
 
 .crm-car-photo-tile__download {
@@ -4968,7 +4963,7 @@ div.crm-finance-item {
   height: 40px;
   border: none;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(242, 243, 245, 0.12);
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -4977,7 +4972,7 @@ div.crm-finance-item {
 .crm-tire-axle {
   margin-top: 12px;
   padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(242, 243, 245, 0.08);
 }
 
 .crm-tire-axle:first-of-type {
@@ -4990,7 +4985,7 @@ div.crm-finance-item {
   margin: 0 0 8px;
   font-size: 14px;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(242, 243, 245, 0.85);
 }
 
 .crm-tire-axle--empty .crm-tire-axle__title {
@@ -5033,20 +5028,20 @@ div.crm-finance-item {
   gap: 10px;
   padding: 10px 12px;
   margin-bottom: 10px;
-  border: 1px solid rgba(255, 183, 77, 0.35);
-  background: linear-gradient(135deg, rgba(255, 183, 77, 0.1), rgba(10, 20, 36, 0.95));
+  border: 1px solid rgba(255, 193, 7, 0.35);
+  background: rgba(255, 193, 7, 0.08);
 }
 
 .crm-partner-banner__title {
   font-size: 14px;
   font-weight: 600;
-  color: #ffb74d;
+  color: #ffc107;
 }
 
 .crm-partner-banner__subtitle {
   margin-top: 2px;
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.65);
+  color: rgba(242, 243, 245, 0.65);
   line-height: 1.35;
 }
 
@@ -5056,14 +5051,14 @@ div.crm-finance-item {
   gap: 10px;
   margin-top: 10px;
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(242, 243, 245, 0.85);
   cursor: pointer;
 }
 
 .crm-checkbox-field input {
   width: 18px;
   height: 18px;
-  accent-color: var(--taxi-accent, #2f7dff);
+  accent-color: var(--taxi-accent, #f2f3f5);
 }
 
 .crm-expense-tag-field {
@@ -5079,25 +5074,25 @@ div.crm-finance-item {
 }
 
 .crm-tag-chip {
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(242, 243, 245, 0.1);
   border-radius: 999px;
   padding: 4px 10px;
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.8);
+  background: rgba(242, 243, 245, 0.06);
+  color: rgba(242, 243, 245, 0.8);
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
 }
 
 .crm-tag-chip--active {
-  border-color: rgba(47, 125, 255, 0.45);
-  background: rgba(47, 125, 255, 0.18);
-  color: #fff;
+  border-color: rgba(242, 243, 245, 0.45);
+  background: rgba(242, 243, 245, 0.18);
+  color: #f2f3f5;
 }
 
 .crm-finance-item__subtitle {
   margin-top: 3px;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(242, 243, 245, 0.45);
   font-size: 12px;
   line-height: 1.35;
   overflow: hidden;
@@ -5114,15 +5109,15 @@ div.crm-finance-item {
 }
 
 .crm-finance-item__amount--income {
-  color: #69f0ae;
+  color: #f2f3f5;
 }
 
 .crm-finance-item__amount--expense {
-  color: #ff5252;
+  color: rgba(242, 243, 245, 0.62);
 }
 
 .crm-finance-item__amount--neutral {
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(242, 243, 245, 0.85);
 }
 
 @media (max-width: 640px) {
@@ -5149,9 +5144,9 @@ div.crm-finance-item {
   gap: 14px;
   align-items: center;
   padding: 14px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(242, 243, 245, 0.06);
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(242, 243, 245, 0.025);
 }
 
 .crm-owner-card__avatar {
@@ -5163,7 +5158,7 @@ div.crm-finance-item {
   place-items: center;
   font-size: 17px;
   font-weight: 700;
-  color: #fff;
+  color: #f2f3f5;
   line-height: 1;
 }
 
@@ -5206,7 +5201,7 @@ div.crm-finance-item {
   align-items: center;
   gap: 4px;
   flex-wrap: wrap;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(242, 243, 245, 0.5);
   font-size: 12px;
   line-height: 1.2;
 }
@@ -5218,7 +5213,7 @@ div.crm-finance-item {
   gap: 10px 14px;
   font-size: 12px;
   line-height: 1.3;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(242, 243, 245, 0.6);
 }
 
 .crm-owner-card__meta-item {
@@ -5228,7 +5223,7 @@ div.crm-finance-item {
 }
 
 .crm-owner-card__meta-item strong {
-  color: #fff;
+  color: #f2f3f5;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -5251,30 +5246,30 @@ div.crm-finance-item {
 }
 
 .crm-owner-status--active {
-  background: rgba(105, 240, 174, 0.15);
-  color: #69f0ae;
+  background: rgba(242, 243, 245, 0.15);
+  color: #f2f3f5;
 }
 
 .crm-owner-status--active .crm-owner-status__dot {
-  background: #69f0ae;
+  background: #f2f3f5;
 }
 
 .crm-owner-status--pending {
-  background: rgba(255, 152, 0, 0.15);
-  color: #ff9800;
+  background: rgba(255, 193, 7, 0.15);
+  color: #ffc107;
 }
 
 .crm-owner-status--pending .crm-owner-status__dot {
-  background: #ff9800;
+  background: #ffc107;
 }
 
 .crm-owner-status--suspended {
-  background: rgba(255, 82, 82, 0.15);
-  color: #ff5252;
+  background: rgba(242, 243, 245, 0.093);
+  color: rgba(242, 243, 245, 0.62);
 }
 
 .crm-owner-status--suspended .crm-owner-status__dot {
-  background: #ff5252;
+  background: rgba(242, 243, 245, 0.62);
 }
 
 .crm-owner-card__actions {
@@ -5290,9 +5285,9 @@ div.crm-finance-item {
   gap: 6px;
   padding: 6px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(242, 243, 245, 0.12);
   background: transparent;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(242, 243, 245, 0.7);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -5300,9 +5295,9 @@ div.crm-finance-item {
 }
 
 .crm-owner-action:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.06);
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(242, 243, 245, 0.06);
+  color: #f2f3f5;
+  border-color: rgba(242, 243, 245, 0.2);
 }
 
 .crm-owner-action:disabled {
@@ -5323,7 +5318,7 @@ div.crm-finance-item {
   width: 96px;
   height: 96px;
   border-radius: 50%;
-  border: 2px dashed rgba(59, 130, 246, 0.35);
+  border: 2px dashed rgba(242, 243, 245, 0.35);
   display: grid;
   place-items: center;
 }
@@ -5390,7 +5385,7 @@ div.crm-finance-item {
   gap: 2px;
   padding: 10px 12px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(242, 243, 245, 0.04);
 }
 
 .crm-tracking-history__item {
@@ -5418,16 +5413,16 @@ div.crm-finance-item {
 }
 
 .crm-odo-chart__grid {
-  stroke: rgba(255, 255, 255, 0.12);
+  stroke: rgba(242, 243, 245, 0.12);
   stroke-width: 1;
 }
 
 .crm-odo-chart__grid--v {
-  stroke: rgba(255, 255, 255, 0.06);
+  stroke: rgba(242, 243, 245, 0.06);
 }
 
 .crm-odo-chart__axis {
-  fill: rgba(255, 255, 255, 0.55);
+  fill: rgba(242, 243, 245, 0.55);
   font-size: 9px;
 }
 
@@ -5438,7 +5433,7 @@ div.crm-finance-item {
 }
 
 .crm-odo-chart__dot {
-  fill: #101c2e;
+  fill: #191b1f;
   stroke: #ffc107;
   stroke-width: 2;
   cursor: pointer;
@@ -5464,32 +5459,32 @@ div.crm-finance-item {
 }
 
 .crm-gps-week--0 {
-  background: rgba(105, 240, 174, 0.08);
-  border-color: rgba(105, 240, 174, 0.28);
+  background: rgba(242, 243, 245, 0.08);
+  border-color: rgba(242, 243, 245, 0.28);
 }
-.crm-gps-week--0 .crm-gps-week__bar span { background: #69f0ae; }
-.crm-gps-week--0 .crm-gps-week__head strong { color: #69f0ae; }
+.crm-gps-week--0 .crm-gps-week__bar span { background: #f2f3f5; }
+.crm-gps-week--0 .crm-gps-week__head strong { color: #f2f3f5; }
 
 .crm-gps-week--1 {
-  background: rgba(68, 138, 255, 0.1);
-  border-color: rgba(68, 138, 255, 0.32);
+  background: rgba(242, 243, 245, 0.1);
+  border-color: rgba(242, 243, 245, 0.32);
 }
-.crm-gps-week--1 .crm-gps-week__bar span { background: #82b1ff; }
-.crm-gps-week--1 .crm-gps-week__head strong { color: #82b1ff; }
+.crm-gps-week--1 .crm-gps-week__bar span { background: #f2f3f5; }
+.crm-gps-week--1 .crm-gps-week__head strong { color: #f2f3f5; }
 
 .crm-gps-week--2 {
   background: rgba(255, 193, 7, 0.08);
   border-color: rgba(255, 193, 7, 0.32);
 }
 .crm-gps-week--2 .crm-gps-week__bar span { background: #ffc107; }
-.crm-gps-week--2 .crm-gps-week__head strong { color: #ffe082; }
+.crm-gps-week--2 .crm-gps-week__head strong { color: #ffc107; }
 
 .crm-gps-week--3 {
-  background: rgba(179, 136, 255, 0.1);
-  border-color: rgba(179, 136, 255, 0.32);
+  background: rgba(242, 243, 245, 0.1);
+  border-color: rgba(242, 243, 245, 0.32);
 }
-.crm-gps-week--3 .crm-gps-week__bar span { background: #b388ff; }
-.crm-gps-week--3 .crm-gps-week__head strong { color: #d1c4ff; }
+.crm-gps-week--3 .crm-gps-week__bar span { background: #f2f3f5; }
+.crm-gps-week--3 .crm-gps-week__head strong { color: #f2f3f5; }
 
 .crm-gps-load {
   display: grid;
@@ -5498,8 +5493,8 @@ div.crm-finance-item {
   margin: 4px 0 12px;
   padding: 10px;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(242, 243, 245, 0.03);
+  border: 1px solid rgba(242, 243, 245, 0.06);
 }
 
 .crm-gps-load__field {
@@ -5511,7 +5506,7 @@ div.crm-finance-item {
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(242, 243, 245, 0.45);
 }
 
 .crm-gps-load__field .crm-date-field,
@@ -5561,7 +5556,7 @@ div.crm-finance-item {
 .crm-gps-week__bar {
   height: 8px;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(242, 243, 245, 0.08);
   overflow: hidden;
 }
 
@@ -5569,7 +5564,7 @@ div.crm-finance-item {
   display: block;
   height: 100%;
   border-radius: 99px;
-  background: #69f0ae;
+  background: #f2f3f5;
 }
 
 .crm-gps-week__km {
@@ -5614,7 +5609,7 @@ div.crm-finance-item {
 .crm-tracking-history__meta,
 .crm-tracking-rules__due {
   font-size: 12px;
-  color: var(--taxi-text-muted, rgba(255, 255, 255, 0.55));
+  color: var(--taxi-text-muted, rgba(242, 243, 245, 0.55));
 }
 
 .crm-tracking-presets {
@@ -5629,8 +5624,8 @@ div.crm-finance-item {
 }
 
 .crm-chip-btn {
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(242, 243, 245, 0.12);
+  background: rgba(242, 243, 245, 0.06);
   color: inherit;
   border-radius: 999px;
   padding: 6px 12px;
@@ -5741,9 +5736,9 @@ div.crm-finance-item {
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.42);
+  color: rgba(242, 243, 245, 0.42);
   padding: 0 2px 4px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(242, 243, 245, 0.06);
 }
 
 .crm-reminder-summary__row {
@@ -5751,8 +5746,8 @@ div.crm-finance-item {
   align-items: center;
   gap: 12px;
   padding: 10px 12px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(242, 243, 245, 0.03);
+  border: 1px solid rgba(242, 243, 245, 0.06);
   border-radius: 10px;
 }
 
@@ -5766,13 +5761,13 @@ div.crm-finance-item {
 
 .crm-reminder-summary__label-text {
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(242, 243, 245, 0.92);
   line-height: 1.2;
 }
 
 .crm-reminder-summary__label-hint {
   font-size: 11px;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(242, 243, 245, 0.45);
   line-height: 1.3;
   margin-top: 2px;
 }
@@ -5799,26 +5794,26 @@ div.crm-finance-item {
   line-height: 1;
   padding: 5px 9px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(242, 243, 245, 0.12);
+  background: rgba(242, 243, 245, 0.04);
+  color: rgba(242, 243, 245, 0.78);
   white-space: nowrap;
 }
 
 .crm-reminder-summary__chip--accent {
   border-color: rgba(255, 193, 7, 0.45);
   background: rgba(255, 193, 7, 0.12);
-  color: var(--taxi-text, #fff);
+  color: var(--taxi-text, #f2f3f5);
 }
 
 .crm-reminder-summary__chip--more {
   border-style: dashed;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(242, 243, 245, 0.55);
 }
 
 .crm-reminder-summary__empty {
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(242, 243, 245, 0.4);
 }
 
 @media (max-width: 480px) {
@@ -5869,7 +5864,7 @@ div.crm-finance-item {
   width: min(280px, 100%);
   height: 1px;
   margin: 8px 0;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(242, 243, 245, 0.12);
 }
 
 .crm-auth-screen__form {
@@ -5893,9 +5888,9 @@ div.crm-finance-item {
   align-items: center;
   gap: 6px;
   padding: 14px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(242, 243, 245, 0.12);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(242, 243, 245, 0.04);
   color: inherit;
   cursor: pointer;
   text-align: center;
@@ -5903,7 +5898,7 @@ div.crm-finance-item {
 }
 
 .crm-auth-role-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(242, 243, 245, 0.08);
 }
 
 .crm-auth-role-btn--active {
@@ -5951,9 +5946,9 @@ div.crm-finance-item {
   gap: 12px;
   margin-top: 8px;
   padding: 14px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(242, 243, 245, 0.06);
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(242, 243, 245, 0.025);
 }
 
 .crm-team-invite {
@@ -5994,7 +5989,7 @@ div.crm-finance-item {
 }
 
 .crm-badge--muted {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(242, 243, 245, 0.1);
   color: var(--taxi-text-muted);
 }
 
@@ -6020,7 +6015,7 @@ div.crm-finance-item {
 
 .crm-reminder-days__label {
   font-size: 13px;
-  color: var(--taxi-text-muted, rgba(255, 255, 255, 0.54));
+  color: var(--taxi-text-muted, rgba(242, 243, 245, 0.54));
 }
 
 .crm-reminder-days__chips {
@@ -6030,8 +6025,8 @@ div.crm-finance-item {
 }
 
 .crm-reminder-day-chip {
-  border: 1px solid var(--taxi-border, rgba(255, 255, 255, 0.12));
-  background: var(--taxi-surface-raised, rgba(255, 255, 255, 0.06));
+  border: 1px solid var(--taxi-border, rgba(242, 243, 245, 0.12));
+  background: var(--taxi-surface-raised, rgba(242, 243, 245, 0.06));
   color: inherit;
   border-radius: 999px;
   padding: 8px 14px;
@@ -6043,7 +6038,7 @@ div.crm-finance-item {
 .crm-reminder-day-chip--on {
   border-color: var(--taxi-accent, #ffc107);
   background: rgba(255, 193, 7, 0.18);
-  color: var(--taxi-text, #fff);
+  color: var(--taxi-text, #f2f3f5);
 }
 
 .crm-reminder-days__warn {
@@ -6095,18 +6090,18 @@ div.crm-finance-item {
 }
 
 .crm-field--error > span:first-child {
-  color: #ff453a !important;
+  color: rgba(242, 243, 245, 0.62) !important;
 }
 
 .crm-field-error {
   font-size: 12px;
-  color: #ff453a;
+  color: rgba(242, 243, 245, 0.62);
   margin-top: 2px;
 }
 
 .crm-field-label {
   font-size: 13px;
-  color: var(--taxi-text-muted, rgba(255, 255, 255, 0.54));
+  color: var(--taxi-text-muted, rgba(242, 243, 245, 0.54));
 }
 
 .crm-input {
@@ -6114,27 +6109,27 @@ div.crm-finance-item {
   box-sizing: border-box;
   padding: 10px 12px;
   border-radius: 10px;
-  border: 1px solid var(--taxi-border, rgba(255, 255, 255, 0.06));
-  background: var(--taxi-surface-raised, #101c2e);
-  color: var(--taxi-text, #fff);
+  border: 1px solid var(--taxi-border, rgba(242, 243, 245, 0.06));
+  background: var(--taxi-surface-raised, #191b1f);
+  color: var(--taxi-text, #f2f3f5);
   font-size: 16px;
   max-width: 100%;
   min-width: 0;
 }
 
 .crm-input--error {
-  border-color: #ff453a !important;
-  box-shadow: 0 0 0 1px rgba(255, 69, 58, 0.35);
+  border-color: rgba(242, 243, 245, 0.62) !important;
+  box-shadow: 0 0 0 1px rgba(242, 243, 245, 0.217);
 }
 
 .crm-input::placeholder {
-  color: var(--taxi-text-muted, rgba(255, 255, 255, 0.54));
+  color: var(--taxi-text-muted, rgba(242, 243, 245, 0.54));
   opacity: 0.85;
 }
 
 select.crm-input option {
-  background: var(--taxi-surface-raised, #101c2e);
-  color: var(--taxi-text, #fff);
+  background: var(--taxi-surface-raised, #191b1f);
+  color: var(--taxi-text, #f2f3f5);
 }
 
 /* Textarea — wraps the field + character counter */
@@ -6156,19 +6151,19 @@ select.crm-input option {
   right: 10px;
   bottom: 6px;
   font-size: 11px;
-  color: var(--taxi-text-muted, rgba(255, 255, 255, 0.5));
+  color: var(--taxi-text-muted, rgba(242, 243, 245, 0.5));
   pointer-events: none;
-  background: linear-gradient(180deg, transparent, var(--taxi-surface-raised, #101c2e) 30%);
+  background: linear-gradient(180deg, transparent, var(--taxi-surface-raised, #191b1f) 30%);
   padding: 0 4px;
 }
 
 .crm-textarea__counter--error {
-  color: #ff453a;
+  color: rgba(242, 243, 245, 0.62);
 }
 
 .crm-textarea--error .crm-textarea__field {
-  border-color: #ff453a !important;
-  box-shadow: 0 0 0 1px rgba(255, 69, 58, 0.35);
+  border-color: rgba(242, 243, 245, 0.62) !important;
+  box-shadow: 0 0 0 1px rgba(242, 243, 245, 0.217);
 }
 
 /* Read-only note viewer */
@@ -6188,7 +6183,7 @@ select.crm-input option {
 .crm-note-viewer__title {
   font-size: 16px;
   font-weight: 600;
-  color: var(--taxi-text, #fff);
+  color: var(--taxi-text, #f2f3f5);
   line-height: 1.3;
   word-break: break-word;
 }
@@ -6196,14 +6191,14 @@ select.crm-input option {
 .crm-note-viewer__subtitle {
   margin-top: 4px;
   font-size: 13px;
-  color: var(--taxi-text-muted, rgba(255, 255, 255, 0.55));
+  color: var(--taxi-text-muted, rgba(242, 243, 245, 0.55));
 }
 
 .crm-note-viewer__amount {
   flex-shrink: 0;
   font-size: 16px;
   font-weight: 700;
-  color: var(--taxi-expense, #ff5252);
+  color: var(--taxi-expense, rgba(242, 243, 245, 0.62));
 }
 
 .crm-note-viewer__date {
@@ -6211,19 +6206,19 @@ select.crm-input option {
   align-items: center;
   gap: 6px;
   font-size: 13px;
-  color: var(--taxi-text-muted, rgba(255, 255, 255, 0.55));
+  color: var(--taxi-text-muted, rgba(242, 243, 245, 0.55));
 }
 
 .crm-note-viewer__note {
   margin: 0;
   padding: 14px 16px;
-  background: var(--taxi-surface-raised, rgba(255, 255, 255, 0.04));
-  border: 1px solid var(--taxi-border, rgba(255, 255, 255, 0.06));
+  background: var(--taxi-surface-raised, rgba(242, 243, 245, 0.04));
+  border: 1px solid var(--taxi-border, rgba(242, 243, 245, 0.06));
   border-radius: 12px;
   font-family: inherit;
   font-size: 14px;
   line-height: 1.5;
-  color: var(--taxi-text, #fff);
+  color: var(--taxi-text, #f2f3f5);
   white-space: pre-wrap;
   word-break: break-word;
   max-height: 50vh;
@@ -6353,13 +6348,13 @@ select.crm-input option {
   transform: translateY(-50%);
   pointer-events: none;
   font-size: 16px;
-  color: var(--tgui--hint_color, #8e8e93);
+  color: var(--tgui--hint_color, #8f9093);
   opacity: 0.55;
   z-index: 1;
 }
 
 .crm-date-field__example {
-  color: var(--taxi-text-muted, rgba(255, 255, 255, 0.54));
+  color: var(--taxi-text-muted, rgba(242, 243, 245, 0.54));
 }
 
 .taxi-crm-theme .crm-date-field__example {
@@ -6387,7 +6382,7 @@ select.crm-input option {
 }
 
 .crm-date-field__clear:hover {
-  color: #fff;
+  color: #f2f3f5;
 }
 
 .crm-password-field {
@@ -6403,7 +6398,7 @@ select.crm-input option {
 
 .crm-password-field__toggle {
   flex-shrink: 0;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(242, 243, 245, 0.12);
   border-radius: 12px;
   background: transparent;
   color: var(--taxi-accent);
@@ -6446,9 +6441,9 @@ select.crm-input option {
   height: 44px;
   padding: 0 16px;
   border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.04);
-  color: #fff;
+  border: 1px solid rgba(242, 243, 245, 0.16);
+  background: rgba(242, 243, 245, 0.04);
+  color: #f2f3f5;
   font-size: 14px;
   font-weight: 600;
   line-height: 1;
@@ -6472,31 +6467,31 @@ select.crm-input option {
   margin: 0;
   font-size: 16px;
   font-weight: 700;
-  color: #fff;
+  color: #f2f3f5;
 }
 
 .crm-fleet-map__progress-bar {
   height: 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(242, 243, 245, 0.08);
   overflow: hidden;
 }
 
 .crm-fleet-map__progress-bar-fill {
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #f5c542, #69f0ae);
+  background: #ffc107;
   transition: width 0.25s ease;
 }
 
 .crm-fleet-map__progress-meta {
   margin: 0;
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(242, 243, 245, 0.72);
 }
 
 .crm-fleet-map__progress-left {
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(242, 243, 245, 0.5);
 }
 
 .crm-fleet-map__progress-list {
@@ -6517,8 +6512,8 @@ select.crm-input option {
   gap: 8px;
   padding: 8px 10px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(242, 243, 245, 0.04);
+  border: 1px solid rgba(242, 243, 245, 0.08);
   font-size: 13px;
 }
 
@@ -6527,41 +6522,41 @@ select.crm-input option {
 }
 
 .crm-fleet-map__progress-item--located {
-  border-color: rgba(105, 240, 174, 0.28);
+  border-color: rgba(242, 243, 245, 0.28);
 }
 
 .crm-fleet-map__progress-item--missing {
-  border-color: rgba(255, 138, 128, 0.28);
+  border-color: rgba(242, 243, 245, 0.174);
 }
 
 .crm-fleet-map__progress-mark {
   width: 22px;
   text-align: center;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(242, 243, 245, 0.55);
 }
 
 .crm-fleet-map__progress-item--located .crm-fleet-map__progress-mark {
-  color: #69f0ae;
+  color: #f2f3f5;
 }
 
 .crm-fleet-map__progress-item--missing .crm-fleet-map__progress-mark {
-  color: #ff8a80;
+  color: rgba(242, 243, 245, 0.62);
 }
 
 .crm-fleet-map__progress-status {
   flex-shrink: 0;
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(242, 243, 245, 0.55);
   text-align: right;
 }
 
 .crm-fleet-map__progress-item--located .crm-fleet-map__progress-status {
-  color: #69f0ae;
+  color: #f2f3f5;
 }
 
 .crm-fleet-map__progress-item--missing .crm-fleet-map__progress-status {
-  color: #ff8a80;
+  color: rgba(242, 243, 245, 0.62);
 }
 
 .crm-fleet-map__group {
@@ -6590,25 +6585,25 @@ select.crm-input option {
   gap: 10px;
   padding: 8px 10px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(242, 243, 245, 0.04);
 }
 
 .crm-fleet-map__item--on {
-  border: 1px solid rgba(105, 240, 174, 0.28);
+  border: 1px solid rgba(242, 243, 245, 0.28);
 }
 
 .crm-fleet-map__item--off {
-  border: 1px solid rgba(255, 138, 128, 0.28);
+  border: 1px solid rgba(242, 243, 245, 0.174);
 }
 
 .crm-fleet-map__vehicle {
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(242, 243, 245, 0.55);
   font-weight: 500;
 }
 
 .crm-fleet-map__reason {
   flex-shrink: 0;
-  color: #ff8a80;
+  color: rgba(242, 243, 245, 0.62);
   font-size: 12px;
   text-align: right;
 }
@@ -6618,13 +6613,13 @@ select.crm-input option {
   min-height: 280px;
   border-radius: 14px;
   overflow: hidden;
-  background: #0b1626;
+  background: #15171b;
 }
 
 .crm-fleet-map__frame .leaflet-container {
   height: 100%;
   width: 100%;
-  background: #0b1626;
+  background: #15171b;
 }
 
 .crm-fleet-pin {
@@ -6639,9 +6634,9 @@ select.crm-input option {
   height: 24px;
   padding: 0 8px;
   border-radius: 999px;
-  background: #101c2e;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #fff;
+  background: #191b1f;
+  border: 1px solid rgba(242, 243, 245, 0.2);
+  color: #f2f3f5;
   font-size: 11px;
   font-weight: 700;
   white-space: nowrap;
@@ -6649,8 +6644,8 @@ select.crm-input option {
 }
 
 .crm-fleet-pin__label.crm-fleet-pin--on {
-  background: #1b5e20;
-  border-color: #69f0ae;
+  background: #27292d;
+  border-color: #f2f3f5;
 }
 
 .crm-tracker-map-btn {
@@ -6679,7 +6674,7 @@ select.crm-input option {
   height: 280px;
   border-radius: 14px;
   overflow: hidden;
-  background: rgba(120, 120, 140, 0.12);
+  background: rgba(128, 129, 132, 0.12);
 }
 
 .crm-tracker-map__frame iframe {
@@ -6719,20 +6714,20 @@ select.crm-input option {
   height: 9px;
   border-radius: 50%;
   margin-right: 6px;
-  background: #b0b3bd;
+  background: #f2f3f5;
   vertical-align: middle;
 }
 
 .crm-tracker-dot--on {
-  background: #2ec16a;
-  box-shadow: 0 0 0 3px rgba(46, 193, 106, 0.2);
+  background: #f2f3f5;
+  box-shadow: 0 0 0 3px rgba(242, 243, 245, 0.2);
 }
 
 .crm-image-viewer {
   position: fixed;
   inset: 0;
   z-index: 600;
-  background: #000;
+  background: #000000;
   display: flex;
   flex-direction: column;
   padding-top: env(safe-area-inset-top);
@@ -6753,8 +6748,8 @@ select.crm-input option {
   align-items: center;
   gap: 8px;
   border: none;
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
+  background: rgba(242, 243, 245, 0.12);
+  color: #f2f3f5;
   border-radius: 10px;
   padding: 10px 14px;
   font-size: 15px;
@@ -6763,11 +6758,11 @@ select.crm-input option {
 }
 
 .crm-image-viewer__back:active {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(242, 243, 245, 0.2);
 }
 
 .crm-image-viewer__counter {
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(242, 243, 245, 0.75);
   font-size: 14px;
   font-weight: 600;
 }
@@ -6821,10 +6816,10 @@ select.crm-input option {
 .crm-image-viewer__tool {
   width: 44px;
   height: 44px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  border: 1px solid rgba(242, 243, 245, 0.28);
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.55);
-  color: #fff;
+  color: #f2f3f5;
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -6847,7 +6842,7 @@ select.crm-input option {
 }
 
 .crm-image-viewer__error {
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(242, 243, 245, 0.7);
   text-align: center;
   padding: 0 24px;
 }
@@ -6859,7 +6854,7 @@ select.crm-input option {
   width: 22%;
   border: none;
   background: transparent;
-  color: #fff;
+  color: #f2f3f5;
   display: flex;
   align-items: center;
   cursor: pointer;
@@ -6920,12 +6915,12 @@ select.crm-input option {
   font-size: 11px;
   font-weight: 700;
   background: rgba(0, 0, 0, 0.55);
-  color: #fff;
+  color: #f2f3f5;
   cursor: pointer;
 }
 
 .crm-car-photo-tile__cover-btn--active {
-  background: var(--taxi-accent, #3b82f6);
+  background: var(--taxi-accent, #f2f3f5);
 }
 
 .crm-car-detail-hero__tap {
@@ -6956,8 +6951,8 @@ select.crm-input option {
 }
 
 .crm-modal-sheet {
-  background: linear-gradient(160deg, var(--taxi-glass-from, #13263e), var(--taxi-glass-to, #0b1627));
-  color: var(--taxi-text, #fff);
+  background: var(--taxi-surface, #1a1c20);
+  color: var(--taxi-text, #f2f3f5);
   width: 100%;
   max-width: 520px;
   max-height: min(92vh, var(--tg-viewport-height, 100dvh));
@@ -6968,7 +6963,7 @@ select.crm-input option {
   flex-direction: column;
   overflow: hidden;
   color-scheme: dark;
-  border-top: 1px solid var(--taxi-border, rgba(255, 255, 255, 0.06));
+  border-top: 1px solid var(--taxi-border, rgba(242, 243, 245, 0.06));
   border-top-left-radius: 16px;
   border-top-right-radius: 16px;
   padding: 16px 16px 0;
@@ -7018,7 +7013,7 @@ select.crm-input option {
   font-size: 18px;
   flex: 1;
   min-width: 0;
-  color: var(--taxi-text, #fff);
+  color: var(--taxi-text, #f2f3f5);
 }
 
 .crm-modal-head__action {
@@ -7031,7 +7026,7 @@ select.crm-input option {
   gap: 4px;
   border: 0;
   background: transparent;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(242, 243, 245, 0.78);
   font-size: 16px;
   cursor: pointer;
   padding: 4px 0;
@@ -7052,8 +7047,8 @@ select.crm-input option {
   height: 32px;
   border: 0;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.85);
+  background: rgba(242, 243, 245, 0.08);
+  color: rgba(242, 243, 245, 0.85);
   font-size: 22px;
   line-height: 1;
   cursor: pointer;
@@ -7064,20 +7059,20 @@ select.crm-input option {
 }
 
 .crm-modal-close:hover {
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(242, 243, 245, 0.16);
 }
 
 .crm-modal-close:active {
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(242, 243, 245, 0.22);
 }
 
 .taxi-crm-theme .crm-modal-close {
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--taxi-text, #fff);
+  background: rgba(242, 243, 245, 0.1);
+  color: var(--taxi-text, #f2f3f5);
 }
 
 .taxi-crm-theme .crm-modal-close:hover {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(242, 243, 245, 0.18);
 }
 
 .crm-modal-body {
@@ -7104,8 +7099,8 @@ select.crm-input option {
   margin-top: 0;
   padding-top: 12px;
   padding-bottom: max(16px, env(safe-area-inset-bottom), var(--tg-safe-bottom, 0px));
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  background: linear-gradient(160deg, var(--taxi-glass-from, #13263e), var(--taxi-glass-to, #0b1627));
+  border-top: 1px solid rgba(242, 243, 245, 0.08);
+  background: var(--taxi-surface, #1a1c20);
 }
 
 .crm-discount-hero {
@@ -7122,12 +7117,12 @@ select.crm-input option {
 .crm-discount-hero__title {
   font-size: 14px;
   font-weight: 600;
-  color: var(--taxi-text, #fff);
+  color: var(--taxi-text, #f2f3f5);
 }
 
 .crm-discount-hero__subtitle {
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.65);
+  color: rgba(242, 243, 245, 0.65);
   margin-top: 2px;
   line-height: 1.4;
 }
@@ -7142,15 +7137,15 @@ select.crm-input option {
   gap: 4px;
   padding: 10px 14px;
   border-radius: 10px;
-  background: rgba(105, 240, 174, 0.08);
-  border: 1px solid rgba(105, 240, 174, 0.25);
+  background: rgba(242, 243, 245, 0.08);
+  border: 1px solid rgba(242, 243, 245, 0.25);
   margin-top: 8px;
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(242, 243, 245, 0.8);
 }
 
 .crm-discount-preview strong {
-  color: #69f0ae;
+  color: #f2f3f5;
   font-variant-numeric: tabular-nums;
 }
 
@@ -7166,7 +7161,7 @@ select.crm-input option {
   width: 100%;
   padding: 2px 0;
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(242, 243, 245, 0.78);
 }
 
 .crm-discount-preview__row strong {
@@ -7174,18 +7169,18 @@ select.crm-input option {
 }
 
 .crm-discount-preview__row--total {
-  border-top: 1px solid rgba(105, 240, 174, 0.25);
+  border-top: 1px solid rgba(242, 243, 245, 0.25);
   margin-top: 4px;
   padding-top: 6px;
   font-size: 14px;
 }
 
 .crm-discount-preview__row--total strong {
-  color: #69f0ae;
+  color: #f2f3f5;
 }
 
 .crm-discount-preview__discount {
-  color: #ff8a80 !important;
+  color: rgba(242, 243, 245, 0.62) !important;
 }
 
 /* ---------------------------------------------------------------
@@ -7207,22 +7202,22 @@ select.crm-input option {
   border: 1px solid rgba(255, 193, 7, 0.25);
   background: rgba(255, 193, 7, 0.08);
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(242, 243, 245, 0.85);
   margin-top: 4px;
   margin-bottom: 4px;
 }
 
 .crm-contract-note--ended {
-  border-color: rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.6);
+  border-color: rgba(242, 243, 245, 0.12);
+  background: rgba(242, 243, 245, 0.04);
+  color: rgba(242, 243, 245, 0.6);
 }
 
 .crm-contract-note--none {
   border-style: dashed;
-  border-color: rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.02);
-  color: rgba(255, 255, 255, 0.6);
+  border-color: rgba(242, 243, 245, 0.18);
+  background: rgba(242, 243, 245, 0.02);
+  color: rgba(242, 243, 245, 0.6);
 }
 
 .crm-contract-note__row {
@@ -7235,18 +7230,18 @@ select.crm-input option {
 
 .crm-contract-note__row--primary {
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.95);
+  color: rgba(242, 243, 245, 0.95);
 }
 
 .crm-contract-note--ended .crm-contract-note__row--primary,
 .crm-contract-note--none .crm-contract-note__row--primary {
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(242, 243, 245, 0.7);
   font-weight: 500;
 }
 
 .crm-contract-note__row--meta {
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(242, 243, 245, 0.55);
 }
 
 .crm-discount-cta {
@@ -7259,7 +7254,7 @@ select.crm-input option {
   padding: 10px 14px;
   border: 1px solid rgba(255, 193, 7, 0.3);
   background: rgba(255, 193, 7, 0.06);
-  color: var(--taxi-text, #fff);
+  color: var(--taxi-text, #f2f3f5);
   border-radius: 10px;
   font-size: 14px;
   font-weight: 500;
@@ -7277,7 +7272,7 @@ select.crm-input option {
 }
 
 .taxi-crm-theme .crm-modal-sheet {
-  background: linear-gradient(160deg, var(--taxi-glass-from), var(--taxi-glass-to));
+  background: var(--taxi-surface, #1a1c20);
   color: var(--taxi-text);
   border-top: 1px solid var(--taxi-border);
 }
@@ -7287,7 +7282,7 @@ select.crm-input option {
 }
 
 .taxi-crm-theme .crm-modal-back {
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(242, 243, 245, 0.78);
 }
 
 .taxi-crm-theme .crm-input {
@@ -7312,12 +7307,12 @@ select.crm-input option {
 }
 
 .amount-pos {
-  color: var(--taxi-expense, #ff5252);
+  color: var(--taxi-expense, rgba(242, 243, 245, 0.62));
   font-weight: 600;
 }
 
 .amount-neg {
-  color: var(--taxi-income, #69f0ae);
+  color: var(--taxi-income, #f2f3f5);
   font-weight: 600;
 }
 
@@ -7329,8 +7324,8 @@ select.crm-input option {
   min-height: var(--tg-viewport-height, 100vh);
   padding: 24px;
   text-align: center;
-  background: var(--taxi-bg, #08111f);
-  color: var(--taxi-text, #fff);
+  background: var(--taxi-bg, #0f1115);
+  color: var(--taxi-text, #f2f3f5);
 }
 
 .taxi-crm-theme .page > :not(.crm-page) {
@@ -7344,8 +7339,8 @@ select.crm-input option {
 
 .crm-report-glass {
   border-radius: 28px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  background: linear-gradient(135deg, #13233a, #0a1424);
+  border: 1px solid rgba(242, 243, 245, 0.06);
+  background: var(--taxi-surface, #1a1c20);
 }
 
 .crm-report-filters {
@@ -7361,7 +7356,7 @@ select.crm-input option {
 
 .crm-report-filters__subtitle {
   margin: 8px 0 0;
-  color: rgba(255, 255, 255, 0.54);
+  color: rgba(242, 243, 245, 0.54);
   font-size: 16px;
   line-height: 1.35;
 }
@@ -7380,13 +7375,13 @@ select.crm-input option {
   min-height: 92px;
   padding: 16px;
   border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  background: linear-gradient(135deg, rgba(19, 35, 58, 0.9), rgba(10, 20, 36, 0.95));
+  border: 1px solid rgba(242, 243, 245, 0.06);
+  background: var(--taxi-surface, #1a1c20);
   cursor: pointer;
 }
 
 .crm-report-date-field__label {
-  color: rgba(255, 255, 255, 0.54);
+  color: rgba(242, 243, 245, 0.54);
   font-size: 14px;
 }
 
@@ -7428,8 +7423,8 @@ select.crm-input option {
   gap: 10px;
   border: none;
   border-radius: 18px;
-  background: #3b82f6;
-  color: #fff;
+  background: #ffc107;
+  color: #0f1115;
   font-size: 18px;
   font-weight: 700;
   cursor: pointer;
@@ -7450,7 +7445,7 @@ select.crm-input option {
 .crm-report-summary__divider {
   width: 1px;
   height: 60px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(242, 243, 245, 0.1);
 }
 
 .crm-report-summary__item {
@@ -7472,15 +7467,15 @@ select.crm-input option {
 }
 
 .crm-report-summary__item--income .crm-report-summary__icon {
-  background: rgba(105, 240, 174, 0.15);
+  background: rgba(242, 243, 245, 0.15);
 }
 
 .crm-report-summary__item--expense .crm-report-summary__icon {
-  background: rgba(255, 138, 128, 0.15);
+  background: rgba(242, 243, 245, 0.093);
 }
 
 .crm-report-summary__item--profit .crm-report-summary__icon {
-  background: rgba(130, 177, 255, 0.15);
+  background: rgba(242, 243, 245, 0.15);
 }
 
 .crm-report-summary__value {
@@ -7490,19 +7485,19 @@ select.crm-input option {
 }
 
 .crm-report-summary__item--income .crm-report-summary__value {
-  color: #69f0ae;
+  color: #f2f3f5;
 }
 
 .crm-report-summary__item--expense .crm-report-summary__value {
-  color: #ff8a80;
+  color: rgba(242, 243, 245, 0.62);
 }
 
 .crm-report-summary__item--profit .crm-report-summary__value {
-  color: #82b1ff;
+  color: #f2f3f5;
 }
 
 .crm-report-summary__label {
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(242, 243, 245, 0.7);
   font-size: 14px;
 }
 
@@ -7555,7 +7550,7 @@ select.crm-input option {
 }
 
 .crm-report-section__avatar--summary {
-  background: rgba(130, 177, 255, 0.15);
+  background: rgba(242, 243, 245, 0.15);
 }
 
 .crm-report-section__head {
@@ -7575,11 +7570,11 @@ select.crm-input option {
 }
 
 .crm-report-section__avatar--car {
-  background: rgba(59, 130, 246, 0.15);
+  background: rgba(242, 243, 245, 0.15);
 }
 
 .crm-report-section__avatar--driver {
-  background: rgba(168, 85, 247, 0.15);
+  background: rgba(242, 243, 245, 0.15);
 }
 
 .crm-report-section__titles {
@@ -7596,7 +7591,7 @@ select.crm-input option {
 
 .crm-report-section__subtitle {
   margin: 4px 0 0;
-  color: rgba(255, 255, 255, 0.54);
+  color: rgba(242, 243, 245, 0.54);
   font-size: 15px;
   line-height: 1.3;
 }
@@ -7609,8 +7604,8 @@ select.crm-input option {
   margin-top: 24px;
   min-height: 180px;
   border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(8, 17, 31, 0.55);
+  border: 1px solid rgba(242, 243, 245, 0.1);
+  background: rgba(17, 19, 23, 0.55);
 }
 
 .crm-report-section__empty {
@@ -7627,7 +7622,7 @@ select.crm-input option {
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: #2a3345;
+  background: #292b2e;
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -7641,7 +7636,7 @@ select.crm-input option {
 
 .crm-report-section__empty-subtitle {
   margin-top: 6px;
-  color: rgba(255, 255, 255, 0.54);
+  color: rgba(242, 243, 245, 0.54);
   font-size: 14px;
   line-height: 1.35;
 }
@@ -7656,7 +7651,7 @@ select.crm-input option {
 
 .crm-report-section__row {
   padding: 14px 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(242, 243, 245, 0.06);
 }
 
 .crm-report-section__row:last-child {
@@ -7671,7 +7666,7 @@ select.crm-input option {
 
 .crm-report-section__row-meta {
   margin-top: 4px;
-  color: rgba(255, 255, 255, 0.54);
+  color: rgba(242, 243, 245, 0.54);
   font-size: 13px;
   line-height: 1.35;
 }
@@ -7680,7 +7675,7 @@ select.crm-input option {
   margin-top: 6px;
   font-size: 18px;
   font-weight: 700;
-  color: #82b1ff;
+  color: #f2f3f5;
 }
 
 @media (max-width: 520px) {
@@ -7708,20 +7703,20 @@ select.crm-input option {
 .crm-report-preset {
   padding: 8px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(242, 243, 245, 0.14);
+  background: rgba(242, 243, 245, 0.04);
+  color: rgba(242, 243, 245, 0.82);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
 }
 
 .crm-report-preset:active {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(242, 243, 245, 0.1);
 }
 
 .crm-report-section__avatar--accountant {
-  background: rgba(38, 166, 154, 0.15);
+  background: rgba(242, 243, 245, 0.15);
 }
 
 .crm-driver-income-report__actions {
@@ -7743,7 +7738,7 @@ select.crm-input option {
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(242, 243, 245, 0.45);
 }
 
 .crm-driver-income-report__btn {
@@ -7769,14 +7764,14 @@ select.crm-input option {
 .crm-driver-income-report__month-title {
   font-size: 16px;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(242, 243, 245, 0.92);
   margin-bottom: 10px;
 }
 
 .crm-driver-income-report__table-wrap {
   overflow-x: auto;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(242, 243, 245, 0.08);
 }
 
 .crm-driver-income-report__table {
@@ -7789,7 +7784,7 @@ select.crm-input option {
 .crm-driver-income-report__table td {
   padding: 10px 12px;
   text-align: right;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(242, 243, 245, 0.06);
   white-space: nowrap;
 }
 
@@ -7800,23 +7795,23 @@ select.crm-input option {
 }
 
 .crm-driver-income-report__table th {
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(242, 243, 245, 0.55);
   font-weight: 600;
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(242, 243, 245, 0.03);
 }
 
 .crm-driver-income-report__table tfoot td {
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.9);
-  background: rgba(255, 255, 255, 0.04);
+  color: rgba(242, 243, 245, 0.9);
+  background: rgba(242, 243, 245, 0.04);
   border-bottom: none;
 }
 
 .crm-driver-income-report__total-cell {
-  color: #82b1ff;
+  color: #f2f3f5;
   font-weight: 700;
 }
 
@@ -7824,14 +7819,14 @@ select.crm-input option {
   margin-top: 4px;
   padding: 14px 16px;
   border-radius: 12px;
-  border: 1px solid rgba(130, 177, 255, 0.25);
-  background: rgba(130, 177, 255, 0.08);
+  border: 1px solid rgba(242, 243, 245, 0.25);
+  background: rgba(242, 243, 245, 0.08);
 }
 
 .crm-driver-income-report__grand-label {
   font-size: 14px;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(242, 243, 245, 0.9);
   margin-bottom: 8px;
 }
 
@@ -7840,16 +7835,16 @@ select.crm-input option {
   flex-wrap: wrap;
   gap: 12px 20px;
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(242, 243, 245, 0.72);
 }
 
 .crm-driver-income-report__grand-values strong {
-  color: rgba(255, 255, 255, 0.95);
+  color: rgba(242, 243, 245, 0.95);
   font-variant-numeric: tabular-nums;
 }
 
 .crm-driver-income-report__grand-total {
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(242, 243, 245, 0.85);
 }
 
 .crm-driver-income-report__range {
@@ -7875,7 +7870,7 @@ select.crm-input option {
 .crm-report-year-month-picker__label {
   font-size: 12px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(242, 243, 245, 0.55);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -7885,9 +7880,9 @@ select.crm-input option {
   max-width: 200px;
   padding: 10px 12px;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(8, 17, 31, 0.65);
-  color: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(242, 243, 245, 0.14);
+  background: rgba(17, 19, 23, 0.65);
+  color: rgba(242, 243, 245, 0.92);
   font-size: 14px;
   color-scheme: dark;
 }
@@ -7916,7 +7911,7 @@ select.crm-input option {
 .crm-month-field__label {
   font-size: 12px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(242, 243, 245, 0.55);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -7925,9 +7920,9 @@ select.crm-input option {
   width: 100%;
   padding: 10px 12px;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(8, 17, 31, 0.65);
-  color: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(242, 243, 245, 0.14);
+  background: rgba(17, 19, 23, 0.65);
+  color: rgba(242, 243, 245, 0.92);
   font-size: 14px;
   color-scheme: dark;
 }
@@ -7944,8 +7939,8 @@ select.crm-input option {
   margin-top: 14px;
   padding: 12px 14px;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(8, 17, 31, 0.45);
+  border: 1px solid rgba(242, 243, 245, 0.1);
+  background: rgba(17, 19, 23, 0.45);
 }
 
 .crm-driver-income-report__month-pick-head {
@@ -7959,13 +7954,13 @@ select.crm-input option {
 .crm-driver-income-report__month-pick-label {
   font-size: 13px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(242, 243, 245, 0.72);
 }
 
 .crm-driver-income-report__select-all {
   border: none;
   background: none;
-  color: #82b1ff;
+  color: #f2f3f5;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -7981,18 +7976,18 @@ select.crm-input option {
 .crm-driver-income-report__month-chip {
   padding: 8px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(242, 243, 245, 0.14);
+  background: rgba(242, 243, 245, 0.04);
+  color: rgba(242, 243, 245, 0.72);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
 }
 
 .crm-driver-income-report__month-chip--active {
-  border-color: rgba(38, 166, 154, 0.55);
-  background: rgba(38, 166, 154, 0.18);
-  color: #80cbc4;
+  border-color: rgba(242, 243, 245, 0.55);
+  background: rgba(242, 243, 245, 0.18);
+  color: #f2f3f5;
 }
 
 .crm-driver-income-report__driver-cell {
@@ -8008,7 +8003,7 @@ select.crm-input option {
 
 .crm-driver-income-report__driver-meta {
   font-size: 11px;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(242, 243, 245, 0.45);
   line-height: 1.35;
   white-space: normal;
 }
@@ -8024,7 +8019,7 @@ select.crm-input option {
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(242, 243, 245, 0.45);
 }
 
 @media (max-width: 520px) {
@@ -8034,18 +8029,18 @@ select.crm-input option {
 }
 
 .crm-report-section__avatar--partner {
-  background: rgba(255, 179, 0, 0.12);
-  border-color: rgba(255, 179, 0, 0.35);
+  background: rgba(255, 193, 7, 0.12);
+  border-color: rgba(255, 193, 7, 0.35);
 }
 
 .crm-report-section__avatar--father {
-  background: rgba(255, 183, 77, 0.14);
-  border-color: rgba(255, 183, 77, 0.4);
+  background: rgba(255, 193, 7, 0.14);
+  border-color: rgba(255, 193, 7, 0.4);
 }
 
 .crm-report-section__avatar--month {
-  background: rgba(105, 240, 174, 0.12);
-  border-color: rgba(105, 240, 174, 0.35);
+  background: rgba(242, 243, 245, 0.12);
+  border-color: rgba(242, 243, 245, 0.35);
 }
 
 .crm-month-sheet-card__body {
@@ -8069,18 +8064,18 @@ select.crm-input option {
   height: 40px;
   padding: 0 14px;
   border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(242, 243, 245, 0.1);
+  background: rgba(242, 243, 245, 0.04);
+  color: rgba(242, 243, 245, 0.85);
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
 }
 
 .crm-month-sheet__purchase--on {
-  border-color: rgba(47, 125, 255, 0.55);
-  background: rgba(47, 125, 255, 0.22);
-  color: #fff;
+  border-color: rgba(242, 243, 245, 0.55);
+  background: rgba(242, 243, 245, 0.22);
+  color: #f2f3f5;
 }
 
 .crm-month-sheet__grid {
@@ -8088,7 +8083,7 @@ select.crm-input option {
   grid-template-columns: minmax(132px, 1.5fr) minmax(88px, 1fr) minmax(72px, 0.7fr) minmax(88px, 1fr) minmax(108px, 1.1fr) minmax(108px, 1.1fr);
   grid-template-rows: auto repeat(6, minmax(40px, auto));
   overflow-x: auto;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(242, 243, 245, 0.08);
   border-radius: 12px;
 }
 
@@ -8097,8 +8092,8 @@ select.crm-input option {
   align-items: center;
   justify-content: flex-end;
   padding: 8px 6px;
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-right: 1px solid rgba(242, 243, 245, 0.08);
+  border-bottom: 1px solid rgba(242, 243, 245, 0.08);
   text-align: right;
   font-size: 12px;
 }
@@ -8118,74 +8113,74 @@ select.crm-input option {
 }
 
 .crm-month-sheet__head--in {
-  background: #2e7d32;
-  color: #fff;
+  background: #36383b;
+  color: #f2f3f5;
 }
 
 .crm-month-sheet__head--out {
-  background: #c62828;
-  color: #fff;
+  background: rgba(242, 243, 245, 0.62);
+  color: #0f1115;
 }
 
 .crm-month-sheet__head--partner {
-  background: #1565c0;
-  color: #fff;
+  background: #f2f3f5;
+  color: #0f1115;
 }
 
 .crm-month-sheet__head--net {
-  background: #616161;
-  color: #fff;
+  background: #65676a;
+  color: #f2f3f5;
 }
 
 .crm-month-sheet__money--in {
-  background: rgba(46, 125, 50, 0.28);
+  background: rgba(54, 56, 59, 0.28);
 }
 
 .crm-month-sheet__money--out {
-  background: rgba(198, 40, 40, 0.28);
+  background: rgba(242, 243, 245, 0.174);
 }
 
 .crm-month-sheet__money--tax {
-  background: rgba(255, 167, 38, 0.22);
+  background: rgba(255, 193, 7, 0.22);
   font-weight: 700;
 }
 
 .crm-month-sheet__who--tax {
-  color: #ffcc80;
+  color: #ffc107;
 }
 
 .crm-month-sheet__money--partner {
   justify-content: center;
-  background: rgba(21, 101, 192, 0.35);
+  background: rgba(242, 243, 245, 0.35);
   font-weight: 700;
 }
 
 .crm-month-sheet__money--plus {
   justify-content: center;
-  background: rgba(46, 125, 50, 0.45);
-  color: #69f0ae;
+  background: rgba(54, 56, 59, 0.45);
+  color: #f2f3f5;
   font-weight: 700;
 }
 
 .crm-month-sheet__money--minus {
   justify-content: center;
-  background: rgba(198, 40, 40, 0.45);
-  color: #ff8a80;
+  background: rgba(242, 243, 245, 0.279);
+  color: rgba(242, 243, 245, 0.62);
   font-weight: 700;
 }
 
 .crm-month-sheet__money--zero {
   justify-content: center;
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.7);
+  background: rgba(242, 243, 245, 0.06);
+  color: rgba(242, 243, 245, 0.7);
   font-weight: 700;
 }
 
 .crm-month-sheet__net-label {
   justify-content: center;
   text-align: center;
-  color: rgba(255, 255, 255, 0.7);
-  background: rgba(255, 255, 255, 0.04);
+  color: rgba(242, 243, 245, 0.7);
+  background: rgba(242, 243, 245, 0.04);
 }
 
 .crm-month-sheet__who {
@@ -8196,7 +8191,7 @@ select.crm-input option {
 
 .crm-month-sheet__sum {
   font-weight: 700;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(242, 243, 245, 0.06);
 }
 
 .crm-month-sheet__span-exp {
@@ -8243,8 +8238,8 @@ select.crm-input option {
   margin-bottom: 10px;
   padding: 8px 12px;
   border-radius: 999px;
-  background: rgba(255, 183, 77, 0.14);
-  border: 1px solid rgba(255, 183, 77, 0.28);
+  background: rgba(255, 193, 7, 0.14);
+  border: 1px solid rgba(255, 193, 7, 0.28);
   font-size: 14px;
   font-weight: 700;
 }
@@ -8255,10 +8250,10 @@ select.crm-input option {
   gap: 4px;
   max-height: 260px;
   overflow-y: auto;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(242, 243, 245, 0.08);
   border-radius: 14px;
   padding: 8px;
-  background: rgba(8, 18, 31, 0.35);
+  background: rgba(17, 19, 23, 0.35);
 }
 
 .crm-father-report__car-list--shared {
@@ -8274,7 +8269,7 @@ select.crm-input option {
   border-radius: 10px;
   padding: 10px 8px;
   background: transparent;
-  color: rgba(255, 255, 255, 0.88);
+  color: rgba(242, 243, 245, 0.88);
   text-align: left;
   font-size: 14px;
   font-weight: 500;
@@ -8282,8 +8277,8 @@ select.crm-input option {
 }
 
 .crm-father-report__car-chip--active {
-  background: rgba(255, 183, 77, 0.16);
-  color: #fff;
+  background: rgba(255, 193, 7, 0.16);
+  color: #f2f3f5;
 }
 
 .crm-father-report__table-block {
@@ -8296,16 +8291,16 @@ select.crm-input option {
   font-size: 22px;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: #7ec8ff;
+  color: #f2f3f5;
   padding: 10px 14px;
   border-radius: 14px;
-  background: rgba(8, 18, 31, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(17, 19, 23, 0.45);
+  border: 1px solid rgba(242, 243, 245, 0.08);
 }
 
 .crm-father-report__row--total td {
   font-weight: 700;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid rgba(242, 243, 245, 0.12);
 }
 
 .crm-partner-settlement__body {
@@ -8356,7 +8351,7 @@ select.crm-input option {
 .crm-partner-settlement__grand-row--net {
   margin-top: 4px;
   padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(242, 243, 245, 0.08);
   font-size: 1rem;
 }
 
@@ -8365,17 +8360,17 @@ select.crm-input option {
 }
 
 .crm-partner-settlement__net--positive {
-  color: #66bb6a;
+  color: #f2f3f5;
   font-weight: 700;
 }
 
 .crm-partner-settlement__net--negative {
-  color: #ef5350;
+  color: rgba(242, 243, 245, 0.62);
   font-weight: 700;
 }
 
 .crm-partner-settlement__net--zero {
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(242, 243, 245, 0.7);
   font-weight: 600;
 }
 
@@ -8386,7 +8381,7 @@ select.crm-input option {
 }
 
 .crm-partner-settlement__month {
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(242, 243, 245, 0.08);
   border-radius: 12px;
   overflow: hidden;
   background: rgba(0, 0, 0, 0.15);
@@ -8439,7 +8434,7 @@ select.crm-input option {
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(242, 243, 245, 0.5);
 }
 
 .crm-partner-settlement__col strong {
@@ -8448,7 +8443,7 @@ select.crm-input option {
 
 .crm-partner-settlement__details {
   padding: 0 14px 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid rgba(242, 243, 245, 0.06);
 }
 
 .crm-partner-settlement__group + .crm-partner-settlement__group {
@@ -8459,7 +8454,7 @@ select.crm-input option {
   font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(242, 243, 245, 0.55);
   margin: 12px 0 8px;
 }
 
@@ -8500,10 +8495,10 @@ select.crm-input option {
   gap: 10px 16px;
   padding: 10px 12px;
   border-radius: 12px;
-  background: rgba(255, 183, 77, 0.08);
-  border: 1px solid rgba(255, 183, 77, 0.22);
+  background: rgba(255, 193, 7, 0.08);
+  border: 1px solid rgba(255, 193, 7, 0.22);
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(242, 243, 245, 0.78);
 }
 
 .crm-partner-activity-legend__item {
@@ -8528,12 +8523,12 @@ select.crm-input option {
 
 .crm-partner-settlement__line-status {
   font-size: 0.72rem;
-  color: #ffb300;
+  color: #ffc107;
   white-space: nowrap;
 }
 
 .crm-partner-settlement__line-status--settled {
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(242, 243, 245, 0.45);
 }
 
 .crm-partner-settlement__unsettled {
@@ -8567,7 +8562,7 @@ select.crm-input option {
 .crm-weekly-mileage-skip__text {
   margin: 0;
   font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.65);
+  color: rgba(242, 243, 245, 0.65);
   line-height: 1.45;
 }
 
@@ -8597,7 +8592,7 @@ select.crm-input option {
     grid-template-columns: 1fr;
     gap: 2px;
     padding: 8px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(242, 243, 245, 0.05);
   }
 }
 
@@ -8617,9 +8612,9 @@ select.crm-input option {
 }
 
 .crm-fleet-timeline__scale {
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(242, 243, 245, 0.1);
+  background: rgba(242, 243, 245, 0.04);
+  color: rgba(242, 243, 245, 0.78);
   border-radius: 10px;
   padding: 6px 12px;
   font-size: 13px;
@@ -8628,9 +8623,9 @@ select.crm-input option {
 }
 
 .crm-fleet-timeline__scale--active {
-  background: linear-gradient(135deg, #1a4f9c, #153d7a);
-  border-color: rgba(91, 157, 255, 0.45);
-  color: #fff;
+  background: #ffc107;
+  border-color: #ffc107;
+  color: #0f1115;
 }
 
 .crm-fleet-timeline__nav {
@@ -8645,10 +8640,10 @@ select.crm-input option {
 .crm-fleet-timeline__nav-btn {
   width: 36px;
   height: 36px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(242, 243, 245, 0.18);
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.06);
-  color: #fff;
+  background: rgba(242, 243, 245, 0.06);
+  color: #f2f3f5;
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -8665,8 +8660,8 @@ select.crm-input option {
   display: block;
   width: 9px;
   height: 9px;
-  border-top: 2px solid #fff;
-  border-right: 2px solid #fff;
+  border-top: 2px solid #f2f3f5;
+  border-right: 2px solid #f2f3f5;
 }
 
 .crm-fleet-timeline__chevron--left {
@@ -8682,7 +8677,7 @@ select.crm-input option {
 .crm-fleet-timeline__range {
   font-size: 13px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.88);
+  color: rgba(242, 243, 245, 0.88);
   white-space: nowrap;
 }
 
@@ -8691,7 +8686,7 @@ select.crm-input option {
   flex-wrap: wrap;
   gap: 8px 14px;
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(242, 243, 245, 0.7);
 }
 
 .crm-fleet-timeline__expected {
@@ -8749,7 +8744,7 @@ select.crm-input option {
   min-width: 0;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+  scrollbar-color: rgba(242, 243, 245, 0.28) transparent;
 }
 
 .crm-fleet-gantt__canvas {
@@ -8799,12 +8794,12 @@ select.crm-input option {
 
 .crm-fleet-gantt__track {
   align-items: center;
-  background: rgba(255, 255, 255, 0.035);
+  background: rgba(242, 243, 245, 0.035);
   border-radius: 8px;
 }
 
 .crm-fleet-gantt__guide {
-  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  border-left: 1px solid rgba(242, 243, 245, 0.14);
   box-shadow: inset 1px 0 0 rgba(0, 0, 0, 0.22);
 }
 
@@ -8814,7 +8809,7 @@ select.crm-input option {
 }
 
 .crm-fleet-gantt__guide:last-child {
-  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  border-right: 1px solid rgba(242, 243, 245, 0.1);
 }
 
 .crm-fleet-gantt__guide--weekend {
@@ -8836,7 +8831,7 @@ select.crm-input option {
 }
 
 .crm-fleet-gantt__bar--paid {
-  box-shadow: inset 0 0 0 2px rgba(8, 17, 31, 0.28);
+  box-shadow: inset 0 0 0 2px rgba(17, 19, 23, 0.28);
 }
 
 .crm-fleet-gantt__bar--paid .crm-fleet-gantt__bar-label::after {
@@ -8846,7 +8841,7 @@ select.crm-input option {
 .crm-fleet-gantt__bar-label {
   font-size: 11px;
   font-weight: 700;
-  color: #08111f;
+  color: #0f1115;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -8896,13 +8891,13 @@ select.crm-input option {
 .crm-company-tag--FLG {
   background: rgba(255, 193, 7, 0.18);
   border: 1px solid rgba(255, 193, 7, 0.5);
-  color: #ffe082;
+  color: #ffc107;
 }
 
 .crm-company-tag--STA {
-  background: rgba(68, 138, 255, 0.18);
-  border: 1px solid rgba(100, 181, 246, 0.55);
-  color: #90caf9;
+  background: rgba(242, 243, 245, 0.18);
+  border: 1px solid rgba(242, 243, 245, 0.55);
+  color: #f2f3f5;
 }
 
 .crm-company-pick {
@@ -8912,9 +8907,9 @@ select.crm-input option {
 
 .crm-company-pick__btn {
   flex: 1;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(242, 243, 245, 0.14);
+  background: rgba(242, 243, 245, 0.04);
+  color: rgba(242, 243, 245, 0.78);
   border-radius: 10px;
   padding: 10px 12px;
   font-size: 14px;
@@ -8926,17 +8921,17 @@ select.crm-input option {
 .crm-company-pick__btn--FLG.crm-company-pick__btn--on {
   border-color: rgba(255, 193, 7, 0.55);
   background: rgba(255, 193, 7, 0.16);
-  color: #ffe082;
+  color: #ffc107;
 }
 
 .crm-company-pick__btn--STA.crm-company-pick__btn--on {
-  border-color: rgba(100, 181, 246, 0.55);
-  background: rgba(68, 138, 255, 0.18);
-  color: #90caf9;
+  border-color: rgba(242, 243, 245, 0.55);
+  background: rgba(242, 243, 245, 0.18);
+  color: #f2f3f5;
 }
 
 .crm-field--error .crm-company-pick__btn {
-  border-color: rgba(255, 69, 58, 0.55);
+  border-color: rgba(242, 243, 245, 0.341);
 }
 
 .crm-fleet-gantt__paid {
@@ -8944,9 +8939,9 @@ select.crm-input option {
   height: 20px;
   padding: 0;
   border-radius: 999px;
-  border: 1.5px solid rgba(255, 255, 255, 0.35);
-  background: rgba(255, 255, 255, 0.04);
-  color: #08111f;
+  border: 1.5px solid rgba(242, 243, 245, 0.35);
+  background: rgba(242, 243, 245, 0.04);
+  color: #0f1115;
   font-size: 12px;
   font-weight: 800;
   line-height: 1;
@@ -8957,15 +8952,15 @@ select.crm-input option {
 }
 
 .crm-fleet-gantt__paid--on {
-  border-color: #69f0ae;
-  background: #69f0ae;
-  color: #08111f;
+  border-color: #f2f3f5;
+  background: #f2f3f5;
+  color: #0f1115;
 }
 
 .crm-fleet-gantt__plate-meta {
   font-size: 10px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(242, 243, 245, 0.55);
   line-height: 1.2;
 }
 
@@ -8979,7 +8974,7 @@ select.crm-input option {
   }
 
   .crm-fleet-gantt__mid::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.28);
+    background: rgba(242, 243, 245, 0.28);
     border-radius: 99px;
   }
 }
@@ -8997,26 +8992,26 @@ select.crm-input option {
   margin: 0;
   padding: 6px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(242, 243, 245, 0.14);
+  background: rgba(242, 243, 245, 0.04);
   font-size: 13px;
   cursor: pointer;
 }
 
 .crm-expense-cars__item--on {
-  border-color: rgba(68, 138, 255, 0.7);
-  background: rgba(68, 138, 255, 0.16);
+  border-color: rgba(242, 243, 245, 0.7);
+  background: rgba(242, 243, 245, 0.16);
 }
 
 .crm-expense-cars__item input {
-  accent-color: #448aff;
+  accent-color: #f2f3f5;
   margin: 0;
 }
 
 /* PKO account statement check (Reports) */
 .crm-report-section__avatar--pko {
-  background: rgba(130, 177, 255, 0.14);
-  border-color: rgba(130, 177, 255, 0.4);
+  background: rgba(242, 243, 245, 0.14);
+  border-color: rgba(242, 243, 245, 0.4);
 }
 
 .crm-pko-check__body {
@@ -9032,34 +9027,34 @@ select.crm-input option {
 
 .crm-pko-check__error {
   margin: 0;
-  color: #ff8a80;
+  color: rgba(242, 243, 245, 0.62);
   font-size: 14px;
 }
 
 .crm-pko-check__period {
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(242, 243, 245, 0.6);
 }
 
 .crm-pko-check__verdict {
   border-radius: 16px;
   padding: 14px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(242, 243, 245, 0.1);
 }
 
 .crm-pko-check__verdict--ok {
-  background: rgba(105, 240, 174, 0.1);
-  border-color: rgba(105, 240, 174, 0.35);
+  background: rgba(242, 243, 245, 0.1);
+  border-color: rgba(242, 243, 245, 0.35);
 }
 
 .crm-pko-check__verdict--check {
-  background: rgba(255, 183, 77, 0.1);
-  border-color: rgba(255, 183, 77, 0.4);
+  background: rgba(255, 193, 7, 0.1);
+  border-color: rgba(255, 193, 7, 0.4);
 }
 
 .crm-pko-check__verdict--short {
-  background: rgba(255, 138, 128, 0.1);
-  border-color: rgba(255, 138, 128, 0.4);
+  background: rgba(242, 243, 245, 0.062);
+  border-color: rgba(242, 243, 245, 0.248);
 }
 
 .crm-pko-check__verdict-title {
@@ -9071,7 +9066,7 @@ select.crm-input option {
 .crm-pko-check__verdict-sub {
   margin-top: 4px;
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(242, 243, 245, 0.7);
 }
 
 .crm-pko-check__sum {
@@ -9079,8 +9074,8 @@ select.crm-input option {
   display: flex;
   flex-direction: column;
   border-radius: 14px;
-  background: rgba(8, 18, 31, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(17, 19, 23, 0.45);
+  border: 1px solid rgba(242, 243, 245, 0.08);
   padding: 4px 14px;
 }
 
@@ -9093,7 +9088,7 @@ select.crm-input option {
 }
 
 .crm-pko-check__sum dt {
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(242, 243, 245, 0.7);
 }
 
 .crm-pko-check__sum dd {
@@ -9104,12 +9099,12 @@ select.crm-input option {
 }
 
 .crm-pko-check__sum-total {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(242, 243, 245, 0.08);
 }
 
 .crm-pko-check__sum-total dt,
 .crm-pko-check__sum-total dd {
-  color: #fff;
+  color: #f2f3f5;
   font-weight: 700;
 }
 
@@ -9120,29 +9115,29 @@ select.crm-input option {
 }
 
 .crm-pko-check__amount--in {
-  color: #69f0ae;
+  color: #f2f3f5;
 }
 
 .crm-pko-check__amount--out {
-  color: #ff8a80;
+  color: rgba(242, 243, 245, 0.62);
 }
 
 .crm-pko-check__sum-total dd.crm-pko-check__amount--in {
-  color: #69f0ae;
+  color: #f2f3f5;
 }
 
 .crm-pko-check__sum-total dd.crm-pko-check__amount--out {
-  color: #ff8a80;
+  color: rgba(242, 243, 245, 0.62);
 }
 
 .crm-pko-check__group {
   border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(8, 18, 31, 0.35);
+  border: 1px solid rgba(242, 243, 245, 0.08);
+  background: rgba(17, 19, 23, 0.35);
 }
 
 .crm-pko-check__group--warn {
-  border-color: rgba(255, 183, 77, 0.4);
+  border-color: rgba(255, 193, 7, 0.4);
 }
 
 .crm-pko-check__group > summary {
@@ -9165,14 +9160,14 @@ select.crm-input option {
   min-width: 24px;
   padding: 2px 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(242, 243, 245, 0.1);
   font-size: 12px;
   text-align: center;
 }
 
 .crm-pko-check__group--warn .crm-pko-check__count {
-  background: rgba(255, 183, 77, 0.2);
-  color: #ffb74d;
+  background: rgba(255, 193, 7, 0.2);
+  color: #ffc107;
 }
 
 .crm-pko-check__group-title {
@@ -9200,13 +9195,13 @@ select.crm-input option {
 }
 
 .crm-pko-check__status--ok {
-  background: rgba(105, 240, 174, 0.18);
-  color: #69f0ae;
+  background: rgba(242, 243, 245, 0.18);
+  color: #f2f3f5;
 }
 
 .crm-pko-check__status--bad {
-  background: rgba(255, 82, 82, 0.18);
-  color: #ff6e6e;
+  background: rgba(242, 243, 245, 0.112);
+  color: rgba(242, 243, 245, 0.62);
 }
 
 .crm-pko-check__group-hint {
@@ -9221,7 +9216,7 @@ select.crm-input option {
 
 .crm-pko-check__row {
   padding: 10px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid rgba(242, 243, 245, 0.06);
 }
 
 .crm-pko-check__row-main {
@@ -9241,19 +9236,19 @@ select.crm-input option {
 .crm-pko-check__row-sub {
   margin-top: 2px;
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(242, 243, 245, 0.55);
   overflow-wrap: anywhere;
 }
 
 .crm-pko-check__row-extra {
   margin-top: 4px;
   font-size: 12px;
-  color: #ffb74d;
+  color: #ffc107;
 }
 
 .crm-report-section__avatar--chat {
-  background: rgba(79, 195, 247, 0.14);
-  border-color: rgba(79, 195, 247, 0.4);
+  background: rgba(242, 243, 245, 0.14);
+  border-color: rgba(242, 243, 245, 0.4);
 }
 
 .crm-chat-check__text {
@@ -9262,7 +9257,7 @@ select.crm-input option {
   line-height: 1.4;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(242, 243, 245, 0.85);
   display: -webkit-box;
   -webkit-line-clamp: 6;
   -webkit-box-orient: vertical;
@@ -9277,17 +9272,17 @@ select.crm-input option {
   margin-top: 6px;
   padding: 6px 8px;
   border-radius: 8px;
-  background: rgba(105, 240, 174, 0.08);
+  background: rgba(242, 243, 245, 0.08);
   font-size: 12px;
 }
 
 .crm-chat-check__record-kind {
-  color: #69f0ae;
+  color: #f2f3f5;
   font-weight: 700;
 }
 
 .crm-chat-check__record-label {
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(242, 243, 245, 0.7);
   overflow-wrap: anywhere;
 }
 
@@ -9301,7 +9296,7 @@ select.crm-input option {
   padding: 0;
   border: 0;
   background: none;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(242, 243, 245, 0.5);
   font-size: 12px;
   text-decoration: underline;
   cursor: pointer;
@@ -9317,9 +9312,9 @@ select.crm-input option {
 .crm-car-deals {
   margin-top: 12px;
   padding: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(242, 243, 245, 0.08);
   border-radius: 12px;
-  background: rgba(8, 18, 31, 0.35);
+  background: rgba(17, 19, 23, 0.35);
 }
 
 .crm-car-deals__title {
@@ -9372,7 +9367,7 @@ select.crm-input option {
 .crm-month-sheet__without-cars {
   margin: 8px 0 0;
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(242, 243, 245, 0.7);
 }
 
 .crm-car-deals + .crm-car-deals {
@@ -9387,7 +9382,7 @@ select.crm-input option {
 
 .crm-car-deals__row {
   padding: 8px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid rgba(242, 243, 245, 0.06);
 }
 
 .crm-car-deals__head {
@@ -9400,7 +9395,7 @@ select.crm-input option {
 
 .crm-car-deals__model {
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(242, 243, 245, 0.6);
 }
 
 .crm-car-deals__amounts {
@@ -9411,32 +9406,32 @@ select.crm-input option {
 }
 
 .crm-car-deals__in {
-  color: #69f0ae;
+  color: #f2f3f5;
 }
 
 .crm-car-deals__out {
-  color: #ff8a80;
+  color: rgba(242, 243, 245, 0.62);
 }
 
 .crm-car-deals__line {
   margin-top: 3px;
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(242, 243, 245, 0.8);
   overflow-wrap: anywhere;
 }
 
 .crm-car-deals__line--muted {
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(242, 243, 245, 0.55);
 }
 
 .crm-car-deals__line--owed {
-  color: #ffb74d;
+  color: #ffc107;
 }
 
 .crm-car-deals__sum {
   margin: 8px 0 0;
   padding-top: 8px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(242, 243, 245, 0.1);
 }
 
 .crm-car-deals__sum > div {
@@ -9460,7 +9455,7 @@ select.crm-input option {
 .crm-car-deals__sum-total {
   margin-top: 4px;
   padding-top: 6px !important;
-  border-top: 1px dashed rgba(255, 255, 255, 0.12);
+  border-top: 1px dashed rgba(242, 243, 245, 0.12);
   font-size: 13px !important;
   font-weight: 700;
 }
@@ -9470,9 +9465,9 @@ select.crm-input option {
 .crm-month-entries {
   margin-top: 12px;
   padding: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(242, 243, 245, 0.08);
   border-radius: 12px;
-  background: rgba(8, 18, 31, 0.35);
+  background: rgba(17, 19, 23, 0.35);
 }
 
 .crm-month-entries > .crm-car-deals__title {
@@ -9483,7 +9478,7 @@ select.crm-input option {
   margin: 12px 0 6px;
   font-size: 12px;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(242, 243, 245, 0.7);
 }
 
 .crm-month-entries__list {
@@ -9502,7 +9497,7 @@ select.crm-input option {
   gap: 12px;
   padding: 8px 10px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(242, 243, 245, 0.04);
   font-size: 13px;
   font-weight: 700;
 }
@@ -9521,12 +9516,12 @@ select.crm-input option {
 .crm-month-entries__sub {
   font-size: 11px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(242, 243, 245, 0.6);
   overflow-wrap: anywhere;
 }
 
 .crm-month-sheet__cars--open {
-  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+  box-shadow: inset 0 0 0 2px rgba(242, 243, 245, 0.35);
 }
 
 /* Archive toggle under the fleet chart: sold cars are hidden by default. */
@@ -9536,10 +9531,10 @@ select.crm-input option {
   gap: 8px;
   margin-top: 14px;
   padding: 8px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(242, 243, 245, 0.12);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.75);
+  background: rgba(242, 243, 245, 0.04);
+  color: rgba(242, 243, 245, 0.75);
   font: inherit;
   font-size: 13px;
   font-weight: 600;
@@ -9547,9 +9542,9 @@ select.crm-input option {
 }
 
 .crm-stats-chart__archive--on {
-  border-color: rgba(47, 125, 255, 0.55);
-  background: rgba(47, 125, 255, 0.18);
-  color: #fff;
+  border-color: rgba(242, 243, 245, 0.55);
+  background: rgba(242, 243, 245, 0.18);
+  color: #f2f3f5;
 }
 
 /* Month net split: card / my cash / partner cash / unknown. */
@@ -9564,7 +9559,7 @@ select.crm-input option {
 
 .crm-net-split__title {
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(242, 243, 245, 0.7);
 }
 
 .crm-net-split__item {
@@ -9572,13 +9567,13 @@ select.crm-input option {
   align-items: center;
   gap: 6px;
   padding: 5px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(242, 243, 245, 0.1);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(242, 243, 245, 0.04);
 }
 
 .crm-net-split__item--bank {
-  border-color: rgba(47, 125, 255, 0.45);
+  border-color: rgba(242, 243, 245, 0.45);
 }
 
 .crm-net-split__item--unknown {
@@ -9586,10 +9581,216 @@ select.crm-input option {
 }
 
 .crm-net-split__label {
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(242, 243, 245, 0.7);
 }
 
 .crm-net-split .crm-form-hint {
   flex-basis: 100%;
   margin: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Graphite palette: 3 colours, 70 / 25 / 5                            */
+/*   base   #0f1115 — backgrounds (70%)                                */
+/*   light  #f2f3f5 — text; cards and lines are its low-opacity tints  */
+/*   accent #ffc107 — primary actions, active state, key numbers (5%)  */
+/* ------------------------------------------------------------------ */
+
+.crm-stat--roi .crm-stat__value {
+  color: var(--taxi-text);
+}
+
+.crm-stat--hero {
+  grid-column: 1 / -1;
+  padding: 16px;
+}
+
+.crm-stat--hero .crm-stat__value {
+  font-size: clamp(30px, 9vw, 40px);
+  color: var(--taxi-accent);
+}
+
+.crm-stat--hero .crm-stat__icon {
+  color: var(--taxi-accent);
+}
+
+.crm-stat-grid-hint {
+  margin: 0;
+}
+
+.crm-bottom-nav__brand {
+  display: none;
+}
+
+/* Form groups: related fields in one titled card. */
+.crm-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+
+.crm-form-group__title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--taxi-text-muted);
+}
+
+.crm-form-group__body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--taxi-border);
+  background: rgba(242, 243, 245, 0.03);
+}
+
+.crm-choice-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.crm-choice-chip {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(242, 243, 245, 0.14);
+  background: transparent;
+  color: var(--taxi-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.crm-choice-chip--on {
+  border-color: var(--taxi-accent);
+  background: rgba(255, 193, 7, 0.12);
+  color: var(--taxi-accent);
+}
+
+.crm-choice-chips--error .crm-choice-chip {
+  border-color: rgba(242, 243, 245, 0.5);
+}
+
+/* Desktop: the bottom nav becomes a left sidebar, content gets columns. */
+@media (min-width: 1024px) {
+  .app-shell {
+    box-sizing: border-box;
+    padding-bottom: 0;
+    padding-left: 240px;
+  }
+
+  .crm-bottom-nav-wrap {
+    left: 0;
+    right: auto;
+    top: 0;
+    bottom: 0;
+    width: 240px;
+  }
+
+  .crm-bottom-nav {
+    height: 100%;
+    box-sizing: border-box;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 24px 16px;
+    border-radius: 0;
+    border: 0;
+    border-right: 1px solid var(--taxi-border);
+    background: var(--taxi-bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  .crm-bottom-nav__brand {
+    display: block;
+    padding: 0 12px 24px;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--taxi-text);
+  }
+
+  .crm-bottom-nav__brand span {
+    color: var(--taxi-accent);
+  }
+
+  .crm-bottom-nav__item {
+    flex: 0 0 auto;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+    height: 44px;
+    padding: 0 12px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .crm-bottom-nav__item:hover {
+    background: rgba(242, 243, 245, 0.04);
+  }
+
+  .crm-bottom-nav__item--active {
+    background: rgba(242, 243, 245, 0.06);
+  }
+
+  .crm-bottom-nav__item .crm-icon,
+  .crm-bottom-nav__item svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .crm-bottom-nav__dot {
+    display: none;
+  }
+
+  .crm-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px 36px 40px;
+  }
+
+  .crm-stat-grid--home {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .crm-stat--hero {
+    grid-column: auto;
+  }
+
+  .crm-stat--hero .crm-stat__value {
+    font-size: clamp(24px, 2.2vw, 30px);
+  }
+
+  .crm-modal-overlay {
+    align-items: center;
+  }
+
+  .crm-modal-sheet {
+    max-width: 560px;
+    border: 1px solid var(--taxi-border);
+    border-radius: 16px;
+    padding-bottom: 16px;
+  }
+}
+
+/* Third stat (ROI) sits alone after the wide profit card: make it a full row. */
+.crm-stat-grid--home > .crm-stat:last-child:nth-child(4) {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 1024px) {
+  .crm-stat-grid--home > .crm-stat:last-child:nth-child(4) {
+    grid-column: auto;
+  }
 }

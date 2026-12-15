@@ -190,7 +190,7 @@ export function PartnerMonthActivity({
     return (
       <div className="crm-report-section__empty">
         <div className="crm-report-section__empty-icon">
-          <Icon name="chart-line-data-01" size={28} color="rgba(255,255,255,0.7)" />
+          <Icon name="chart-line-data-01" size={28} color="rgba(242, 243, 245, 0.7)" />
         </div>
         <div>
           <div className="crm-report-section__empty-title">{t("reports.partnerActivityEmptyTitle")}</div>

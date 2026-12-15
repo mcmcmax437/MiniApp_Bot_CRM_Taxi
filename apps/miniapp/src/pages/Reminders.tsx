@@ -21,7 +21,7 @@ export function RemindersPage() {
       <div className="crm-page-head">
         <div className="crm-page-head__titles">
           <button type="button" className="crm-page-back" onClick={() => navigate("/")}>
-            <Icon name="arrow-left-01" size={20} color="rgba(255,255,255,0.7)" />
+            <Icon name="arrow-left-01" size={20} color="rgba(242, 243, 245, 0.7)" />
             <span>{t("common.back")}</span>
           </button>
           <h2 className="crm-page-head__title">{t("reminders.pageTitle")}</h2>

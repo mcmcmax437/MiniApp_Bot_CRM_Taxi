@@ -147,7 +147,7 @@ export function DriverIncomeReportCard() {
       head={
         <ReportBlockHead
           avatarClassName="crm-report-section__avatar--accountant"
-          icon={<Icon name="clipboard" size={28} color="#26A69A" />}
+          icon={<Icon name="clipboard" size={28} color="currentColor" />}
           title={t("reports.accountantTitle")}
           subtitle={t("reports.accountantSubtitle")}
         />
@@ -189,7 +189,7 @@ export function DriverIncomeReportCard() {
           onClick={() => void copyEmail()}
           disabled={actionsDisabled}
         >
-          <Icon name="clipboard" size={16} color="#fff" />
+          <Icon name="clipboard" size={16} color="currentColor" />
           <span>{t("reports.accountantCopyEmail")}</span>
         </button>
         <button
@@ -207,7 +207,7 @@ export function DriverIncomeReportCard() {
           onClick={downloadCsv}
           disabled={actionsDisabled}
         >
-          <Icon name="download-01" size={16} color="#82b1ff" />
+          <Icon name="download-01" size={16} color="currentColor" />
           <span>{t("reports.accountantDownload")}</span>
         </button>
       </div>
@@ -221,7 +221,7 @@ export function DriverIncomeReportCard() {
         ) : !data || data.months.length === 0 ? (
           <div className="crm-report-section__empty">
             <div className="crm-report-section__empty-icon">
-              <Icon name="archive-01" size={28} color="rgba(255,255,255,0.7)" />
+              <Icon name="archive-01" size={28} color="rgba(242, 243, 245, 0.7)" />
             </div>
             <div>
               <div className="crm-report-section__empty-title">{t("reports.emptyTitle")}</div>

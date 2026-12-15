@@ -3,9 +3,9 @@ import corollaArt from "../../assets/fleet/corolla.png";
 import priusArt from "../../assets/fleet/prius.png";
 
 const MODEL_ART: Array<{ match: RegExp; src: string; accent: string }> = [
-  { match: /\bprius\b/i, src: priusArt, accent: "#b6e34a" },
-  { match: /\bcorolla\b/i, src: corollaArt, accent: "#4aa3ff" },
-  { match: /\bauris\b/i, src: aurisArt, accent: "#d8dee8" },
+  { match: /\bprius\b/i, src: priusArt, accent: "#f2f3f5" },
+  { match: /\bcorolla\b/i, src: corollaArt, accent: "#f2f3f5" },
+  { match: /\bauris\b/i, src: aurisArt, accent: "#f2f3f5" },
 ];
 
 /** Studio model tile for known fleet models (Prius / Corolla / Auris). */

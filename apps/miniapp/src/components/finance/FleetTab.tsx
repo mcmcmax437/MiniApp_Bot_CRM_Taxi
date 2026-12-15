@@ -350,14 +350,14 @@ export function FleetTab() {
           value={String(active.length)}
           subtitle={t("fleet.onTheRoad")}
           tone="green"
-          icon={<Icon name="car-01" size={16} color="#69f0ae" />}
+          icon={<Icon name="car-01" size={16} color="currentColor" />}
         />
         <FinanceStatCard
           title={t("fleet.availableCars")}
           value={String(availableCars.length)}
           subtitle={t("fleet.readyToAssign")}
           tone="blue"
-          icon={<Icon name="garage" size={16} color="#448aff" />}
+          icon={<Icon name="garage" size={16} color="currentColor" />}
         />
       </FinanceStatsRow>
 
@@ -365,7 +365,7 @@ export function FleetTab() {
 
       <div className="crm-search-row crm-fleet-search">
         <label className="crm-search-input">
-          <Icon name="search-01" size={20} color="rgba(255,255,255,0.45)" />
+          <Icon name="search-01" size={20} color="rgba(242, 243, 245, 0.45)" />
           <input
             type="search"
             value={search}

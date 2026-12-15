@@ -120,7 +120,7 @@ export function FatherReportCard() {
       head={
         <ReportBlockHead
           avatarClassName="crm-report-section__avatar--father"
-          icon={<Icon name="user" size={28} color="#ffb74d" />}
+          icon={<Icon name="user" size={28} color="#ffc107" />}
           title={t("reports.fatherTitle")}
           subtitle={t("reports.fatherSubtitle")}
         />
@@ -203,7 +203,7 @@ export function FatherReportCard() {
             {!hasAssignment ? (
               <div className="crm-report-section__empty">
                 <div className="crm-report-section__empty-icon">
-                  <Icon name="car-01" size={28} color="rgba(255,255,255,0.7)" />
+                  <Icon name="car-01" size={28} color="rgba(242, 243, 245, 0.7)" />
                 </div>
                 <div>
                   <div className="crm-report-section__empty-title">{t("reports.fatherPickCarsTitle")}</div>

@@ -83,7 +83,7 @@ export function CarsPage() {
           ) : null}
           {!readOnly ? (
             <button type="button" className="crm-btn-primary" onClick={() => setCreateOpen(true)}>
-              <Icon name="add-01" size={18} color="#fff" />
+              <Icon name="add-01" size={18} color="currentColor" />
               <span>{t("cars.addCar")}</span>
             </button>
           ) : null}
@@ -118,7 +118,7 @@ export function CarsPage() {
       {!cars.isLoading && (
         <div className="crm-search-row">
           <label className="crm-search-input">
-            <Icon name="search-01" size={20} color="rgba(255,255,255,0.45)" />
+            <Icon name="search-01" size={20} color="rgba(242, 243, 245, 0.45)" />
             <input
               type="search"
               value={search}

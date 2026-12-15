@@ -219,7 +219,7 @@ export function DocumentsPage() {
         </div>
 
         <button type="button" className="crm-doc-back" onClick={() => setSelected(null)}>
-          <Icon name="arrow-left-01" size={20} color="rgba(255,255,255,0.7)" />
+          <Icon name="arrow-left-01" size={20} color="rgba(242, 243, 245, 0.7)" />
           <span>{t("common.back")}</span>
         </button>
 
@@ -316,7 +316,7 @@ export function DocumentsPage() {
               disabled={upload.isPending}
               onClick={() => fileRef.current?.click()}
             >
-              <Icon name="add-01" size={18} color="#fff" />
+              <Icon name="add-01" size={18} color="currentColor" />
               <span>{t("documents.upload")}</span>
             </button>
           </>
@@ -359,7 +359,7 @@ export function DocumentsPage() {
       </div>
 
       <label className="crm-search-input crm-doc-search">
-        <Icon name="search-01" size={20} color="rgba(255,255,255,0.45)" />
+        <Icon name="search-01" size={20} color="rgba(242, 243, 245, 0.45)" />
         <input
           type="search"
           value={search}
@@ -392,7 +392,7 @@ export function DocumentsPage() {
                   <DocumentThumbnail documentId={entity.previewId} alt={entity.label} />
                 ) : (
                   <div className="crm-doc-entity__placeholder">
-                    <Icon name="file-02" size={28} color="rgba(255,255,255,0.35)" />
+                    <Icon name="file-02" size={28} color="rgba(242, 243, 245, 0.35)" />
                   </div>
                 )}
               </div>
@@ -414,7 +414,7 @@ export function DocumentsPage() {
                 {t("documents.fileCount", { count: entity.count })}
               </div>
 
-              <Icon className="crm-doc-entity__chevron" name="arrow-right-01" size={24} color="rgba(255,255,255,0.45)" />
+              <Icon className="crm-doc-entity__chevron" name="arrow-right-01" size={24} color="rgba(242, 243, 245, 0.45)" />
             </button>
           ))}
         </div>
@@ -460,7 +460,7 @@ function DocImageGridSection(props: {
                 void downloadDocumentFile(doc.id, doc.fileName);
               }}
             >
-              <Icon name="download-01" size={16} color="#fff" />
+              <Icon name="download-01" size={16} color="currentColor" />
             </button>
             {!props.readOnly ? (
               <button
