@@ -1,7 +1,8 @@
 import type { FastifyInstance } from "fastify";
 import { prisma } from "../prisma.js";
 import { fineCreateSchema, fineUpdateSchema } from "@taxi/shared";
-import { ownerId, parse, toDates } from "./helpers.js";
+import { assertOwnRefs, ownerId, parse, toDates } from "./helpers.js";
+import { actorOf, auditData, recordAudit } from "../services/audit.js";
 
 export async function finesRoutes(app: FastifyInstance): Promise<void> {
   app.get("/fines", async (req) => {
@@ -28,8 +29,12 @@ export async function finesRoutes(app: FastifyInstance): Promise<void> {
   app.post("/fines", async (req, reply) => {
     const body = parse(fineCreateSchema, req.body, reply);
     if (!body) return;
+    const oid = ownerId(req);
+    if (!(await assertOwnRefs(oid, body, reply))) return;
     const data = toDates(body, ["date"]);
-    return prisma.fine.create({ data: { ...data, ownerId: ownerId(req) } });
+    const created = await prisma.fine.create({ data: { ...data, ownerId: oid } });
+    await recordAudit(req, oid, { entity: "fine", entityId: created.id, action: "CREATE", after: created });
+    return created;
   });
 
   app.patch("/fines/:id", async (req, reply) => {
@@ -38,15 +43,34 @@ export async function finesRoutes(app: FastifyInstance): Promise<void> {
     if (!body) return;
     const existing = await prisma.fine.findFirst({ where: { id, ownerId: ownerId(req) } });
     if (!existing) return reply.code(404).send({ error: "not_found" });
+    if (!(await assertOwnRefs(ownerId(req), body, reply))) return;
     const data = toDates(body, ["date"]);
-    return prisma.fine.update({ where: { id }, data });
+    const updated = await prisma.fine.update({ where: { id }, data });
+    await recordAudit(req, ownerId(req), {
+      entity: "fine",
+      entityId: id,
+      action: "UPDATE",
+      before: existing,
+      after: updated,
+    });
+    return updated;
   });
 
   app.delete("/fines/:id", async (req, reply) => {
     const { id } = req.params as { id: string };
     const existing = await prisma.fine.findFirst({ where: { id, ownerId: ownerId(req) } });
     if (!existing) return reply.code(404).send({ error: "not_found" });
-    await prisma.fine.delete({ where: { id } });
+    await prisma.$transaction([
+      prisma.auditLog.create({
+        data: auditData(ownerId(req), actorOf(req), {
+          entity: "fine",
+          entityId: id,
+          action: "DELETE",
+          before: existing,
+        }),
+      }),
+      prisma.fine.delete({ where: { id } }),
+    ]);
     return { ok: true };
   });
 }

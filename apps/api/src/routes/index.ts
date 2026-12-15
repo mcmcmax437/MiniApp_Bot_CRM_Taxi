@@ -22,6 +22,7 @@ import { fleetMembersRoutes } from "./fleet-members.js";
 import { fxRoutes } from "./fx.js";
 import { botLedgerRoutes } from "./bot-ledger.js";
 import { backupRoutes } from "./backup.js";
+import { auditRoutes } from "./audit.js";
 
 export async function registerRoutes(app: FastifyInstance): Promise<void> {
   await app.register(
@@ -59,6 +60,7 @@ export async function registerRoutes(app: FastifyInstance): Promise<void> {
         await scoped.register(fleetMembersRoutes);
         await scoped.register(fxRoutes);
         await scoped.register(backupRoutes);
+        await scoped.register(auditRoutes);
       });
     },
     { prefix: "/api" },

@@ -138,6 +138,7 @@ model Owner {
   mileageLogs         MileageLog[]
   trackerDays         TrackerDayDistance[]
   fleetMembers        FleetMember[] @relation("FleetMembers")
+  auditLogs           AuditLog[]
 }
 
 model FleetMember {
@@ -543,4 +544,32 @@ model Document {
 
   @@index([ownerId])
   @@index([ownerId, relatedType, relatedId])
+}
+
+enum AuditAction {
+  CREATE
+  UPDATE
+  DELETE
+  RESTORE
+}
+
+/// Who changed a payment, fine or expense, and how. DELETE rows keep the full
+/// record in `before`, so a deleted record can be restored from here.
+model AuditLog {
+  id              String      @id @default(cuid())
+  ownerId         String
+  owner           Owner       @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  actorTelegramId BigInt?
+  actorName       String?
+  entity          String      @db.VarChar(32)
+  entityId        String      @db.VarChar(191)
+  action          AuditAction
+  before          Json?
+  after           Json?
+  /// Set on a DELETE row once that record was restored.
+  restoredAt      DateTime?
+  createdAt       DateTime    @default(now())
+
+  @@index([ownerId, createdAt])
+  @@index([ownerId, entity, entityId])
 }

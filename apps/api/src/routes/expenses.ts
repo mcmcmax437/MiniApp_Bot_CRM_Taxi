@@ -9,6 +9,13 @@ import {
   presentExpense,
   replaceExpenseCarLinks,
 } from "../services/expense-cars.js";
+import { actorOf, auditData, recordAudit } from "../services/audit.js";
+
+/** Audit snapshot of an expense row: scalars plus the ids of every linked car. */
+function expenseSnapshot(row: { carLinks: { carId: string }[] } & Record<string, unknown>) {
+  const { carLinks, ...rest } = row;
+  return { ...rest, carIds: carLinks.map((link) => link.carId) };
+}
 
 async function assertOwnerCars(
   oid: string,
@@ -74,6 +81,12 @@ export async function expensesRoutes(app: FastifyInstance): Promise<void> {
       where: { id: created.id },
       include: expenseCarInclude,
     });
+    await recordAudit(req, oid, {
+      entity: "expense",
+      entityId: created.id,
+      action: "CREATE",
+      after: { ...created, carIds },
+    });
     return presentExpense(row);
   });
 
@@ -82,7 +95,10 @@ export async function expensesRoutes(app: FastifyInstance): Promise<void> {
     const body = parse(expenseUpdateSchema, req.body, reply);
     if (!body) return;
     const oid = ownerId(req);
-    const existing = await prisma.expense.findFirst({ where: { id, ownerId: oid } });
+    const existing = await prisma.expense.findFirst({
+      where: { id, ownerId: oid },
+      include: { carLinks: { select: { carId: true } } },
+    });
     if (!existing) return reply.code(404).send({ error: "not_found" });
     const carIds = carIdsFromExpenseBody(body, false);
     if (carIds && !(await assertOwnerCars(oid, carIds, reply))) return;
@@ -95,14 +111,35 @@ export async function expensesRoutes(app: FastifyInstance): Promise<void> {
       where: { id },
       include: expenseCarInclude,
     });
+    const { car: _car, carLinks, ...after } = row;
+    await recordAudit(req, oid, {
+      entity: "expense",
+      entityId: id,
+      action: "UPDATE",
+      before: expenseSnapshot(existing),
+      after: { ...after, carIds: carLinks.map((link) => link.carId) },
+    });
     return presentExpense(row);
   });
 
   app.delete("/expenses/:id", async (req, reply) => {
     const { id } = req.params as { id: string };
-    const existing = await prisma.expense.findFirst({ where: { id, ownerId: ownerId(req) } });
+    const existing = await prisma.expense.findFirst({
+      where: { id, ownerId: ownerId(req) },
+      include: { carLinks: { select: { carId: true } } },
+    });
     if (!existing) return reply.code(404).send({ error: "not_found" });
-    await prisma.expense.delete({ where: { id } });
+    await prisma.$transaction([
+      prisma.auditLog.create({
+        data: auditData(ownerId(req), actorOf(req), {
+          entity: "expense",
+          entityId: id,
+          action: "DELETE",
+          before: expenseSnapshot(existing),
+        }),
+      }),
+      prisma.expense.delete({ where: { id } }),
+    ]);
     return { ok: true };
   });
 }
