@@ -2,8 +2,9 @@ import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { CarStatus } from "@taxi/shared";
-import { useCars, useCarCoverPhotos, useDeleteCar, useReminders } from "../hooks";
+import { useBalances, useCars, useCarCoverPhotos, useDeleteCar, useReminders } from "../hooks";
 import { useReadOnly } from "../readOnly";
+import type { Car } from "../types";
 import { carAttentionIds } from "../components/carAttention";
 import { Icon } from "../components/crm";
 import { FleetKpis, FleetSwitch } from "../components/SectionSwitch";
@@ -11,6 +12,11 @@ import { CarCard, CarsEmptyState } from "../components/CarCard";
 import { CarFormModal } from "../components/CarFormModal";
 import { FleetTrackerMapModal } from "../components/FleetTrackerMapModal";
 import { SwipeToDelete } from "../components/SwipeToDelete";
+
+function driverBalanceForCar(car: Car, balances: Map<string, number>): number | undefined {
+  const driverId = car.agreements?.find((a) => a.driver?.id)?.driver?.id;
+  return driverId ? (balances.get(driverId) ?? 0) : undefined;
+}
 
 export function CarsPage() {
   const { t } = useTranslation();
@@ -20,6 +26,11 @@ export function CarsPage() {
   const covers = useCarCoverPhotos();
   const del = useDeleteCar();
   const reminders = useReminders();
+  const balances = useBalances();
+  const balanceByDriver = useMemo(
+    () => new Map((balances.data ?? []).map((b) => [b.driverId, b.balance])),
+    [balances.data],
+  );
   const attentionCarIds = useMemo(() => carAttentionIds(reminders.data), [reminders.data]);
   const [createOpen, setCreateOpen] = useState(false);
   const [mapOpen, setMapOpen] = useState(false);
@@ -175,6 +186,7 @@ export function CarsPage() {
                 coverDocumentId={covers.data?.get(car.id)}
                 needsAttention={attentionCarIds.has(car.id)}
                 reminders={reminders.data}
+                driverBalance={driverBalanceForCar(car, balanceByDriver)}
               />
             </SwipeToDelete>
           ))}

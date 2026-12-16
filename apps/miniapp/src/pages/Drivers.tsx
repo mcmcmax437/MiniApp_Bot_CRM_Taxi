@@ -445,6 +445,7 @@ export function DriversPage() {
       <Modal
         ref={modalRef}
         open={open}
+        variant={viewOnly ? "side" : "sheet"}
         title={
           viewOnly ? t("drivers.viewDriver") : editId ? t("drivers.editDriver") : t("drivers.addDriver")
         }
