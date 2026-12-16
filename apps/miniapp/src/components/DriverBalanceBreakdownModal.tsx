@@ -13,7 +13,7 @@ import { Icon, SectionCard } from "./crm";
 
 function SumRow(props: { label: string; value: string; tone?: "neutral" | "good" | "bad" }) {
   const toneColor =
-    props.tone === "good" ? "#f2f3f5" : props.tone === "bad" ? "rgba(242, 243, 245, 0.62)" : "rgba(242, 243, 245, 0.85)";
+    props.tone === "good" ? "var(--taxi-income)" : props.tone === "bad" ? "var(--taxi-expense)" : "rgba(242, 243, 245, 0.85)";
   return (
     <div
       style={{
@@ -32,7 +32,7 @@ function SumRow(props: { label: string; value: string; tone?: "neutral" | "good"
 
 function MoneyLine(props: { label: string; sublabel?: string; amount: number; tone?: "neutral" | "good" | "bad" }) {
   const toneColor =
-    props.tone === "good" ? "#f2f3f5" : props.tone === "bad" ? "rgba(242, 243, 245, 0.62)" : "rgba(242, 243, 245, 0.85)";
+    props.tone === "good" ? "var(--taxi-income)" : props.tone === "bad" ? "var(--taxi-expense)" : "rgba(242, 243, 245, 0.85)";
   const prefix = props.tone === "good" ? "+" : "";
   return (
     <div
@@ -214,7 +214,7 @@ export function DriverBalanceBreakdownModal(props: {
               <div style={{ color: "rgba(242, 243, 245, 0.6)", fontSize: 12 }}>{t("drivers.balance")}</div>
               <div
                 style={{
-                  color: balanceTone === "bad" ? "rgba(242, 243, 245, 0.62)" : balanceTone === "good" ? "#f2f3f5" : "rgba(242, 243, 245, 0.95)",
+                  color: balanceTone === "bad" ? "var(--taxi-expense)" : balanceTone === "good" ? "var(--taxi-income)" : "rgba(242, 243, 245, 0.95)",
                   fontWeight: 700,
                   fontSize: 22,
                   fontVariantNumeric: "tabular-nums",
@@ -441,7 +441,7 @@ export function DriverBalanceBreakdownModal(props: {
                 <span>{t("drivers.balance")}</span>
                 <span
                   style={{
-                    color: balanceTone === "bad" ? "rgba(242, 243, 245, 0.62)" : balanceTone === "good" ? "#f2f3f5" : undefined,
+                    color: balanceTone === "bad" ? "var(--taxi-expense)" : balanceTone === "good" ? "var(--taxi-income)" : undefined,
                   }}
                 >
                   {formatMoney(breakdown.balance)}

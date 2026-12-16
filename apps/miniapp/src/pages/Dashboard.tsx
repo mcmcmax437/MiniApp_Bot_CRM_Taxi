@@ -245,16 +245,8 @@ export function Dashboard() {
   const expenses = formatMoney(stats.expenses);
   const profit = formatMoney(stats.profit);
   const roi = formatRoi(stats.roiPercent);
-  // Pick the ROI card tone by sign so the colour matches the message:
-  // positive ROI → green (profit), 0% → neutral accent, negative → red (loss).
-  const roiTone: "income" | "expense" | "roi" =
-    stats.roiPercent == null
-      ? "roi"
-      : stats.roiPercent > 100
-        ? "income"
-        : stats.roiPercent < 100
-          ? "expense"
-          : "roi";
+  // ROI is always shown in its own colour (blue), independent of sign.
+  const roiTone = "roi" as const;
   const periodSuffix =
     statsPeriod === "month"
       ? t("dashboard.monthSuffix")
