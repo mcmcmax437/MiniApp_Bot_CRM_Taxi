@@ -10237,6 +10237,35 @@ a.crm-quick-action {
   color: var(--taxi-expense);
 }
 
+.crm-sync-ring {
+  margin-left: auto;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  color: rgba(242, 243, 245, 0.62);
+  font-variant-numeric: tabular-nums;
+}
+
+.crm-sync-ring svg {
+  width: 16px;
+  height: 16px;
+}
+
+.crm-sync-ring__track {
+  fill: none;
+  stroke: rgba(242, 243, 245, 0.12);
+  stroke-width: 3;
+}
+
+.crm-sync-ring__bar {
+  fill: none;
+  stroke: var(--taxi-accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
 .crm-car-row__money {
   display: flex;
   flex-direction: column;

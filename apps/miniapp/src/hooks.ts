@@ -556,6 +556,15 @@ export function useDeleteMileageLog() {
     },
   });
 }
+/** When the server pulls weekly GPS kilometres next (shared by every car row). */
+export function useTrackerSchedule(enabled: boolean) {
+  return useQuery({
+    queryKey: ["tracker-schedule"],
+    queryFn: () => apiFetch<{ nextSyncAt: string; previousSyncAt: string }>("/cars/tracker/schedule"),
+    enabled,
+    staleTime: 60 * 60 * 1000,
+  });
+}
 export function useTrackerDays(carId: string | undefined) {
   return useQuery({
     queryKey: ["tracker-days", carId],

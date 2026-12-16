@@ -175,6 +175,9 @@ const en = {
     entries: "{{count}} entries",
   },
   cars: {
+    trackerSyncIn: "GPS mileage update in {{time}}",
+    trackerSyncDays: "{{count}}d",
+    trackerSyncHours: "{{count}}h",
     quickActions: "Quick actions",
     tabOverview: "Overview",
     tabMoney: "Money",
@@ -1341,6 +1344,9 @@ const uk: Resources = {
     entries: "{{count}} записів",
   },
   cars: {
+    trackerSyncIn: "Оновлення пробігу з GPS через {{time}}",
+    trackerSyncDays: "{{count}}д",
+    trackerSyncHours: "{{count}}год",
     quickActions: "Швидкі дії",
     tabOverview: "Огляд",
     tabMoney: "Гроші",
@@ -2490,6 +2496,9 @@ const ru: Resources = {
     entries: "{{count}} записей",
   },
   cars: {
+    trackerSyncIn: "Обновление пробега с GPS через {{time}}",
+    trackerSyncDays: "{{count}}д",
+    trackerSyncHours: "{{count}}ч",
     quickActions: "Быстрые действия",
     tabOverview: "Обзор",
     tabMoney: "Деньги",

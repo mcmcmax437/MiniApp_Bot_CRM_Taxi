@@ -11,6 +11,7 @@ import { ownerId, parse, toDates } from "./helpers.js";
 import { isImageDocument } from "../services/document-image.js";
 import { fetchMkingPosition, TrackerError, type TrackerPosition } from "../services/mking-tracker.js";
 import { syncCarTrackerWeek } from "../services/tracker-daily.js";
+import { trackerSyncSchedule } from "../services/tracker-schedule.js";
 import { replacePurchaseExpenses } from "../services/purchase-expenses.js";
 import {
   CarAlreadySoldError,
@@ -324,6 +325,9 @@ export async function carsRoutes(app: FastifyInstance): Promise<void> {
     await prisma.car.delete({ where: { id } });
     return { ok: true };
   });
+
+  // When the weekly GPS distance job runs next (server local time).
+  app.get("/cars/tracker/schedule", async () => trackerSyncSchedule());
 
   app.get("/cars/:id/tracker/days", async (req, reply) => {
     const { id } = req.params as { id: string };
