@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useReport } from "../hooks";
 import { formatMoney } from "../components/ui";
-import { AppHeader } from "../components/crm";
+import { OverviewSwitch } from "../components/SectionSwitch";
 import {
   ReportFiltersCard,
   ReportSummaryCard,
@@ -45,9 +45,7 @@ export function ReportsPage() {
 
   return (
     <div className="crm-page crm-page--reports">
-      <div className="crm-page-header-block">
-        <AppHeader title={t("dashboard.appName")} subtitle={t("dashboard.appSubtitle")} />
-      </div>
+      <OverviewSwitch />
 
       <ReportFiltersCard
         from={from}

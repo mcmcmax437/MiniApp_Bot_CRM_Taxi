@@ -2,14 +2,21 @@ import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { CarStatus } from "@taxi/shared";
-import { useCars, useCarCoverPhotos, useDeleteCar, useReminders } from "../hooks";
+import { useBalances, useCars, useCarCoverPhotos, useDeleteCar, useReminders } from "../hooks";
 import { useReadOnly } from "../readOnly";
+import type { Car } from "../types";
 import { carAttentionIds } from "../components/carAttention";
-import { AppHeader, Icon } from "../components/crm";
+import { Icon } from "../components/crm";
+import { FleetKpis, FleetSwitch } from "../components/SectionSwitch";
 import { CarCard, CarsEmptyState } from "../components/CarCard";
 import { CarFormModal } from "../components/CarFormModal";
 import { FleetTrackerMapModal } from "../components/FleetTrackerMapModal";
 import { SwipeToDelete } from "../components/SwipeToDelete";
+
+function driverBalanceForCar(car: Car, balances: Map<string, number>): number | undefined {
+  const driverId = car.agreements?.find((a) => a.driver?.id)?.driver?.id;
+  return driverId ? (balances.get(driverId) ?? 0) : undefined;
+}
 
 export function CarsPage() {
   const { t } = useTranslation();
@@ -19,6 +26,11 @@ export function CarsPage() {
   const covers = useCarCoverPhotos();
   const del = useDeleteCar();
   const reminders = useReminders();
+  const balances = useBalances();
+  const balanceByDriver = useMemo(
+    () => new Map((balances.data ?? []).map((b) => [b.driverId, b.balance])),
+    [balances.data],
+  );
   const attentionCarIds = useMemo(() => carAttentionIds(reminders.data), [reminders.data]);
   const [createOpen, setCreateOpen] = useState(false);
   const [mapOpen, setMapOpen] = useState(false);
@@ -60,18 +72,18 @@ export function CarsPage() {
 
   return (
     <div className="crm-page">
-      <div className="crm-page-header-block">
-        <AppHeader title={t("dashboard.appName")} subtitle={t("dashboard.appSubtitle")} />
-      </div>
+      <FleetKpis />
 
-      <div className="crm-page-head">
-        <div className="crm-page-head__titles">
-          <h2 className="crm-page-head__title">{t("cars.pageTitle")}</h2>
-          <p className="crm-page-head__subtitle">{t("cars.pageSubtitle")}</p>
-        </div>
+      <div className="crm-page-head crm-page-head--switch">
+        <FleetSwitch />
         <div className="crm-page-head__actions">
           {hasCars ? (
-            <button type="button" className="crm-fleet-map-btn" onClick={() => setMapOpen(true)}>
+            <button
+              type="button"
+              className="crm-fleet-map-btn"
+              aria-label={t("cars.fleetMap")}
+              onClick={() => setMapOpen(true)}
+            >
               <svg className="crm-fleet-map-btn__pin" viewBox="0 0 24 24" aria-hidden>
                 <path
                   fill="currentColor"
@@ -82,38 +94,18 @@ export function CarsPage() {
             </button>
           ) : null}
           {!readOnly ? (
-            <button type="button" className="crm-btn-primary" onClick={() => setCreateOpen(true)}>
+            <button
+              type="button"
+              className="crm-btn-primary"
+              aria-label={t("cars.addCar")}
+              onClick={() => setCreateOpen(true)}
+            >
               <Icon name="add-01" size={18} color="currentColor" />
               <span>{t("cars.addCar")}</span>
             </button>
           ) : null}
         </div>
       </div>
-
-      {!cars.isLoading && (fleetCars.length > 0 || archivedCars.length > 0) && (
-        <div className="crm-car-archive-toggle" role="tablist">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={listView === "fleet"}
-            className={listView === "fleet" ? "is-active" : undefined}
-            onClick={() => setListView("fleet")}
-          >
-            {t("cars.fleetList")}
-            <span>{fleetCars.length}</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={listView === "archive"}
-            className={listView === "archive" ? "is-active" : undefined}
-            onClick={() => setListView("archive")}
-          >
-            {t("cars.archive")}
-            <span>{archivedCars.length}</span>
-          </button>
-        </div>
-      )}
 
       {!cars.isLoading && (
         <div className="crm-search-row">
@@ -126,6 +118,20 @@ export function CarsPage() {
               placeholder={t("cars.searchPlaceholder")}
             />
           </label>
+          {archivedCars.length > 0 || listView === "archive" ? (
+            <button
+              type="button"
+              className={`crm-filter-btn crm-archive-btn${listView === "archive" ? " crm-filter-btn--active" : ""}`}
+              aria-pressed={listView === "archive"}
+              aria-label={t("cars.archive")}
+              onClick={() => setListView(listView === "archive" ? "fleet" : "archive")}
+            >
+              <Icon name="archive-01" size={20} color="currentColor" />
+              <span className="crm-filter-btn__label">
+                {t("cars.archive")} {archivedCars.length}
+              </span>
+            </button>
+          ) : null}
         </div>
       )}
 
@@ -180,6 +186,7 @@ export function CarsPage() {
                 coverDocumentId={covers.data?.get(car.id)}
                 needsAttention={attentionCarIds.has(car.id)}
                 reminders={reminders.data}
+                driverBalance={driverBalanceForCar(car, balanceByDriver)}
               />
             </SwipeToDelete>
           ))}

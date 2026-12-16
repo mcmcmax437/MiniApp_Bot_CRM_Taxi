@@ -3,7 +3,7 @@ import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { CarStatus, PaymentMethod, PaymentType, agreementDriverDisplayName, agreementIsTemporaryDriver, pickMisfiledSalePayments } from "@taxi/shared";
 import { useCar, usePayments, useReminders } from "../hooks";
-import { AppHeader, Icon, IconActionButton, SectionCard } from "../components/crm";
+import { Icon, IconActionButton, type IconName } from "../components/crm";
 import { CopyOnDoubleTap, formatDate, formatMoney } from "../components/ui";
 import { carNeedsAttention } from "../components/carAttention";
 import { CarAttentionMark } from "../components/CarAttentionMark";
@@ -12,7 +12,7 @@ import { CarFinanceChart } from "../components/CarFinanceChart";
 import { CarOverviewPanel } from "../components/CarOverviewPanel";
 import { CarPhotosSection } from "../components/CarPhotosSection";
 import { CarDocumentsSection } from "../components/CarDocumentsSection";
-import { CarTrackingSections } from "../components/CarTrackingSections";
+import { CarTrackingSections, LogMileageModal } from "../components/CarTrackingSections";
 import { CarTrackerSection } from "../components/CarTrackerSection";
 import { CarFormModal } from "../components/CarFormModal";
 import { CarSellModal, salePartsFromPayments } from "../components/CarSellModal";
@@ -20,6 +20,7 @@ import { CarTiresModal } from "../components/CarTiresModal";
 import { CarTrackerModal } from "../components/CarTrackerModal";
 import { CarTrackerMapModal } from "../components/CarTrackerMapModal";
 import { useReadOnly } from "../readOnly";
+import { CarSideList } from "../components/CarSideList";
 
 const statusClass: Record<CarStatus, string> = {
   [CarStatus.AVAILABLE]: "crm-car-status--available",
@@ -28,6 +29,8 @@ const statusClass: Record<CarStatus, string> = {
   [CarStatus.INACTIVE]: "crm-car-status--inactive",
   [CarStatus.SOLD]: "crm-car-status--sold",
 };
+
+type CarSection = "overview" | "money" | "docs";
 
 export function CarDetailPage() {
   const { t } = useTranslation();
@@ -49,6 +52,10 @@ export function CarDetailPage() {
   const [trackerOpen, setTrackerOpen] = useState(false);
   const [trackerMapOpen, setTrackerMapOpen] = useState(false);
   const [sellOpen, setSellOpen] = useState(false);
+  const [mileageOpen, setMileageOpen] = useState(false);
+  // The card is split into three tabs so the page is short; arriving from
+  // the dashboard chart (?finance=1) opens the money tab.
+  const [section, setSection] = useState<CarSection>(fromFinanceChart ? "money" : "overview");
 
   const car = carQuery.data;
   const salePayments = useMemo(() => {
@@ -133,6 +140,45 @@ export function CarDetailPage() {
     void carQuery.refetch();
   }
 
+  const sections: { id: CarSection; label: string }[] = [
+    { id: "overview", label: t("cars.tabOverview") },
+    { id: "money", label: t("cars.tabMoney") },
+    { id: "docs", label: t("cars.tabDocs") },
+  ];
+
+  const quickActions: { key: string; label: string; icon: IconName; onClick: () => void }[] = car
+    ? [
+        {
+          key: "payment",
+          label: t("cars.actionPayment"),
+          icon: "add-01",
+          onClick: () => {
+            const params = new URLSearchParams({ addPayment: "1", carId: car.id });
+            if (assignedDriver && !assignedDriver.temporary) params.set("driverId", assignedDriver.id);
+            navigate(`/finance?${params.toString()}`);
+          },
+        },
+        {
+          key: "expense",
+          label: t("cars.actionExpense"),
+          icon: "minus-sign",
+          onClick: () => navigate(`/finance?${new URLSearchParams({ addExpense: "1", carId: car.id }).toString()}`),
+        },
+        {
+          key: "mileage",
+          label: t("cars.actionMileage"),
+          icon: "clock-01",
+          onClick: () => setMileageOpen(true),
+        },
+        {
+          key: "document",
+          label: t("cars.actionDocument"),
+          icon: "file-02",
+          onClick: () => setSection("docs"),
+        },
+      ]
+    : [];
+
   if (carQuery.isLoading) {
     return (
       <div className="crm-page crm-page--car-detail">
@@ -159,11 +205,9 @@ export function CarDetailPage() {
   }
 
   return (
-    <div className="crm-page crm-page--car-detail">
-      <div className="crm-page-header-block">
-        <AppHeader title={t("dashboard.appName")} subtitle={t("dashboard.appSubtitle")} />
-      </div>
-
+    <div className="crm-car-split">
+      <CarSideList activeId={car.id} />
+      <div className="crm-page crm-page--car-detail">
       <button type="button" className="crm-doc-back" onClick={() => navigate("/cars")}>
         <Icon name="arrow-left-01" size={20} color="currentColor" />
         {t("cars.backToList")}
@@ -259,47 +303,88 @@ export function CarDetailPage() {
             ) : null}
           </div>
         ) : null}
-        {!readOnly && car.status !== CarStatus.SOLD ? (
-          <div className="crm-car-detail-head__sell">
-            <button type="button" className="crm-car-sell-btn" onClick={() => setSellOpen(true)}>
-              <Icon name="wallet-01" size={18} color="currentColor" />
-              <span>{t("cars.sellCar")}</span>
+      </div>
+
+      {!readOnly && car.status !== CarStatus.SOLD ? (
+        <div className="crm-quick-actions" role="group" aria-label={t("cars.quickActions")}>
+          {quickActions.map((action) => (
+            <button
+              key={action.key}
+              type="button"
+              className={`crm-quick-action crm-quick-action--${action.key}`}
+              onClick={action.onClick}
+            >
+              <Icon name={action.icon} size={22} color="currentColor" />
+              <span>{action.label}</span>
             </button>
-          </div>
-        ) : null}
+          ))}
+        </div>
+      ) : null}
+
+      <div className="crm-car-archive-toggle crm-section-switch crm-car-tabs" role="tablist" aria-label={t("cars.title")}>
+        {sections.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            role="tab"
+            aria-selected={section === item.id}
+            className={section === item.id ? "is-active" : undefined}
+            onClick={() => setSection(item.id)}
+          >
+            {item.label}
+          </button>
+        ))}
       </div>
 
-      <CarOverviewPanel car={car} readOnly={readOnly} onEditTires={() => setTiresOpen(true)} />
+      {section === "overview" ? (
+        <>
+          <CarOverviewPanel car={car} readOnly={readOnly} onEditTires={() => setTiresOpen(true)} />
+          <CarTrackingSections car={car} readOnly={readOnly} onUpdated={refresh} />
+          <CarTrackerSection
+            car={car}
+            readOnly={readOnly}
+            onEdit={() => setTrackerOpen(true)}
+            onShowMap={() => setTrackerMapOpen(true)}
+          />
+        </>
+      ) : null}
 
-      <div ref={financeSectionRef}>
-        <SectionCard
-          storageKey="car-finance-chart"
-          // When arriving from the dashboard chart we want the section
-          // to be open by default so the user sees what they came for.
-          // Otherwise we keep it closed so the page doesn't feel noisy.
-          defaultOpen={fromFinanceChart}
-          title={t("cars.financeChartTitle")}
-          subtitle={t("cars.financeChartSubtitle")}
-          icon={<Icon name="chart-increase" size={24} color="var(--taxi-accent)" />}
-        >
-          <CarFinanceChart carId={car.id} />
-        </SectionCard>
-      </div>
+      {section === "money" ? (
+        <div ref={financeSectionRef}>
+          <section className="glass-card crm-car-detail-section">
+            <h2 className="crm-car-section-title">{t("cars.financeChartTitle")}</h2>
+            <CarFinanceChart carId={car.id} />
+          </section>
+          {!readOnly && car.status !== CarStatus.SOLD ? (
+            <div className="crm-car-detail-head__sell">
+              <button type="button" className="crm-car-sell-btn" onClick={() => setSellOpen(true)}>
+                <Icon name="wallet-01" size={18} color="currentColor" />
+                <span>{t("cars.sellCar")}</span>
+              </button>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
 
-      <CarTrackingSections car={car} readOnly={readOnly} onUpdated={refresh} />
+      {section === "docs" ? (
+        <>
+          <CarDocumentsSection carId={car.id} />
+          <section className="glass-card crm-car-detail-section">
+            <CarPhotosSection carId={car.id} coverDocumentId={car.coverDocumentId} />
+          </section>
+        </>
+      ) : null}
 
-      <CarTrackerSection
-        car={car}
-        readOnly={readOnly}
-        onEdit={() => setTrackerOpen(true)}
-        onShowMap={() => setTrackerMapOpen(true)}
+      <LogMileageModal
+        open={mileageOpen}
+        carId={car.id}
+        currentMileage={car.currentMileage ?? null}
+        onClose={() => setMileageOpen(false)}
+        onSaved={() => {
+          setMileageOpen(false);
+          refresh();
+        }}
       />
-
-      <CarDocumentsSection carId={car.id} />
-
-      <section className="glass-card crm-car-detail-section">
-        <CarPhotosSection carId={car.id} coverDocumentId={car.coverDocumentId} />
-      </section>
 
       <CarFormModal
         open={editOpen}
@@ -342,6 +427,7 @@ export function CarDetailPage() {
         onClose={() => setSellOpen(false)}
         onSold={refresh}
       />
+      </div>
     </div>
   );
 }

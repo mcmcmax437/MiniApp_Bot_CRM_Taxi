@@ -501,7 +501,7 @@ function RuleDeleteButton(props: { ruleId: string; onDeleted?: () => void }) {
   );
 }
 
-function LogMileageModal(props: {
+export function LogMileageModal(props: {
   open: boolean;
   carId: string;
   currentMileage: number | null;

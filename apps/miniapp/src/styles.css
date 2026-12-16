@@ -9795,3 +9795,507 @@ select.crm-input option {
     grid-column: auto;
   }
 }
+
+/* ---- Structure v2: fleet-first navigation ---- */
+.crm-page-header-block:empty {
+  padding: var(--tg-safe-top, env(safe-area-inset-top, 0px)) 0 0;
+  border-bottom: 0;
+}
+
+.crm-page-head--switch {
+  align-items: center;
+}
+
+.crm-page-head--switch .crm-section-switch {
+  margin: 0;
+}
+
+.crm-page-head__subtitle {
+  display: none;
+}
+
+.crm-fleet-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.crm-fleet-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--taxi-surface);
+  border: 1px solid rgba(242, 243, 245, 0.1);
+}
+
+.crm-fleet-kpi__label {
+  font-size: 12px;
+  color: rgba(242, 243, 245, 0.62);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.crm-fleet-kpi__value {
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.crm-fleet-kpi__value--profit {
+  color: var(--taxi-accent);
+}
+
+.crm-fleet-kpi__value--debt {
+  color: var(--taxi-expense);
+}
+
+.crm-fleet-kpi__value--roi {
+  color: var(--taxi-roi);
+}
+
+.crm-more-links {
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  background: var(--taxi-surface);
+  border: 1px solid rgba(242, 243, 245, 0.1);
+  padding: 0 14px;
+}
+
+.crm-more-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 8px 0;
+  border: 0;
+  border-top: 1px solid rgba(242, 243, 245, 0.08);
+  background: none;
+  color: rgba(242, 243, 245, 0.62);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.crm-more-link:first-child {
+  border-top: 0;
+}
+
+.crm-more-link__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(242, 243, 245, 0.06);
+  color: #f2f3f5;
+  flex: none;
+}
+
+.crm-more-link__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.crm-more-link__title {
+  color: #f2f3f5;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.crm-more-link__hint {
+  font-size: 12px;
+}
+
+.crm-page-head--switch {
+  flex-wrap: nowrap;
+}
+
+.crm-page-head--switch .crm-page-head__actions {
+  flex-wrap: nowrap;
+}
+
+@media (max-width: 599px) {
+  /* Phone: actions next to the switch become square icon buttons. */
+  .crm-page-head--switch .crm-btn-primary,
+  .crm-page-head--switch .crm-fleet-map-btn {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    padding: 0;
+    justify-content: center;
+    flex: none;
+  }
+
+  .crm-page-head--switch .crm-btn-primary > span,
+  .crm-page-head--switch .crm-fleet-map-btn > span {
+    display: none;
+  }
+}
+
+/* Car card: quick actions + tabs */
+.crm-quick-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.crm-quick-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 72px;
+  padding: 10px 4px;
+  border-radius: 14px;
+  border: 1px solid rgba(242, 243, 245, 0.1);
+  background: var(--taxi-surface);
+  color: #f2f3f5;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.crm-quick-action--payment .crm-icon {
+  color: var(--taxi-income);
+}
+
+.crm-quick-action--expense .crm-icon {
+  color: var(--taxi-expense);
+}
+
+.crm-quick-action:active {
+  background: rgba(242, 243, 245, 0.08);
+}
+
+.crm-car-tabs {
+  margin: 0;
+}
+
+.crm-car-section-title {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.crm-page--car-detail .crm-car-detail-hero {
+  aspect-ratio: 2.4 / 1;
+}
+
+.crm-car-detail-head .crm-doc-detail-head__badge {
+  visibility: hidden;
+}
+
+.crm-page--car-detail .crm-car-sell-btn {
+  background: transparent;
+  border: 1px solid rgba(242, 243, 245, 0.14);
+  color: #f2f3f5;
+  box-shadow: none;
+}
+
+.crm-quick-actions--driver {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 4px 0 12px;
+}
+
+a.crm-quick-action {
+  text-decoration: none;
+}
+
+/* Desktop master-detail for the car card */
+.crm-car-side {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .crm-car-split {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    align-items: start;
+    min-height: 100vh;
+  }
+
+  .crm-car-side {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 100vh;
+    overflow-y: auto;
+    padding: 28px 14px;
+    border-right: 1px solid rgba(242, 243, 245, 0.1);
+    box-sizing: border-box;
+  }
+
+  .crm-car-side__list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .crm-car-side__item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    color: #f2f3f5;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .crm-car-side__item:hover {
+    background: rgba(242, 243, 245, 0.04);
+  }
+
+  .crm-car-side__item.is-active {
+    background: rgba(242, 243, 245, 0.07);
+  }
+
+  .crm-car-side__item.is-active .crm-car-side__plate {
+    color: var(--taxi-accent);
+  }
+
+  .crm-car-side__plate {
+    font-weight: 700;
+    font-size: 15px;
+  }
+
+  .crm-car-side__meta {
+    font-size: 12px;
+    color: rgba(242, 243, 245, 0.62);
+  }
+
+  .crm-car-split .crm-page--car-detail {
+    margin: 0;
+    max-width: 960px;
+  }
+}
+
+.crm-quick-actions--driver {
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+}
+
+@media (min-width: 1024px) {
+  .crm-page--car-detail .crm-car-detail-hero {
+    aspect-ratio: auto;
+    height: 220px;
+  }
+}
+
+/* Compact car row in the fleet list */
+.crm-car-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--taxi-surface);
+  border: 1px solid rgba(242, 243, 245, 0.1);
+}
+
+.crm-car-row__thumb {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(242, 243, 245, 0.06);
+}
+
+.crm-car-row__thumb .crm-car-card__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.crm-car-row__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.crm-car-row__title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.crm-car-row__plate {
+  font-weight: 700;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.crm-car-row__model {
+  font-size: 13px;
+  color: rgba(242, 243, 245, 0.62);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.crm-car-row__driver {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: rgba(242, 243, 245, 0.75);
+  min-width: 0;
+}
+
+.crm-car-row__driver > span:last-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.crm-car-row__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  flex: none;
+  padding: 0;
+  background: rgba(242, 243, 245, 0.4);
+}
+
+.crm-car-row__dot.crm-car-status--rented {
+  background: var(--taxi-income);
+}
+
+.crm-car-row__dot.crm-car-status--available {
+  background: var(--taxi-accent);
+}
+
+.crm-car-row__dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.crm-car-row__chip {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  color: rgba(242, 243, 245, 0.62);
+  background: rgba(242, 243, 245, 0.05);
+  white-space: nowrap;
+}
+
+.crm-car-row__chip b {
+  font-weight: 600;
+  color: #f2f3f5;
+}
+
+.crm-car-row__chip--soon,
+.crm-car-row__chip--warning {
+  background: rgba(255, 193, 7, 0.14);
+}
+
+.crm-car-row__chip--soon b,
+.crm-car-row__chip--warning b {
+  color: var(--taxi-accent);
+}
+
+.crm-car-row__chip--overdue {
+  background: rgba(255, 82, 82, 0.14);
+}
+
+.crm-car-row__chip--overdue b {
+  color: var(--taxi-expense);
+}
+
+.crm-car-row__money {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex: none;
+}
+
+.crm-car-row__balance {
+  font-weight: 700;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.crm-car-row__balance--debt {
+  color: var(--taxi-expense);
+}
+
+.crm-car-row__balance--credit {
+  color: var(--taxi-income);
+}
+
+.crm-car-row__balance--zero {
+  color: rgba(242, 243, 245, 0.62);
+}
+
+.crm-car-row__balance-label {
+  font-size: 11px;
+  color: rgba(242, 243, 245, 0.5);
+}
+
+/* Desktop: driver card docks to the right, list stays usable on the left. */
+@media (min-width: 1024px) {
+  .crm-modal-overlay--side {
+    justify-content: flex-end;
+    align-items: stretch;
+    background: transparent;
+  }
+
+  .crm-modal-overlay--side.crm-modal-overlay--active {
+    pointer-events: none;
+  }
+
+  .crm-modal-overlay--side .crm-modal-sheet {
+    pointer-events: auto;
+    max-width: 440px;
+    max-height: none;
+    height: 100vh;
+    border: 0;
+    border-left: 1px solid rgba(242, 243, 245, 0.1);
+    border-radius: 0;
+    transform: translateX(100%);
+  }
+
+  .crm-modal-overlay--side.crm-modal-overlay--active .crm-modal-sheet {
+    transform: translateX(0);
+  }
+
+  body:has(.crm-modal-overlay--side.crm-modal-overlay--active) .app-shell .page {
+    padding-right: 440px;
+  }
+}

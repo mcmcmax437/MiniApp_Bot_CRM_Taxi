@@ -41,7 +41,8 @@ import {
   todayInput,
 } from "../components/ui";
 import { Documents } from "../components/Documents";
-import { AppHeader, Icon } from "../components/crm";
+import { Icon } from "../components/crm";
+import { FleetKpis, FleetSwitch } from "../components/SectionSwitch";
 import { DriverCard, DriversEmptyState } from "../components/DriverCard";
 import { DriverBalanceBreakdownModal } from "../components/DriverBalanceBreakdownModal";
 import { SwipeToDelete } from "../components/SwipeToDelete";
@@ -319,17 +320,17 @@ export function DriversPage() {
 
   return (
     <div className="crm-page">
-      <div className="crm-page-header-block">
-        <AppHeader title={t("dashboard.appName")} subtitle={t("dashboard.appSubtitle")} />
-      </div>
+      <FleetKpis />
 
-      <div className="crm-page-head">
-        <div className="crm-page-head__titles">
-          <h2 className="crm-page-head__title">{t("drivers.pageTitle")}</h2>
-          <p className="crm-page-head__subtitle">{t("drivers.pageSubtitle")}</p>
-        </div>
+      <div className="crm-page-head crm-page-head--switch">
+        <FleetSwitch />
         {!readOnly ? (
-          <button type="button" className="crm-btn-primary" onClick={openCreate}>
+          <button
+            type="button"
+            className="crm-btn-primary"
+            aria-label={t("drivers.addDriver")}
+            onClick={openCreate}
+          >
             <Icon name="add-01" size={18} color="currentColor" />
             <span>{t("drivers.addDriver")}</span>
           </button>
@@ -444,6 +445,7 @@ export function DriversPage() {
       <Modal
         ref={modalRef}
         open={open}
+        variant={viewOnly ? "side" : "sheet"}
         title={
           viewOnly ? t("drivers.viewDriver") : editId ? t("drivers.editDriver") : t("drivers.addDriver")
         }
@@ -494,6 +496,11 @@ export function DriversPage() {
             driver={detail.data}
             balance={editId ? balanceById.get(editId) : undefined}
             tripsThisMonth={editId ? (tripsByDriver.get(editId) ?? 0) : 0}
+            onAddPayment={
+              !readOnly && editId
+                ? () => navigate(`/finance?${new URLSearchParams({ addPayment: "1", driverId: editId }).toString()}`)
+                : undefined
+            }
           />
         ) : (
           <>
@@ -684,6 +691,7 @@ function DriverViewPanel(props: {
   driver?: Driver;
   balance?: { balance: number; depositHeld: number };
   tripsThisMonth: number;
+  onAddPayment?: () => void;
 }) {
   const { t } = useTranslation();
   const name = [props.form.firstName, props.form.lastName].filter(Boolean).join(" ") || "—";
@@ -704,6 +712,11 @@ function DriverViewPanel(props: {
   return (
     <div className="crm-driver-view">
       <div className="crm-driver-view__name">{name}</div>
+      <DriverQuickActions
+        phone={props.form.phone}
+        telegram={props.form.telegramUsername}
+        onAddPayment={props.onAddPayment}
+      />
       <div className="crm-driver-view__grid">
         <DriverViewRow label={t("drivers.phone")} value={props.form.phone || "—"} />
         <DriverViewRow label={t("drivers.telegram")} value={props.form.telegramUsername || "—"} />
@@ -750,6 +763,36 @@ function DriverViewPanel(props: {
           <div className="crm-driver-view__section-title">{t("drivers.notes")}</div>
           <p className="crm-driver-view__notes">{props.form.notes}</p>
         </div>
+      ) : null}
+    </div>
+  );
+}
+
+/** Payment / call / Telegram shortcuts on top of the driver card. */
+function DriverQuickActions(props: { phone: string; telegram: string; onAddPayment?: () => void }) {
+  const { t } = useTranslation();
+  const phone = props.phone.replace(/[^\d+]/g, "");
+  const telegram = props.telegram.replace(/^@/, "").trim();
+  if (!props.onAddPayment && !phone && !telegram) return null;
+  return (
+    <div className="crm-quick-actions crm-quick-actions--driver" role="group" aria-label={t("cars.quickActions")}>
+      {props.onAddPayment ? (
+        <button type="button" className="crm-quick-action crm-quick-action--payment" onClick={props.onAddPayment}>
+          <Icon name="add-01" size={22} color="currentColor" />
+          <span>{t("cars.actionPayment")}</span>
+        </button>
+      ) : null}
+      {phone ? (
+        <a className="crm-quick-action" href={`tel:${phone}`}>
+          <Icon name="call-02" size={22} color="currentColor" />
+          <span>{t("drivers.actionCall")}</span>
+        </a>
+      ) : null}
+      {telegram ? (
+        <a className="crm-quick-action" href={`https://t.me/${encodeURIComponent(telegram)}`} target="_blank" rel="noreferrer">
+          <Icon name="user" size={22} color="currentColor" />
+          <span>Telegram</span>
+        </a>
       ) : null}
     </div>
   );

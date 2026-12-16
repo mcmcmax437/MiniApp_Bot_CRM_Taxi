@@ -30,6 +30,12 @@ export type ModalProps = {
   backLabel?: string;
   children: React.ReactNode;
   footer?: React.ReactNode;
+  /**
+   * "side": on desktop the sheet docks to the right edge and leaves the page
+   * behind it usable (list on the left, card on the right). Phones are
+   * unchanged.
+   */
+  variant?: "sheet" | "side";
 };
 
 export const Modal = forwardRef<ModalHandle, ModalProps>(function Modal(props, ref) {
@@ -73,7 +79,7 @@ export const Modal = forwardRef<ModalHandle, ModalProps>(function Modal(props, r
 
   return createPortal(
     <div
-      className={`crm-modal-overlay taxi-crm-theme${active ? " crm-modal-overlay--active" : ""}`}
+      className={`crm-modal-overlay taxi-crm-theme${props.variant === "side" ? " crm-modal-overlay--side" : ""}${active ? " crm-modal-overlay--active" : ""}`}
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) dismiss();
       }}

@@ -20,6 +20,7 @@ import { DocumentsPage } from "./pages/Documents";
 import { AdminPage } from "./pages/Admin";
 import { RemindersPage } from "./pages/Reminders";
 import { StatBreakdownPage } from "./pages/StatBreakdownPage";
+import { MorePage } from "./pages/More";
 
 export function App() {
   const { t } = useTranslation();
@@ -93,7 +94,9 @@ export function App() {
     <ReadOnlyProvider readOnly={account.isViewer}>
       <Routes>
         <Route element={<Layout isSuperAdmin={account.isSuperAdmin} isViewer={account.isViewer} />}>
-          <Route index element={<Dashboard />} />
+          <Route index element={<Navigate to="/cars" replace />} />
+          <Route path="overview" element={<Dashboard />} />
+          <Route path="more" element={<MorePage />} />
           <Route path="reminders" element={<RemindersPage />} />
           <Route path="cars" element={<CarsPage />} />
           <Route path="cars/:id" element={<CarDetailPage />} />
@@ -105,7 +108,7 @@ export function App() {
           {!account.isViewer ? (
             <Route path="admin" element={<AdminPage isSuperAdmin={account.isSuperAdmin} />} />
           ) : null}
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<Navigate to="/cars" replace />} />
         </Route>
       </Routes>
     </ReadOnlyProvider>

@@ -5,104 +5,36 @@ import {
   useBalances,
   useCars,
   useExpenses,
-  useMe,
   usePayments,
   useReminders,
   useReport,
-  useRequestBackup,
-  useSetCurrency,
-  useSetLocale,
 } from "../hooks";
-import { CURRENCY_OPTIONS } from "../currency";
-import { CarStatus, type Currency } from "@taxi/shared";
+import { CarStatus } from "@taxi/shared";
 import { formatMoney } from "../components/ui";
-import { ReminderSettingsCard } from "../components/ReminderSettingsCard";
 import { useReadOnly } from "../readOnly";
+import { OverviewSwitch } from "../components/SectionSwitch";
 import { ReminderList } from "../components/ReminderList";
 import { WeeklyMileageSkipBanner } from "../components/WeeklyMileageSkipBanner";
 import { RecentActivitySection } from "../components/RecentActivitySection";
 import { StatsChart } from "../components/dashboard/StatsChart";
 import { DriverBalanceBreakdownModal } from "../components/DriverBalanceBreakdownModal";
 import {
-  AppHeader,
   Icon,
   SectionCard,
   StatCard,
   StatPeriodToggle,
   type DashboardStatsPeriod,
 } from "../components/crm";
-import i18n from "../i18n";
-import { LOCALE_OPTIONS, normalizeLocale, type AppLocale } from "../locales";
-import { closeTelegramApp, showAlert } from "../telegram";
 import {
   buildDashboardByCar,
   reportDateRange,
   sumExpensesByPayer,
   sumIncomeByMethod,
 } from "../utils/dashboardStats";
+import { calcRoi, formatRoi, round2 } from "../utils/roi";
 
 const STATS_PERIOD_KEY = "dashboard-stats-period";
 const STATS_CAR_KEY = "dashboard-stats-car";
-
-/**
- * Formats a raw ROI ratio (income/expenses × 100) into a user-facing return
- * percentage. The raw value uses 100% as the break-even line:
- *
- *   - 100%   → the business broke even (income == expenses)
- *   - > 100% → profit; anything above 100% is a positive return
- *   - < 100% → loss; anything below 100% is a negative return
- *
- * Because the raw ratio is unintuitive at a glance ("50% return? that
- * sounds great!"), we display the **delta from break-even** with a sign,
- * so the user immediately sees profit vs. loss without doing the math.
- *   -  50  → "-50.0%"  (income covered 50% of expenses — half a loss)
- *   - 100  →  "0.0%"   (broke even)
- *   - 150  → "+50.0%"  (50% above break-even — a real profit)
- *   - 200  → "+100.0%" (doubled the expenses as income)
- *
- * Returns "—" when the input is null/undefined (no expenses yet).
- */
-function formatRoi(percent: number | null | undefined): string {
-  if (percent == null) return "—";
-  // Round the delta first so the displayed number doesn't wobble across the
-  // 100% boundary (e.g. 99.96 → "-0.0%" looks wrong).
-  const delta = round2(percent - 100);
-  const rounded = Math.round((delta + Number.EPSILON) * 10) / 10;
-  // Use the rounded value for the sign too — if it's exactly 0 we drop the
-  // sign entirely ("break even" reads better than "+0.0%").
-  let body: string;
-  if (rounded > 0) body = `+${rounded.toFixed(1)}%`;
-  else if (rounded < 0) body = `${rounded.toFixed(1)}%`;
-  else body = `0.0%`;
-  return body;
-}
-
-/**
- * ROI = (Income / Expenses) × 100%
- *
- * Definition: how many zł of real income was earned for every 1 zł spent
- * on operating expenses (over the selected period). When ROI > 100%, the
- * fleet brought in more than it cost to run; below 100% it ran at a loss.
- *
- * "Income" here means money the fleet actually received — rent, fines, and
- * car sales. Deposits and refunds that drivers leave when they take a car
- * are NOT income (they're money held on the owner's behalf and returned),
- * and DISCOUNT entries reduce what we owe back to drivers, not money we received.
- *
- * "Expenses" includes all money spent to run the fleet — operating costs
- * and taxes (taxes are recorded separately in Finance but still reduce profit).
- *
- * Returns null when expenses are zero so we can render "—" instead of a
- * misleading "Infinity%".
- */
-function calcRoi(income: number, expenses: number): number | null {
-  if (!(expenses > 0)) return null;
-  return round2((income / expenses) * 100);
-}
-
-function round2(n: number): number {
-  return Math.round((n + Number.EPSILON) * 100) / 100;
-}
 
 function loadStatsPeriod(): DashboardStatsPeriod {
   const stored = localStorage.getItem(STATS_PERIOD_KEY);
@@ -132,7 +64,6 @@ function loadShowSold(): boolean {
 export function Dashboard() {
   const { t } = useTranslation();
   const readOnly = useReadOnly();
-  const backup = useRequestBackup();
   const navigate = useNavigate();
   const [statsPeriod, setStatsPeriod] = useState<DashboardStatsPeriod>(loadStatsPeriod);
   const [statsCarId, setStatsCarId] = useState(loadStatsCarId);
@@ -151,9 +82,6 @@ export function Dashboard() {
   const paymentsQuery = usePayments();
   const reminders = useReminders();
   const balances = useBalances();
-  const me = useMe();
-  const setLocale = useSetLocale();
-  const setCurrency = useSetCurrency();
 
   const stats = useMemo(() => {
     const empty = {
@@ -284,15 +212,9 @@ export function Dashboard() {
     navigate(`/stats?${params.toString()}`);
   }
 
-  const currentLocale =
-    LOCALE_OPTIONS.find((o) => o.value === normalizeLocale(i18n.language))?.label ?? "English";
-  const activeCurrency = me.data?.currency ?? "UAH";
-  const currentCurrency =
-    CURRENCY_OPTIONS.find((o) => o.value === activeCurrency)?.symbol ?? activeCurrency;
-
   return (
     <div className="crm-page">
-      <AppHeader title={t("dashboard.appName")} subtitle={t("dashboard.appSubtitle")} />
+      <OverviewSwitch />
 
       <div className="crm-stat-filters">
         <label className="crm-stat-car-filter">
@@ -533,33 +455,6 @@ export function Dashboard() {
         )}
       </SectionCard>
 
-      {!readOnly ? <ReminderSettingsCard /> : null}
-
-      {!readOnly ? (
-        <SectionCard
-          storageKey="fleet-backup"
-          defaultOpen={false}
-          title={t("settings.backupTitle")}
-          subtitle={t("settings.backupHint")}
-          icon={<Icon name="download-01" size={24} color="var(--taxi-text-muted)" />}
-        >
-          <button
-            type="button"
-            className="crm-btn-primary"
-            disabled={backup.isPending}
-            onClick={() => {
-              backup.mutate(undefined, {
-                onSuccess: () => showAlert(t("settings.backupSent")),
-                onError: () => showAlert(t("settings.backupFailed")),
-              });
-            }}
-          >
-            <Icon name="download-01" size={18} color="currentColor" />
-            <span>{backup.isPending ? t("common.loading") : t("settings.backupButton")}</span>
-          </button>
-        </SectionCard>
-      ) : null}
-
       <DriverBalanceBreakdownModal
         open={balanceModal != null}
         driverId={balanceModal?.driverId ?? null}
@@ -578,87 +473,6 @@ export function Dashboard() {
             : undefined
         }
       />
-
-      <SectionCard
-        storageKey="language"
-        defaultOpen={false}
-        title={t("settings.language")}
-        icon={<Icon name="globe" size={24} color="var(--taxi-text-muted)" />}
-      >
-        <label className="crm-language">
-          <select
-            className="crm-language__select"
-            value={normalizeLocale(i18n.language)}
-            onChange={(e) => {
-              const v = e.target.value as AppLocale;
-              void i18n.changeLanguage(v);
-              localStorage.setItem("locale", v);
-              setLocale.mutate(v);
-            }}
-          >
-            {LOCALE_OPTIONS.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-          <span className="crm-language__label">{currentLocale}</span>
-          <Icon name="arrow-down-01" size={20} color="var(--taxi-text-muted)" />
-        </label>
-      </SectionCard>
-
-      {!readOnly && !me.data?.isSuperAdmin ? (
-        <>
-          <SectionCard
-            storageKey="currency"
-            defaultOpen={false}
-            title={t("settings.currency")}
-            icon={<Icon name="dollar-01" size={24} color="var(--taxi-text-muted)" />}
-          >
-            <label className="crm-language">
-              <select
-                className="crm-language__select"
-                value={activeCurrency}
-                onChange={(e) => {
-                  const v = e.target.value as Currency;
-                  setCurrency.mutate(v);
-                }}
-              >
-                {CURRENCY_OPTIONS.map((o) => (
-                  <option key={o.value} value={o.value}>
-                    {t(o.nameKey)} ({o.symbol})
-                  </option>
-                ))}
-              </select>
-              <span
-                className="crm-language__label crm-currency-picker__value"
-                aria-label={t(
-                  CURRENCY_OPTIONS.find((o) => o.value === activeCurrency)?.nameKey ?? "currency.UAH",
-                )}
-              >
-                {currentCurrency}
-              </span>
-              <Icon name="arrow-down-01" size={20} color="var(--taxi-text-muted)" />
-            </label>
-          </SectionCard>
-
-          <SectionCard
-            storageKey="logout"
-            defaultOpen={false}
-            title={t("settings.account")}
-            icon={<Icon name="user" size={24} color="var(--taxi-text-muted)" />}
-          >
-            <p className="crm-form-hint">{t("settings.logoutHint")}</p>
-            <button
-              type="button"
-              className="crm-btn-outline crm-logout-btn"
-              onClick={() => closeTelegramApp()}
-            >
-              {t("settings.logout")}
-            </button>
-          </SectionCard>
-        </>
-      ) : null}
     </div>
   );
 }
