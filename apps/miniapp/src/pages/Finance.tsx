@@ -95,7 +95,11 @@ function notifySaveError(err: unknown, fallbackKey: string): void {
 
 export function FinancePage() {
   const { t } = useTranslation();
-  const [tab, setTab] = useState<FinanceTabId>("payments");
+  const [searchParams] = useSearchParams();
+  // Deep links from a car card: ?addExpense=1 lands on the expenses tab.
+  const [tab, setTab] = useState<FinanceTabId>(() =>
+    searchParams.get("addExpense") === "1" ? "expenses" : "payments",
+  );
 
   return (
     <div className="crm-page">
@@ -133,6 +137,7 @@ function PaymentsTab() {
   // existing openCreate() handle the rest.
   const [searchParams, setSearchParams] = useSearchParams();
   const presetDriverId = searchParams.get("driverId") ?? "";
+  const presetCarId = searchParams.get("carId") ?? "";
   const wantsAddPayment = searchParams.get("addPayment") === "1";
   const [search, setSearch] = useState("");
   const [period, setPeriod] = useState<FinancePeriod>("all");
@@ -208,7 +213,7 @@ function PaymentsTab() {
     );
     setForm({
       driverId: presetDriverId,
-      carId: suggestedCarId ?? "",
+      carId: presetCarId || (suggestedCarId ?? ""),
       amount: "",
       discount: "",
       date: todayInput(),
@@ -224,10 +229,12 @@ function PaymentsTab() {
     const next = new URLSearchParams(searchParams);
     next.delete("addPayment");
     next.delete("driverId");
+    next.delete("carId");
     setSearchParams(next, { replace: true });
   }, [
     wantsAddPayment,
     presetDriverId,
+    presetCarId,
     readOnly,
     open,
     agreements.data,
@@ -815,11 +822,26 @@ function ExpensesTab() {
     return sortFinanceByDate(list, dateSort, (e) => e.date);
   }, [scoped, search, t, dateSort]);
 
-  function openCreate() {
+  // Deep link from a car card: ?addExpense=1&carId=… opens the form with
+  // that car already picked.
+  const [expenseParams, setExpenseParams] = useSearchParams();
+  const wantsAddExpense = expenseParams.get("addExpense") === "1";
+  const presetExpenseCarId = expenseParams.get("carId") ?? "";
+  useEffect(() => {
+    if (!wantsAddExpense || readOnly) return;
+    openCreate(presetExpenseCarId ? [presetExpenseCarId] : []);
+    const next = new URLSearchParams(expenseParams);
+    next.delete("addExpense");
+    next.delete("carId");
+    setExpenseParams(next, { replace: true });
+    // openCreate only resets local form state; safe to leave out of deps.
+  }, [wantsAddExpense, presetExpenseCarId, readOnly, expenseParams, setExpenseParams]);
+
+  function openCreate(presetCarIds: string[] = []) {
     setEditId(null);
     setFieldErrors({});
     setForm({
-      carIds: [],
+      carIds: presetCarIds,
       category: ExpenseCategory.FUEL,
       amount: "",
       date: todayInput(),
@@ -869,7 +891,7 @@ function ExpensesTab() {
 
   return (
     <>
-      {!readOnly ? <FinanceAddButton label={t("finance.addExpense")} onClick={openCreate} /> : null}
+      {!readOnly ? <FinanceAddButton label={t("finance.addExpense")} onClick={() => openCreate()} /> : null}
 
       {partnerUnsettled.length > 0 ? (
         <div className="crm-partner-banner glass-card">
@@ -939,7 +961,7 @@ function ExpensesTab() {
           title={t("common.empty")}
           description={t("finance.emptyExpensesDesc")}
           actionLabel={readOnly ? undefined : t("finance.addExpense")}
-          onAction={readOnly ? undefined : openCreate}
+          onAction={readOnly ? undefined : () => openCreate()}
         />
       ) : (
         <FinanceList loading={expenses.isLoading}>

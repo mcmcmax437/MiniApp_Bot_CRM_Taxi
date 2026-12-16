@@ -100,7 +100,7 @@ export function StatBreakdownPage() {
         </div>
         <div className="crm-empty-box">
           <p>{t("common.error")}</p>
-          <button type="button" className="crm-btn-primary" onClick={() => navigate("/")}>
+          <button type="button" className="crm-btn-primary" onClick={() => navigate("/overview")}>
             {t("common.back")}
           </button>
         </div>
@@ -129,7 +129,7 @@ export function StatBreakdownPage() {
 
       <div className="crm-page-head">
         <div className="crm-page-head__titles">
-          <button type="button" className="crm-page-back" onClick={() => navigate("/")}>
+          <button type="button" className="crm-page-back" onClick={() => navigate("/overview")}>
             <Icon name="arrow-left-01" size={20} color="rgba(242, 243, 245, 0.7)" />
             <span>{t("common.back")}</span>
           </button>

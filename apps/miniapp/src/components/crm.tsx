@@ -31,6 +31,7 @@ export type IconName =
   | "information-circle"
   | "invoice-01"
   | "lock"
+  | "menu-01"
   | "notification-01"
   | "parking-area-circle"
   | "minus-sign"
@@ -96,18 +97,13 @@ export function IconActionButton(props: {
   );
 }
 
-export function AppHeader(props: { title: string; subtitle: string }) {
-  return (
-    <header className="crm-header">
-      <div className="crm-header__logo">
-        <Icon name="taxi" className="crm-header__logo-icon" size={28} color="var(--taxi-accent)" />
-      </div>
-      <div className="crm-header__text">
-        <h1 className="crm-header__title">{props.title}</h1>
-        <p className="crm-header__subtitle">{props.subtitle}</p>
-      </div>
-    </header>
-  );
+/**
+ * The big "TaxiCRM" brand header used to repeat on top of every page. Pages
+ * now start straight with their own content; the brand lives in the
+ * desktop sidebar. Kept as a no-op so existing call sites stay valid.
+ */
+export function AppHeader(_props: { title: string; subtitle: string }) {
+  return null;
 }
 
 function useSectionCollapsed(storageKey: string | undefined, defaultOpen: boolean) {
