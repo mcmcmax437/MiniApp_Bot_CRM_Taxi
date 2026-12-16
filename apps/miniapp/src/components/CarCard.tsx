@@ -6,6 +6,7 @@ import { formatDate, formatMoney } from "./ui";
 import { Icon } from "./crm";
 import { DocumentThumbnail } from "./DocumentThumbnail";
 import { CarAttentionMark } from "./CarAttentionMark";
+import { TrackerSyncRing } from "./TrackerSyncRing";
 import { expiryUrgency } from "../utils/expiryUrgency";
 
 const statusClass: Record<CarStatus, string> = {
@@ -54,6 +55,7 @@ export function CarCard(props: {
           <span className="crm-car-row__plate">{car.plate}</span>
           {props.needsAttention ? <CarAttentionMark carId={car.id} reminders={props.reminders} /> : null}
           {subtitle ? <span className="crm-car-row__model">{subtitle}</span> : null}
+          {!sold && car.trackerLogin ? <TrackerSyncRing /> : null}
         </div>
         <div className="crm-car-row__driver">
           <span className={`crm-car-row__dot ${statusClass[car.status]}`} aria-hidden />
