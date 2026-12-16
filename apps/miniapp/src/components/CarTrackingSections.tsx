@@ -1,10 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { MaintenanceIntervalKind } from "@taxi/shared";
 import {
   useCompleteMaintenance,
-  useCreateMaintenanceRule,
-  useDeleteMaintenanceRule,
   useDeleteMileageLog,
   useLogMileage,
   useMaintenanceRecords,
@@ -15,26 +12,12 @@ import {
 } from "../hooks";
 import { confirmAction, showAlert } from "../telegram";
 import { ApiError } from "../api";
-import { IconActionButton } from "./crm";
 import type { Car, MaintenanceRule } from "../types";
 import {
-  hasMaintenancePreset,
   maintenanceRecordLabel,
   maintenanceRuleLabel,
 } from "./trackingLabels";
 import { Modal, Field, TextInput, NumberInput, DateInput, SelectInput, FormActions, formatDate } from "./ui";
-
-const MAINTENANCE_PRESETS: Array<{
-  nameKey: string;
-  intervalKind: MaintenanceIntervalKind;
-  intervalValue: number;
-  yearlyMonth?: number;
-}> = [
-  { nameKey: "presetRadiator", intervalKind: MaintenanceIntervalKind.YEARLY, intervalValue: 1, yearlyMonth: 4 },
-  { nameKey: "presetOil", intervalKind: MaintenanceIntervalKind.MILEAGE, intervalValue: 15000 },
-  { nameKey: "presetGearbox", intervalKind: MaintenanceIntervalKind.MILEAGE, intervalValue: 200000 },
-  { nameKey: "presetInspectionService", intervalKind: MaintenanceIntervalKind.MONTHS, intervalValue: 12 },
-];
 
 function weekStartKey(iso: string): string {
   const [y, m, d] = iso.slice(0, 10).split("-").map(Number);
@@ -268,17 +251,6 @@ function GpsDistanceSection(props: { car: Car; readOnly?: boolean }) {
   );
 }
 
-function ruleDueLabel(rule: MaintenanceRule, currentMileage: number | null | undefined): string {
-  const parts: string[] = [];
-  if (rule.nextDueDate) parts.push(formatDate(rule.nextDueDate));
-  if (rule.nextDueMileage != null) {
-    const left =
-      currentMileage != null ? rule.nextDueMileage - currentMileage : rule.nextDueMileage;
-    parts.push(`${left.toLocaleString()} km`);
-  }
-  return parts.length ? parts.join(" · ") : "—";
-}
-
 export function CarTrackingSections(props: {
   car: Car;
   readOnly?: boolean;
@@ -293,7 +265,6 @@ export function CarTrackingSections(props: {
   const deleteMileage = useDeleteMileageLog();
 
   const [mileageOpen, setMileageOpen] = useState(false);
-  const [ruleOpen, setRuleOpen] = useState(false);
   const [completeOpen, setCompleteOpen] = useState(false);
 
   const current = props.car.currentMileage ?? null;
@@ -344,58 +315,6 @@ export function CarTrackingSections(props: {
       <GpsDistanceSection car={props.car} readOnly={readOnly} />
 
       <section className="glass-card crm-car-detail-section">
-        <div className="crm-section-head">
-          <h3 className="crm-car-detail-section__title">{t("tracking.maintenanceRules")}</h3>
-          {!readOnly ? (
-            <IconActionButton
-              icon="add-01"
-              label={t("tracking.addRule")}
-              onClick={() => setRuleOpen(true)}
-            />
-          ) : null}
-        </div>
-        {!readOnly ? (
-          <div className="crm-tracking-presets">
-            <span className="crm-form-hint">{t("tracking.presetsHint")}</span>
-            <PresetButtons carId={carId} existing={rules.data ?? []} onAdded={props.onUpdated} />
-          </div>
-        ) : null}
-        {rules.isLoading ? (
-          <p className="crm-form-hint">{t("common.loading")}</p>
-        ) : rules.data && rules.data.length > 0 ? (
-          <ul className="crm-tracking-rules">
-            {rules.data.map((rule) => (
-              <li key={rule.id} className="crm-tracking-rules__item">
-                <div>
-                  <strong>{maintenanceRuleLabel(rule, t)}</strong>
-                  {rule.isMandatory ? (
-                    <span className="crm-badge crm-badge--muted">{t("tracking.mandatory")}</span>
-                  ) : null}
-                  <div className="crm-tracking-rules__due">
-                    {t("tracking.nextDue")}: {ruleDueLabel(rule, current)}
-                  </div>
-                  <div className="crm-form-hint">
-                    {t(`tracking.interval.${rule.intervalKind}`, {
-                      value: rule.intervalValue,
-                      month: rule.yearlyMonth ?? "",
-                    })}
-                  </div>
-                </div>
-                {!readOnly ? <RuleDeleteButton ruleId={rule.id} onDeleted={props.onUpdated} /> : null}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="crm-form-hint">{t("tracking.noRules")}</p>
-        )}
-        {!readOnly ? (
-          <button type="button" className="crm-btn-outline crm-tracking-complete-btn" onClick={() => setCompleteOpen(true)}>
-            {t("tracking.completeService")}
-          </button>
-        ) : null}
-      </section>
-
-      <section className="glass-card crm-car-detail-section">
         <h3 className="crm-car-detail-section__title">{t("tracking.serviceHistory")}</h3>
         {records.isLoading ? (
           <p className="crm-form-hint">{t("common.loading")}</p>
@@ -414,6 +333,11 @@ export function CarTrackingSections(props: {
         ) : (
           <p className="crm-form-hint">{t("tracking.noHistory")}</p>
         )}
+        {!readOnly ? (
+          <button type="button" className="crm-btn-outline crm-tracking-complete-btn" onClick={() => setCompleteOpen(true)}>
+            {t("tracking.completeService")}
+          </button>
+        ) : null}
       </section>
 
       <LogMileageModal
@@ -426,7 +350,6 @@ export function CarTrackingSections(props: {
           props.onUpdated?.();
         }}
       />
-      <AddRuleModal open={ruleOpen} carId={carId} onClose={() => setRuleOpen(false)} onSaved={() => { setRuleOpen(false); props.onUpdated?.(); }} />
       <CompleteServiceModal
         open={completeOpen}
         carId={carId}
@@ -436,68 +359,6 @@ export function CarTrackingSections(props: {
         onSaved={() => { setCompleteOpen(false); props.onUpdated?.(); }}
       />
     </>
-  );
-}
-
-function PresetButtons(props: {
-  carId: string;
-  existing: MaintenanceRule[];
-  onAdded?: () => void;
-}) {
-  const { t } = useTranslation();
-  const create = useCreateMaintenanceRule();
-
-  return (
-    <div className="crm-tracking-presets__row">
-      {MAINTENANCE_PRESETS.map((p) => {
-        const name = t(`tracking.${p.nameKey}`);
-        if (hasMaintenancePreset(props.existing, p.nameKey, t)) return null;
-        return (
-          <button
-            key={p.nameKey}
-            type="button"
-            className="crm-chip-btn"
-            disabled={create.isPending}
-            onClick={() => {
-              create.mutate(
-                {
-                  carId: props.carId,
-                  name,
-                  presetKey: p.nameKey,
-                  intervalKind: p.intervalKind,
-                  intervalValue: p.intervalValue,
-                  yearlyMonth: p.yearlyMonth ?? null,
-                  isMandatory: true,
-                  isActive: true,
-                },
-                { onSuccess: () => props.onAdded?.() },
-              );
-            }}
-          >
-            + {name}
-          </button>
-        );
-      })}
-    </div>
-  );
-}
-
-function RuleDeleteButton(props: { ruleId: string; onDeleted?: () => void }) {
-  const { t } = useTranslation();
-  const del = useDeleteMaintenanceRule();
-  return (
-    <button
-      type="button"
-      className="crm-icon-btn"
-      aria-label={t("common.delete")}
-      onClick={() => {
-        if (confirm(t("common.confirmDelete"))) {
-          del.mutate(props.ruleId, { onSuccess: () => props.onDeleted?.() });
-        }
-      }}
-    >
-      ×
-    </button>
   );
 }
 
@@ -537,75 +398,6 @@ export function LogMileageModal(props: {
       <Field label={t("cars.notes")}>
         <TextInput value={note} onChange={setNote} />
       </Field>
-    </Modal>
-  );
-}
-
-function AddRuleModal(props: { open: boolean; carId: string; onClose: () => void; onSaved: () => void }) {
-  const { t } = useTranslation();
-  const create = useCreateMaintenanceRule();
-  const [name, setName] = useState("");
-  const [description, setDescription] = useState("");
-  const [intervalKind, setIntervalKind] = useState<MaintenanceIntervalKind>(MaintenanceIntervalKind.MONTHS);
-  const [intervalValue, setIntervalValue] = useState<number | "">(12);
-  const [yearlyMonth, setYearlyMonth] = useState<number | "">(4);
-  const [isMandatory, setMandatory] = useState(true);
-
-  if (!props.open) return null;
-
-  const intervalOptions = Object.values(MaintenanceIntervalKind).map((k) => ({
-    value: k,
-    label: t(`tracking.intervalKind.${k}`),
-  }));
-
-  return (
-    <Modal
-      open
-      title={t("tracking.addRule")}
-      onClose={props.onClose}
-      footer={
-        <FormActions
-          onCancel={props.onClose}
-          onSave={() => {
-            if (!name.trim() || intervalValue === "") return;
-            create.mutate(
-              {
-                carId: props.carId,
-                name: name.trim(),
-                intervalKind,
-                intervalValue,
-                yearlyMonth: intervalKind === MaintenanceIntervalKind.YEARLY ? yearlyMonth || null : null,
-                isMandatory,
-                isActive: true,
-              },
-              { onSuccess: props.onSaved },
-            );
-          }}
-          saving={create.isPending}
-        />
-      }
-    >
-      <Field label={t("tracking.ruleName")}>
-        <TextInput value={name} onChange={setName} />
-      </Field>
-      <Field label={t("tracking.ruleDescription")}>
-        <TextInput value={description} onChange={setDescription} />
-      </Field>
-      <Field label={t("tracking.intervalKindLabel")}>
-        <SelectInput value={intervalKind} onChange={setIntervalKind} options={intervalOptions} />
-      </Field>
-      <Field label={t("tracking.intervalValueLabel")}>
-        <NumberInput value={intervalValue} onChange={setIntervalValue} />
-      </Field>
-      {intervalKind === MaintenanceIntervalKind.YEARLY ? (
-        <Field label={t("tracking.yearlyMonth")}>
-          <NumberInput value={yearlyMonth} onChange={setYearlyMonth} />
-        </Field>
-      ) : null}
-      <label className="crm-checkbox">
-        <input type="checkbox" checked={isMandatory} onChange={(e) => setMandatory(e.target.checked)} />
-        {t("tracking.mandatory")}
-      </label>
     </Modal>
   );
 }

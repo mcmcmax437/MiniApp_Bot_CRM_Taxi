@@ -8,7 +8,6 @@ import { IconActionButton } from "./crm";
 import { CopyOnDoubleTap, formatDate } from "./ui";
 import { formatMoney, getAppCurrency } from "../currency";
 import type { Currency } from "@taxi/shared";
-import { maintenanceRuleLabel } from "./trackingLabels";
 import type { MaintenanceRule } from "../types";
 import { expiryUrgency } from "../utils/expiryUrgency";
 
@@ -43,23 +42,6 @@ function tireSummary(
   if (!brand && !size && !season) return null;
   const parts = [brand, size, season ? t(`cars.tireSeason.${season}`) : null].filter(Boolean);
   return parts.join(" · ") || null;
-}
-
-function nextServiceLabel(
-  rules: MaintenanceRule[] | undefined,
-  currentMileage: number | null | undefined,
-  t: TFunction,
-): string {
-  if (!rules?.length) return "—";
-  const rule = rules.find((r) => r.isActive && (r.nextDueDate || r.nextDueMileage != null));
-  if (!rule) return "—";
-  const parts: string[] = [maintenanceRuleLabel(rule, t)];
-  if (rule.nextDueMileage != null && currentMileage != null) {
-    parts.push(`${(rule.nextDueMileage - currentMileage).toLocaleString()} km`);
-  } else if (rule.nextDueDate) {
-    parts.push(formatDate(rule.nextDueDate));
-  }
-  return parts.join(" · ");
 }
 
 /**
@@ -163,10 +145,6 @@ export function CarOverviewPanel(props: {
           </span>
         </OverviewCell>
         <OverviewCell label={t("tracking.currentMileage")} value={formatMileage(car.currentMileage)} />
-        <OverviewCell
-          label={t("tracking.nextDue")}
-          value={nextServiceLabel(rules.data, car.currentMileage, t)}
-        />
         <OverviewCell
           label={t("cars.insurance")}
           value={formatDate(car.insuranceExpiry)}
