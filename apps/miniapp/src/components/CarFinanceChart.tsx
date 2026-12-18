@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { ExpenseCategory, expenseAmountForSelection, isFleetIncomePayment, linkedExpenseCarIds } from "@taxi/shared";
 import { useExpenses, usePayments } from "../hooks";
 import { formatMoney } from "../currency";
+import { formatDate } from "../dates";
 import { Icon } from "./crm";
 import { formatFinanceMonthLabel, getFinanceMonthKey } from "./finance/FinanceUi";
 
@@ -32,8 +33,18 @@ const PERIOD_STORAGE_KEY = "car-finance-chart-period";
 
 type Period = "all" | "12m";
 
+type MonthEntry = {
+  id: string;
+  kind: "income" | "expense";
+  date: string;
+  label: string;
+  note: string;
+  amount: number;
+};
+
 type MonthRow = {
   monthKey: string;
+  entries: MonthEntry[];
   label: string;
   income: number;
   expenses: number;
@@ -77,6 +88,8 @@ export function CarFinanceChart(props: { carId: string }) {
   const payments = usePayments();
   const expenses = useExpenses();
   const [period, setPeriod] = useState<Period>(loadPeriod);
+  // Month whose entries are expanded below its bars (tap the month to toggle).
+  const [openMonth, setOpenMonth] = useState<string | null>(null);
 
   // Persist the user's choice so they don't have to re-pick it every time
   // they revisit a car page. We keep the in-memory state and localStorage
@@ -93,7 +106,16 @@ export function CarFinanceChart(props: { carId: string }) {
     // We always bucket the data into "all time" first because that's the
     // superset. The active period then picks a window out of it. This way
     // the user can flip between views without re-aggregating the raw data.
-    const byKey = new Map<string, { income: number; expenses: number; count: number }>();
+    type Slot = { income: number; expenses: number; count: number; entries: MonthEntry[] };
+    const byKey = new Map<string, Slot>();
+    const slotFor = (k: string): Slot => {
+      let slot = byKey.get(k);
+      if (!slot) {
+        slot = { income: 0, expenses: 0, count: 0, entries: [] };
+        byKey.set(k, slot);
+      }
+      return slot;
+    };
     let earliest: Date | null = null;
 
     const consider = (date: Date) => {
@@ -105,10 +127,17 @@ export function CarFinanceChart(props: { carId: string }) {
     );
     for (const p of carPayments) {
       const k = getFinanceMonthKey(p.date);
-      const slot = byKey.get(k) ?? { income: 0, expenses: 0, count: 0 };
+      const slot = slotFor(k);
       slot.income += p.amount;
       slot.count += 1;
-      byKey.set(k, slot);
+      slot.entries.push({
+        id: `p-${p.id}`,
+        kind: "income",
+        date: p.date,
+        label: t(`finance.${p.type}`),
+        note: [p.driver?.fullName, p.note].filter(Boolean).join(" · "),
+        amount: p.amount,
+      });
       consider(new Date(p.date));
     }
 
@@ -120,14 +149,22 @@ export function CarFinanceChart(props: { carId: string }) {
     );
     for (const e of carExpenses) {
       const k = getFinanceMonthKey(e.date);
-      const slot = byKey.get(k) ?? { income: 0, expenses: 0, count: 0 };
-      slot.expenses += expenseAmountForSelection(
+      const slot = slotFor(k);
+      const share = expenseAmountForSelection(
         e.amount,
         linkedExpenseCarIds(e),
         new Set([props.carId]),
       );
+      slot.expenses += share;
       slot.count += 1;
-      byKey.set(k, slot);
+      slot.entries.push({
+        id: `e-${e.id}`,
+        kind: "expense",
+        date: e.date,
+        label: t(`finance.${e.category}`),
+        note: [e.tag, e.note].filter(Boolean).join(" · "),
+        amount: share,
+      });
       consider(new Date(e.date));
     }
 
@@ -151,11 +188,17 @@ export function CarFinanceChart(props: { carId: string }) {
     // so we reverse the list before mapping to MonthRow.
     const reversed = monthList.slice().reverse();
     return reversed.map(({ key, date }) => {
-      const slot = byKey.get(key) ?? { income: 0, expenses: 0, count: 0 };
+      const slot = byKey.get(key) ?? { income: 0, expenses: 0, count: 0, entries: [] };
       const income = round2(slot.income);
       const expenses = round2(slot.expenses);
       return {
         monthKey: key,
+        // Expenses first (that's what the user opens a month for), newest first.
+        entries: [...slot.entries].sort(
+          (a, b) =>
+            (a.kind === b.kind ? 0 : a.kind === "expense" ? -1 : 1) ||
+            b.date.localeCompare(a.date),
+        ),
         // `formatFinanceMonthLabel` returns the localised month name + year,
         // e.g. "January 2026" / "січень 2026" / "январь 2026".
         label: formatFinanceMonthLabel(key, i18n.language),
@@ -167,7 +210,7 @@ export function CarFinanceChart(props: { carId: string }) {
       // `date` is only used to build the key + label, both already done.
       void date;
     });
-  }, [payments.data, expenses.data, props.carId, i18n.language, period]);
+  }, [payments.data, expenses.data, props.carId, i18n.language, period, t]);
 
   const totals = useMemo(() => {
     const income = months.reduce((s, m) => s + m.income, 0);
@@ -239,15 +282,35 @@ export function CarFinanceChart(props: { carId: string }) {
               const expenseWidth = (m.expenses / max) * 100;
               const tone =
                 m.profit > 0 ? "profit" : m.profit < 0 ? "loss" : "neutral";
+              const canOpen = m.entries.length > 0;
+              const isOpen = canOpen && openMonth === m.monthKey;
+              const toggle = () => {
+                if (canOpen) setOpenMonth(isOpen ? null : m.monthKey);
+              };
               return (
                 <li
                   key={m.monthKey}
-                  className={`crm-stats-chart__row crm-stats-chart__row--${tone} crm-car-finance-chart__month`}
+                  className={`crm-stats-chart__row crm-stats-chart__row--${tone} crm-car-finance-chart__month${canOpen ? " crm-car-finance-chart__month--clickable" : ""}${isOpen ? " crm-car-finance-chart__month--open" : ""}`}
+                  role={canOpen ? "button" : undefined}
+                  tabIndex={canOpen ? 0 : undefined}
+                  aria-expanded={canOpen ? isOpen : undefined}
+                  onClick={toggle}
+                  onKeyDown={(ev) => {
+                    if (ev.key === "Enter" || ev.key === " ") {
+                      ev.preventDefault();
+                      toggle();
+                    }
+                  }}
                 >
                   <div className="crm-stats-chart__label crm-car-finance-chart__month-label">
                     <span>{m.label}</span>
                     <span className="crm-car-finance-chart__month-count">
                       {m.count > 0 ? t("dashboard.entries", { count: m.count }) : ""}
+                      {canOpen ? (
+                        <span className="crm-car-finance-chart__chevron" aria-hidden="true">
+                          <Icon name="arrow-down-01" size={14} color="currentColor" />
+                        </span>
+                      ) : null}
                     </span>
                   </div>
                   <div className="crm-stats-chart__bars">
@@ -280,6 +343,29 @@ export function CarFinanceChart(props: { carId: string }) {
                       </strong>
                     </div>
                   </div>
+                  {isOpen ? (
+                    <ul className="crm-car-finance-chart__entries" onClick={(ev) => ev.stopPropagation()}>
+                      {m.entries.map((entry) => (
+                        <li key={entry.id} className="crm-car-finance-chart__entry">
+                          <span className="crm-car-finance-chart__entry-date">
+                            {formatDate(entry.date)}
+                          </span>
+                          <span className="crm-car-finance-chart__entry-main">
+                            <span className="crm-car-finance-chart__entry-label">{entry.label}</span>
+                            {entry.note ? (
+                              <span className="crm-car-finance-chart__entry-note">{entry.note}</span>
+                            ) : null}
+                          </span>
+                          <span
+                            className={`crm-car-finance-chart__entry-amount crm-car-finance-chart__entry-amount--${entry.kind}`}
+                          >
+                            {entry.kind === "expense" ? "−" : "+"}
+                            {formatMoney(round2(entry.amount))}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                 </li>
               );
             })}
