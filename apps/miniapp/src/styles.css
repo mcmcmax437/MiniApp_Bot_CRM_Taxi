@@ -382,11 +382,11 @@ body {
 }
 
 .crm-stats-chart__bar--income .crm-stats-chart__bar-fill {
-  background: #f2f3f5;
+  background: var(--taxi-income, #69f0ae);
 }
 
 .crm-stats-chart__bar--expense .crm-stats-chart__bar-fill {
-  background: var(--taxi-surface, #1a1c20);
+  background: var(--taxi-expense, #ff5252);
 }
 
 .crm-stats-chart__value {
@@ -527,10 +527,91 @@ body {
 }
 
 .crm-car-finance-chart__month-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   font-size: 11px;
   font-weight: 500;
   color: var(--taxi-text-muted);
   font-variant-numeric: tabular-nums;
+}
+
+.crm-car-finance-chart__month--clickable {
+  cursor: pointer;
+}
+
+.crm-car-finance-chart__month--clickable:focus-visible {
+  outline: 2px solid var(--taxi-accent, #ffc107);
+  outline-offset: 2px;
+}
+
+.crm-car-finance-chart__month--open {
+  border-color: rgba(255, 193, 7, 0.45);
+}
+
+.crm-car-finance-chart__chevron {
+  display: inline-flex;
+  transition: transform 0.15s ease;
+}
+
+.crm-car-finance-chart__month--open .crm-car-finance-chart__chevron {
+  transform: rotate(180deg);
+}
+
+.crm-car-finance-chart__entries {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 6px 0 0;
+  border-top: 1px solid rgba(242, 243, 245, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: default;
+}
+
+.crm-car-finance-chart__entry {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.crm-car-finance-chart__entry-date {
+  color: var(--taxi-text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.crm-car-finance-chart__entry-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.crm-car-finance-chart__entry-label {
+  color: #f2f3f5;
+  font-weight: 600;
+}
+
+.crm-car-finance-chart__entry-note {
+  color: var(--taxi-text-muted);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.crm-car-finance-chart__entry-amount {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.crm-car-finance-chart__entry-amount--income {
+  color: var(--taxi-income);
+}
+
+.crm-car-finance-chart__entry-amount--expense {
+  color: var(--taxi-expense);
 }
 
 /* Period toggle inside the per-car monthly chart. We use a dedicated class
